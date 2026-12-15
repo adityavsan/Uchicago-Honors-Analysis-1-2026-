@@ -1,0 +1,140 @@
+\documentclass[12pt]{article}
+\usepackage{mystyle}
+
+\begin{document}
+
+\pagestyle{plain}
+
+
+%%---  sheet number for theorem counter
+%\setcounter{section}{1}   
+
+\begin{center}
+{\large Honors Analysis HW3} \\ 
+\vspace{.2in}  
+Aditya Vikram Sanghi\\
+\end{center}
+
+\bigskip \bigskip
+\begin{enumerate}
+    \setcounter{enumi}{1}
+    \item
+    {\itshape A function $f:(a,b)\to\bbR$ satisfies a \textbf{H\"older condition of order $\alpha$} if $\alpha>0$, and for some constant $H$ and all $u,x\in(a,b)$ we have $$|f(u)-f(x)|\leq H|u-x|^\alpha.$$ The function is said to be $\alpha$-H\"older, with $\alpha$-H\"older constant $H$. (The terms ``Lipschitz function of order $\alpha$'' and ``$\alpha$-Lipschitz function'' are sometimes used with the same meaning.)\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Prove that an $\alpha$-H\"older function defined on $(a,b)$ is uniformly continuous and infer that it extends uniquely to a continuous function defined on $[a,b]$. Is the extended function $\alpha$-H\"older?
+        \item What does $\alpha$-H\"older continuity mean when $\alpha=1$?
+        \item Prove that $\alpha$-H\"older continuity when $\alpha>1$ implies that $f$ is constant.
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            Assume $H>0$, as $H=0$ is trivial. Choose an $\epsilon>0$. Set $\delta=(\frac{\epsilon}{2H})^\frac{1}{\alpha}$. If $|x-y|<(\frac{\epsilon}{2H})^\frac{1}{\alpha}$, then $|f(x)-f(y)|\leq H|x-y|^\alpha<H((\frac{\epsilon}{2H})^{\frac{1}{\alpha}})^\alpha=\frac{\epsilon}{2}<\epsilon$.
+
+            We can extend the function using the fact that cauchy convergence is maintained by uniform continuity(Proved in the Problem session). Consider a sequence $a_n\in(\max(b-\frac{1}{n},a),b)$, which will converge to $b$. The sequence $(f(a_n))$ will also have cauchy convergence, and since $\bbR$ is complete this converges to a point $B\in\bbR$. Let $f(b)=B$. We need to show that $f$ is continuous at $b$ for this definition. This mapping is unique as sequence convergence is unique. 
+            
+            ATC 2 sequences $p_n$, $q_n$ converge to $b$, and there mappings converge to $P$ and $Q$ respectively and $P\neq Q$. Consider a sequence $x_n=p_{\frac{n}{2}}$ if $n$ is even, and $x_n=q_\frac{n+1}{2}$ if $n$ is odd. This series converges to $b$, and its mappings converge, however the mappings' 2 subsequences converge to different points, so this is a contradiction. Therefore $B$ is unique. 
+
+            Consider an $\epsilon>0$, and choose $N$ such that for all $n\geq N$, $|f(b)-f(a_n)|<\frac{\epsilon}{2}$ and $|a_n-b|<(\frac{\epsilon}{2H})^\frac{1}{\alpha}$. Choose a $\delta=|a_N-b|$, so $x\in (a_N,b)$. We can also use the triangle inequality to get $|f(b)-f(x)|\leq |f(b)-f(a_N)|+|f(x)-f(a_N)|$, and the part is already bounded by $0.5\epsilon$ by our selection of $N$, so we need to bound the second. The function is $\alpha$-Holder, so $|f(x)-f(a_N)|\leq H|x-a_N|^\alpha$. As $\alpha>0$, and $a_N<x<b$, $|x-a_N|^\alpha<|a_N-b|^\alpha$, and by our selection of $N$ above, we have that $|f(x)-f(a_N)|<H\cdot ((\frac{\epsilon}{2H})^{\frac{1}{\alpha}})^\alpha$, which means $|f(x)-f(a_N)|<\frac{\epsilon}{2}$. Therefore, $|f(x)-f(b)|<\epsilon$, and the function is continuous at $b$. A symmetric proof can be carried out for $a$ to define the mapping and show it is continuous.
+
+            This will be $\alpha$-Holder. Consider 2 points $x,y\in [a,b]$, and 2 series $x_n,y_n\in (a,b)$ such that $(x_n)\to x$ and $(y_n)\to y$. We know that $|f(x_n)-f(y_n)|\leq H|x_n-y_n|^\alpha$, and limits preserve any relation such as this, so take $n\to \infty$ and we get $$|f(x)-f(y)|\leq H|x-y|^\alpha$$
+        \end{proof}
+        \item \begin{proof}
+            That means it satisfies the global lipschitz condition. Corrollary 5 on page 153 gives the definition.
+        \end{proof}
+        \item \begin{proof}
+            We know that a function is constant if and only if the derivative is 0. We can show the derivative is 0 by considering the definition of the derivative:\begin{align*}
+                \frac{f(x+h)-f(x)}{h}&\leq \frac{|f(x+h)-f(x)|}{|h|}\\
+                &\leq \frac{H|x+h-x|^\alpha}{|h|}\\
+                &= H|h|^{\alpha-1}.
+            \end{align*}
+
+            We can therefore squeeze this by $-H|h|^{\alpha-1}\leq \frac{f(x+h)-f(x)}{h}\leq H|h|^{\alpha-1}$, and as $h\to 0$, $H|h|^{\alpha-1}\to 0$, so $0\leq f'(x)\leq 0$. Therefore the derivative is 0 and the function is constant.
+        \end{proof}
+    \end{enumerate}
+    \newpage
+    \setcounter{enumi}{4}
+    \item
+    {\itshape Assume that $f:\bbR\to\bbR$ is continuous, and for all $x\neq0$, $f'(x)$ exists. If $\displaystyle\lim_{x\to0}f'(x)=L$ exists, does it follow that $f'(0)$ exists? Prove or disprove.\par}
+    \medskip
+     \begin{proof}
+        This exists. Consider a point $h>0$, and based on the mean value theorem, there exists a $c\in (0,h)$ such that $f(h)-f(0)=f'(c)(h-0)$. Now take the limit of $h\to 0^+$:\begin{align*}
+            \frac{f(h)-f(0)}{h}&=f'(c)\\
+            \lims{h}{0^+}\frac{f(h)-f(0)}{h}&=\lims{h}{0^+}f'(c)\\
+            &=L.
+        \end{align*}
+        By a symmetric proof, $\lims{h}{0^-}\frac{f(h)-f(0)}{h}$, and since both right and left hand limits exist and are equal to $L$, we get $f'(0)=\lims{h}{0}\frac{f(h)-f(0)}{h}=L.$ 
+    \end{proof}
+    \newpage
+    \setcounter{enumi}{8}
+    \item
+    {\itshape Assume that $f:\bbR\to\bbR$ is differentiable.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item If there is an $L<1$ such that for each $x\in\bbR$ we have $f'(x)<L$, prove that there exists a unique point $x$ such that $f(x)=x$. [$x$ is a \textbf{fixed point} for $f$.]
+        \item Show by example that (a) fails if $L=1$.
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            First we must show that this $x$ exists. ATC $\forall x\in \bbR, f(x)\neq x$. We can then assume that $\forall x\in \bbR, f(x)<x$ xor $\forall x\in\bbR, f(x)>x$, as the function is continuous so for this to change there would need to be a point at which $f(x)=x$. 
+
+            Take the $f(x)<x$ case, and then consider $g(x)=f(x)-x$. Then $g'(x)<L-1<0$ and $g(x)<0$, so this function is above bounded and has a supremum, furthermore since the derivative is less than $0$, the function must be strictly decreasing. We have that $1-L>0$. Let the supremum be $s$, so choose an $x$ such that $s-1<g(x)$(exists as function is continuous, intermediate value theorem and a point greater than it exists), and then let $y=x-\frac{1}{1-L}$, then by the MVT for some $c\in (y,x)$ \begin{align*}
+                g(x)-g(y)&=g'(c)(x-y)\\
+                g(y)&=g(x)-g'(c)(x-y)\\
+                g(y)&>g(x)+(1-L)(x-x+\frac{1}{1-L})\\
+                g(y)&>s-1+(1-L)(\frac{1}{1-L})\\
+                g(y)&>s
+            \end{align*}
+            This is a point greater than the supremum.
+
+            Now consider the $f(x)>x$ case, and $g(x)=f(x)-x$. Similar to above, for all $x\in \bbR, g'(x)<L-1<0$ and as $g(x)>0$, so as $x\to \infty$, $g(x)\to 0$. Again, below bounded, infimum $i$, choose $x$ such that $i+1>g(x)$, and let $y=x+\frac{1}{1-L}$. By MVT, for $c\in (y,x)$, \begin{align*}
+                g(y)-g(x)&=g'(c)(y-x)\\
+                g(y)&=g(x)+g'(c)(y-x)\\
+                g(y)&<i+1+(L-1)(x+\frac{1}{1-L}-x)\\
+                g(y)&<i.
+            \end{align*}
+            Again, contradiction.
+
+            Now ATC there exists $x\neq y$ such that $f(x)=x$, and $f(y)=y$, and WLOG $x<y$. That means there exists a $c\in (x,y)$ such that $f(y)-f(x)=f'(c)(y-x)$, so $y-x=f'(c)(y-x)$, and $f'(c)=1$, so this is a contradiction.
+        \end{proof}
+        \item \begin{proof}
+            This breaks the previous proof as you can no longer divide by $1-L$. It creates a possibility for an asymptote as the function $g(x)=f(x)-x$ can now approach a horizontal line. Consider $f(x)=x+e^{-x}$. The derivative is $f'(x)=1-e^{-x}$, and this is only bounded by 1. For $f(x)=x$, $e^{-x}=0$, so it is not possible.
+        \end{proof}
+        
+    \end{enumerate}
+    \newpage
+    \setcounter{enumi}{10}
+    \item
+    {\itshape Let $f:(a,b)\to\bbR$ be given.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item If $f''(x)$ exists, prove that $$\lim_{h\to0}\frac{f(x-h)-2f(x)+f(x+h)}{h^2}=f''(x).$$
+        \item Find an example that this limit can exist even when $f''(x)$ fails to exist.
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            As $f''(x)$ exists, for some $\delta'>0$, $f'$ exists on $(x-\delta',x+\delta')$ and $f$ is continuous when restricted to this interval. For $h\in [0,\delta')$, consider the continuous function $g":[0,h]\to \bbR$ defined as $g(c)=f(x-c)-2f(x)+f(x+c)$, for which $g'(c)=f'(x+c)-f'(x-c)$. Also consider the continuous function $k(c)=c^2$, which its differential $k'(c)=2c$. Then by the Cauchy MVT for some $c\in (0,h)$, we have \begin{align*}
+                \frac{g(h)-g(0)}{k(h)-k(0)}&=\frac{g'(c)}{k'(c)}\\
+                \frac{f(x+h)-2f(x)+f(x-h)}{h^2}&=\frac{f'(x+c)-f'(x-c)}{2c}
+            \end{align*}
+            
+            Now consider the limit of $h\to 0$, and we want to show the limit of $$\frac{f'(x+c)-f'(x-c)}{2c}=\frac{1}{2}\cdot (\frac{f'(x+c)-f'(x)}{c}+\frac{f'(x-c)-f'(x)}{-c})$$ is $f''(x)$. Consider an $\epsilon>0$. There exists a $\delta>0$ such that for $0<|p|<\delta$, then $$|\frac{f'(x+p)-f'(x)}{p}-f''(x)|<\epsilon.$$ Let $0<h<\delta$, then $0<|c|<\delta$, so $p=-c$ and $p=c$ meet the bound by epsilon above. That means $$|\frac{f'(x+c)-f'(x)}{c}-f''(x)|<\epsilon\quad\quad\quad|\frac{f'(x-c)-f'(x)}{-c}-f''(x)|<\epsilon.$$
+
+            Therefore as $h\to 0$ we get $$\lims{h}{0}\frac{f'(x+h)-2f'(x)+f'(x-h)}{h^2}=\frac{1}{2}(f''(x)+f''(x))=f''(x).$$
+        \end{proof}
+        \item \begin{proof}
+            Consider the function $f(x)=\begin{cases}
+                x^2&x\geq 0\\
+                -x^2&x<0
+            \end{cases},$ and the derivative is $f'(x)=2|x|$, and $f''(0)$ does not exist. Now we can compute \begin{align*}
+                \lims{h}{0^+}\frac{f(0+h)-2f(0)+f(0-h)}{h^2}&=\lims{h}{0^+}\frac{h^2-h^2}{h^2}=0\\
+                \lims{h}{0^-}\frac{f(0+h)-2f(0)+f(0-h)}{h^2}&=\lims{h}{0^-}\frac{-h^2+h^2}{h^2}=0
+            \end{align*}
+            Therefore the limit exists, but $f''(0)$ does not exist.
+        \end{proof}
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}

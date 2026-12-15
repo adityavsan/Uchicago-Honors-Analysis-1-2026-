@@ -1,0 +1,238 @@
+\documentclass[12pt]{article}
+\usepackage{mystyle}
+
+\begin{document}
+
+\pagestyle{plain}
+
+
+%%---  sheet number for theorem counter
+%\setcounter{section}{1}   
+
+\begin{center}
+{\large Honors Analysis HW5} \\ 
+\vspace{.2in}  
+Aditya Vikram Sanghi\\
+\end{center}
+
+\bigskip \bigskip
+\section{Regular Problems}
+\begin{enumerate}
+    \setcounter{enumi}{24}
+    \item
+    {\itshape Suppose that $f:M\to M$ is a contraction, but $M$ is not necessarily complete.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Prove that $f$ is uniformly continuous.
+        \item Why does (a) imply that $f$ extends uniquely to a continuous map $\widehat f:\widehat M\to\widehat M$, where $\widehat M$ is the completion of $M$?
+        \item Is $\widehat f$ a contraction?
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            For any $\epsilon>0$, take $\delta=\epsilon$, then for all $x,y\in M$ if $d(x,y)<\delta$ then $$d(f(x),f(y))\leq kd(x,y)<d(x,y)<\epsilon.$$
+        \end{proof}
+        \item \begin{proof}
+            Any cauchy sequence is preserved for a uniformly continuous function. Furthermore by the same reasoning we use to extend the $\alpha$-Holder function in PSET3Q2(a)(Any contraction is $1$-Holder with constant $H=k<1$), we can extend the function based on the limit of a mapping of a sequence. This new function will maintain limits, so it is continuous by the sequence definition of continuity.
+        \end{proof}
+        \item \begin{proof}
+            Yes. By the proof in PSET3 the extension maintains the same $H$ constant, and since we are using an identical extension here, and the $H$ constant is equal for the extension, for all $x,y\in M$, $d(\hat f(x),\hat f(y))\leq kd(x,y)$
+        \end{proof}
+    \end{enumerate}
+    \newpage
+    \setcounter{enumi}{26}
+    \item
+    {\itshape Suppose that $f:M\to M$ and for all $x,y\in M$, if $x\neq y$ then $d(fx,fy)<d(x,y)$. Such an $f$ is a \textbf{weak contraction}.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Is a weak contraction a contraction? (Proof or counterexample.)
+        \item If $M$ is compact is a weak contraction a contraction? (Proof or counterexample.)
+        \item If $M$ is compact, prove that a weak contraction has a unique fixed-point.
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            Consider a function $f:[1,\infty)\to [1,\infty)$, defined as $f(x)=\begin{cases}
+            0&x<1\\
+            x+\frac{1}{x}&x\geq 1
+        \end{cases}.$ Take WLOG $x>y\geq 1\in [0,\infty)$ and \begin{align*}
+            &|f(x)-f(y)|<|x-y|\\
+            \iff&x+\frac{1}{x}-(y+\frac{1}{y})<x-y\\
+            \iff& \frac{1}{x}-\frac{1}{y}<0\\
+            \iff&y<x.
+        \end{align*}
+        Now ATC the function is a contradiction, take $0<k<1$, and fix $y=1$ and $x>\frac{2}{1-k}>1$. Then we know $\frac{-1}{x}<0,-k<0$ and we get \begin{align*}
+            &\frac{1}{x}+x-(1+\frac{1}{1})\leq k(x-1)\\
+            \implies&x-kx\leq 2-k-\frac{1}{x}\\
+            \implies&(1-k)x<2+0+0\\
+            \implies&\frac{2(1-k)}{1-k}<2\\
+            \implies&2<2.
+        \end{align*}
+        Therefore this is not a contraction.
+        \end{proof}
+        \item \begin{proof}
+            If $M$ is compact it will not necessarily be a contraction. The function is $f:[0,0.5]\to [0,0.5]$ defined as $f(x)=x^2$. The derivative of this function is $f'(x)=2x$. This is a weak contraction as the derivative for $(0,0.5)$ is bounded by 1, so MVT will not $|f(x)-f(y)|\geq |x-y|$. ATC there exists a $k<1$ such that for all $x\neq y$, $|f(x)-f(y)|\leq k|x-y|$. 
+
+            Take $x=0.5$, and $0.5>y>\frac{k}{2}$, which means $|x-y|=x-y$ and $|f(x)-f(y)|=f(x)-f(y)$. Then for some $c\in (\frac{k}{2},0.5)$, $f'(c)(x-y)=f(x)-f(y)$, and $f'(c)>k$. That means $f'(c)(x-y)\leq k(x-y)$, so $f'(c)\leq k$, which is a contradiction.
+        \end{proof}
+        \item \begin{proof}
+            Take an arbitrary point $x_0\in M$, and define $x_n=f(x_{n-1})$. This is a sequence in $M$, so it must have a compact subsequence $y_n\to y$, and since $f$ is continuous, $f(y_n)\to f(y)$. We can show $y$ is our fixed point by showing $f(y)=y$. 
+
+            The way we will do this is by considering the function $g(x)=d(x,f(x))$. This will be continuous as it is based on the metric and another continuous function $f$, so limits are preserved and $g(y_n)\to g(y)$, and $g(f(y_n))\to g(f(y))$. The sequence $g(x_n)$ is also reducing: $g(x_{n+1})=d(f(x_n),f(f(x_n)))<d(x_n,f(x_n))=g(x_n)$ since this is a weak contraction. It is bounded below by 0, so it must converge and the value is $g(x_n)\to g(y)$ and $g(x_n)\to g(f(y))$ as 2 of its subsequences converge to these points. By the uniqueness of limits, $g(f(y))=g(y)$. 
+
+            That means $d(y,f(y))=d(f(y),f(f(y))$, which would produce a contradiction with the weak contraction assumption of unequal terms unless $y=f(y)$. 
+
+            ATC there exists $p\neq p'\in M$ such that both are fixed points, then $|f(p)-f(p')|=|p-p'|$, so this is not a weak contraction.
+        \end{proof}
+    \end{enumerate}
+    \newpage
+    \setcounter{enumi}{27}
+    \item
+    {\itshape Suppose that $f:\bbR\to\bbR$ is differentiable and its derivative satisfies $|f'(x)|<1$ for all $x\in\bbR$.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Is $f$ a contraction?
+        \item A weak one?
+        \item Does it have a fixed-point?
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item 
+        Consider a function $f(x)=\begin{cases}
+    0.5 &x<2\\
+    1-\frac{1}{x} &x\geq 2
+\end{cases}.$ Then $f$ is continuous, so $F(x)=\int^x_0f(t)dt$ will be continuous with $F'(x)=f(x)$ based on the FTC. Now $0<f(x)<1$ for all $x\in \bbR$ so $|F'(x)|<1$ and it meets the hypothesis, and it can be seen that $F$ and $f$ are increasing, and $f$ is strictly increasing for $x\geq 2$.
+
+ATC there exists a $0<k<1$ such that for all $x\neq y\in \bbR$, $|F(x)-F(y)|\leq k|x-y|$. Take $a>b>\max(2,\frac{1}{1-k})$. As $b>\frac{1}{1-k}$ we have $\frac{1}{b}<1-k$, so $f(b)=1-\frac{1}{b}>k$. Then for all $c\in (b,a)$, as $c>b\geq 2$ and $f$ is increasing for $x\geq 2$, we have $$f(c)>f(b)>k>0.$$ By the MVT, $F$ increasing, and $a>b$, there exists a $c\in (b,a)$ such that $$|F(a)-F(b)|=F(a)-F(b)=(a-b)f(c)=|a-b||f(c)|,$$ and by our assumption that this $k$ works as a Lipschitz constant, $$|a-b||f(c)|\leq k|a-b|\iff f(c)\leq k,$$ which is a contradiction. Therefore it is not necessarily a contraction.
+
+        
+        \item This is not necessarily a contraction but it will be a weak contraction. Consider any $x\neq y\in \bbR$ WLOG $x<y$, then for some $c\in (x,y)$ we have $(f(y)-f(x))=(y-x)\cdot f'(c)$. That means $$|(y-x)\cdot f'(c)|<|y-x|\iff |f'(c)|<\frac{|y-x|}{|y-x|}=1,$$ so this is a weak contraction.
+
+        \item It will not as the domain is not compact and it is not a contraction. Consider $f(x)=\sqrt{1+x^2}$. The derivative is $f'(x)=\frac{x}{\sqrt{1+x^2}}$, and $\sqrt{1+x^2}>\sqrt{x^2}\geq |x|$, so $|f'(x)|=\frac{|x|}{\sqrt{1+x^2}}<1$. 
+
+        It has no fixed points as $$x=\sqrt{1+x^2}\iff x^2=1+x^2\iff 1=0.$$
+    \end{enumerate}
+    \newpage
+    \setcounter{enumi}{29}
+    \item
+    {\itshape Give an example of a continuous map of a compact, nonempty, path-connected metric space into itself that has no fixed-point.\par}
+    \medskip
+     \begin{proof}
+    The set $S^1=\{e^{i\theta}:\theta\in [0,2\pi)\}$(complex representation). Let $f:S^1\to S^1$ be defined as $f(e^{i\theta})=e^{i(\theta+1)}$. This is the same as $f(z)=e^{i}z$, so it does not depend on the choice of $\theta$ (mod $2\pi$), and it sends $S^1$ to $S^1$ as $|e^iz|=|z|=1$.
+
+    $S^1$ is compact, non-empty and path connected (any $e^{i\alpha}$ and $e^{i\beta}$ are joined by the path $t\mapsto e^{it}$ for $t$ between $\alpha$ and $\beta$) metric space (euclidean metric or angle difference metric), and the function is clearly continuous, as it is multiplication by the fixed number $e^i$.
+
+    Finally, $f$ has no fixed point. ATC $f(z)=z$ for some $z\in S^1$, then $e^iz=z$, and as $z\neq0$ we get $e^i=1$. But $e^i=\cos(1)+i\sin(1)$ and $\sin(1)\neq0$ as $0<1<\pi$, so $e^i\neq1$, which is a contradiction.
+\end{proof}
+    \newpage
+    \setcounter{enumi}{33}
+    \item
+    {\itshape Consider the ODE $y'=2\sqrt{|y|}$ where $y\in\bbR$.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Show that there are many solutions to this ODE, all with the same initial condition $y(0)=0$. Not only does $y(t)=0$ solve the ODE, but also $y(t)=t^2$ does for $t\geq0$.
+        \item Find and graph other solutions such as $y(t)=0$ for $t\leq c$ and $y(t)=(t-c)^2$ for $t\geq c>0$.
+        \item Does the existence of these nonunique solutions to the ODE contradict Picard's Theorem? Explain.
+        \item Find all solutions with initial condition $y(0)=0$.
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item Consider $y(t)=0$. Then $y'=0$, so $0=2\sqrt{|0|}$, so this satifies the ODE. 
+
+        Consider $y(t)=t^2$. Then $y'=2t$, and $2\sqrt{t^2}=2t$, so this satisfies the ODE.
+
+        2=many.
+        \item Found one other solution. $y(t)=(t-c)^2$, then $y'=2(t-c)^2$, and $2\sqrt{|y(t)|}=2(t-c)$, so this is a solution. 
+
+        Graph! https://www.desmos.com/calculator/6lfyyegnbw
+        
+        \item This does not contradict Picards theorem as $F$ is not a contraction as $|y|$ approaches 0. For example, consider $|y|=0.001$ and $0.9$. Then $|F(x)-F(y)|=0.917...$ and $|x-y|=0.899$, so it cannot be a contraction. This means the function has no unique fixed point.
+        \item First, let us assume $y\neq 0$, and rearrange the diff eq and do indefinite integration with respect to $t$ using the chain rule: \begin{align*}
+    &\frac{dy}{dt}=2\sqrt{|y|}\\
+    \implies&\frac{1}{\sqrt{|y|}}\frac{dy}{dt}=2\\
+    \implies&\int\frac{1}{\sqrt{|y|}}\frac{dy}{dt}dt=\int2dt\\
+    \implies&\int\frac{1}{\sqrt{|y|}}dy=2t+C\\
+    \implies&\frac{2y}{\sqrt{|y|}}=2t+C\\
+    \implies&\frac{y}{\sqrt{|y|}}=t+C \quad\text{$C=C/2$, not changing name as constant}
+\end{align*}
+The value of $C$ is arbitrary: It can be any real number since we are considering all possible solutions. 
+
+For any $y\neq 0$, it must be modeled by this equation, and $y(0)=0$. We know that $y'\geq 0$ based on the diff eq we got, so the function is increasing and any $y(t)<0$ implies $t<0$ and $y(t)>0$ implies $t>0$. We can assume the non-trivial case that the function is not the 0 function.
+
+Take $y>0$, and $y/\sqrt{|y|}=\sqrt{y}$, so $\sqrt{y}=t+C$ and $y=(t+C)^2$, where $t+C>0$ as $\sqrt{y}>0$. As $y$ is increasing, the set where $y>0$ is an interval $(a,\infty)$, and $a\geq 0$ as $y(t)>0$ implies $t>0$. On this interval $y=(t+C)^2$, and by continuity $y(a)=0$, so $(a+C)^2=0$, which means $-C=a\geq 0$. (Directly, if $-C<0$, then $t=0>-C$ would give $y(0)=C^2>0$, contradicting $y(0)=0$.) So $y=(t-a)^2$ for $t\in(a,\infty)$, and $y=0$ on $[0,a]$ as $y\geq 0$ there and $y$ is not positive.
+
+Now $y<0$. (This $C$ is different and unrelated to previous $C$). Here $y/\sqrt{|y|}=-\sqrt{|y|}$, so $-\sqrt{|y|}=t+C$, which means $|y|=(t+C)^2$ and $y=-(t+C)^2$, where $t+C<0$ as $\sqrt{|y|}>0$. By a symmetric argument, the set where $y<0$ is an interval $(-\infty,b)$ with $b=-C\leq 0$, so $y=-(t-b)^2$ for $t\in(-\infty,b)$, and $y=0$ on $[b,0]$.
+
+Take $a\in[0,\infty]$ and $b\in[-\infty,0]$ (where $a=\infty$ means the function never leaves $0$ for positive $t$, and $b=-\infty$ means the same for negative $t$). The functions are $$y(t)=\begin{cases}
+    (t-a)^2&t>a\\
+    0&b\leq t\leq a\\
+    -(t-b)^2&t<b
+\end{cases}$$ The first and third pieces take a value of $0$ at their endpoints, so we can just draw a line of $0$ values in the middle. So the function starts at $0$, and going through positive $t$ it stays on the line for $a$ distance, then will have to be modeled by $(t-a)^2$, and similarly for the negative direction, where it follows $-(t-b)^2$. Taking $a=\infty$ and $b=-\infty$ gives the constant $0$ function.
+
+Conversely, each of these functions is a solution. On $t>a$, $y'=2(t-a)=2\sqrt{|y|}$, on $t<b$, $y'=-2(t-b)=2(b-t)=2\sqrt{|y|}$, and on $[b,a]$ both sides are $0$. At $t=a$ and $t=b$ the one-sided derivatives are both $0$, so $y$ is differentiable there with $y'=0=2\sqrt{|y|}$. 
+\end{enumerate}
+    \newpage
+    \setcounter{enumi}{34}
+    \item
+    {\itshape Consider the ODE $x'=x^2$ on $\bbR$. Find the solution of the ODE with initial condition $x_0$. Are the solutions to this ODE defined for all time or do they escape to infinity in finite time?\par}
+    \medskip
+     The solution is $x(t)=\frac{x_0}{1-tx_0}$. Its the same method of integration as 34(d) and then finding $C$ using the $x(0)=x_0$ values. As $x'=x^2$, the function is increasing rapidly, so it blows up. Specifically, as $t\to \frac{1}{x_0}$, $x(t)\to \pm \infty$. 
+\end{enumerate}
+\newpage
+\section{More Prelim problems}
+\begin{enumerate}
+    \setcounter{enumi}{0}
+    \item
+    {\itshape Let $f$ and $f_n$, $n\in\bbN$, be functions from $\bbR$ to $\bbR$. Assume that $f_n(x_n)\to f(x)$ as $n\to\infty$ and $x_n\to x$. Show that $f$ is continuous. (Note: The functions $f_n$ are not assumed to be continuous.)\par}
+    \medskip
+     First we will show that for all $y\in \bbR$, $f_n(y)\to f(y)$. This is by our hypothesis, the sequence $y_n=y$ converges to $y$, so $f_n(y_n)=f_n(y)\to f(y)$. So $(f_n)\to f$ pointwise.
+
+    Now to show continuity at a point $x\in \bbR$, ATC there exists an $\epsilon>0$ such that for all $\delta>0$, there exists $y\in \bbR$ such that $|x-y|<\delta$ and $|f(x)-f(y)|\geq \epsilon$. Let $y_n$ be a $y$ value that meets this condition when $\delta=\frac{1}{n}$, so $y_n\to x$. 
+
+    Now we will define a new series $x_n$ a bit weirdly, but stick with me. Let $\epsilon'=0.5\epsilon$, and consider any $y_i$. For this $y_i$, there exists an $N_i'\in \bbN$ such that for all $n\geq N_i'$, $|f_n(y_i)-f(y_i)|<\epsilon'$ (pointwise convergence shown above). Let $N_i=\max(N_i',i)$. So we will create a recursive process, moving through $y_n$, not $x_n$: Let $$x_1=x_2=...=x_{N_1}=y_1.$$ 
+
+    In the recursive process, if we have moved till $y_j$, we have defined a finite number of terms of $(x_n)$. Let $x_{S_j}$ be the last term we defined. We can now define for all $S_j<m\leq \max(S_j+1, N_{j+1})$, $x_m=y_{j+1}$. It is evident that $x_n\to x$ as it only contains elements of $(y_n)$ in the order that the sequence gives them. 
+    
+    Now consider $M$ such that if $n\geq M$ then $|f_n(x_n)-f(x)|<\epsilon'$. Now this $x_{M}=y_j$ for some $j\in \bbN$, and then we know that $N=S_{j}\geq M$ based on how we defined our series $(x_n)$. This is the last element of $(x_n)$ which is equal to $y_j$. For this $N$, $|f_N(x_N)-f(x)|<\epsilon'$ holds, and so does $|f_N(x_N)-f(x_N)|<\epsilon'$ because of our definition of $x_N$. Therefore with the triangle inequality we get $$|f(x_N)-f(x)|\leq |f_N(x_N)-f(x)|+|f_N(x_N)-f(x_N)|<2\epsilon'=\epsilon.$$ 
+
+    This is a contradiction: we chose the series $(y_n)$ and $(x_n)$ specifically so that the difference between the mappings was $\geq \epsilon$.
+    \newpage
+    \setcounter{enumi}{1}
+    \item
+    {\itshape Suppose that $f_n\in C^0$ and for each $x\in[a,b]$, $$f_1(x)\geq f_2(x)\geq\dots,$$ and $\displaystyle\lim_{n\to\infty}f_n(x)=0$. Is the sequence equicontinuous? Give a proof or counterexample. [Hint: Does $f_n(x)$ converge uniformly to $0$, or does it not?]\par}
+    \medskip
+     We know the function converges uniformly by Dinis theorem(Q24 last weeks pset, all of these functions will clearly only take positive values because they're decreasing and converge to 0). Each individual function is uniformly continuous, so for $\epsilon>0$ there is a $\delta_i>0$ such that if $|x-y|<\delta_i$ then $|f_i(x)-f_i(y)|<\epsilon$.
+
+    We can show these are equicontinuous. Consider an $\epsilon>0$, and an $N\in \bbN$ such that for all $n\geq N$ we get for all $x\in [a,b]$ that $|f_n(x)|<0.5\epsilon$. Considering any $x,y\in [a,b]$, we then have that $$|f_n(x)-f_n(y)|\leq |f_n(x)|+|f_n(y)|<\epsilon.$$ 
+    
+    We are left with $N-1$ functions for which this doesnt work, and since this is finite, we can just take $\delta=\min\{\delta_i:i\in [N-1]\}$, and now for all $i\in\bbN$, for any $|x-y|<\delta$, we get $|f_i(x)-f_i(y)|<\epsilon$.
+    \newpage
+    \setcounter{enumi}{11}
+    \item
+    {\itshape Let $f:[0,1]\to\bbR$ be continuously differentiable, with $f(0)=0$. Prove that $$\norm{f}^2\leq\int_0^1(f'(x))^2\,dx$$ where $\norm{f}=\sup\{|f(t)|:0\leq t\leq1\}$.\par}
+    \medskip
+     \begin{proof}
+        There is the inner product on functions to which you can apply cauchy schwarz: $\int^b_af(x)g(x)dx\leq \sqrt{\int^b_af(x)^2dx}\cdot \sqrt{\int^b_ag(x)^2dx}$. 
+
+        Let $g(x)=1$, and we can write $f(x)=\int^x_0f'(x)$. Applying Cauchy Schwarz to $g(x)$ and $f'(x)$ we get\begin{align*}
+            &\int^x_0f'(x)dx\leq \sqrt{\int^x_0f'(x)^2dx}\cdot \sqrt{\int^x_01dx}\\
+            \implies&(\int^x_0f'(x)dx)^2\leq \int^x_0f'(x)^2dx\cdot \int^x_01dx\\
+            \implies&f(x)^2\leq \int^x_0f'(x)^2dx.
+        \end{align*}
+
+        For some $t\in [0,1]$ we have $|f(t)|=||f||$ by the extreme value theorem, so $f(t)^2=||f||^2$. As $\frac{d}{dx} \int^x_0f'(x)^2dx=f'(x)^2\geq 0$, this is an increasing function, so $$||f||^2=f(t)^2\leq \int^t_0f'(x)^2dx\leq \int^1_0f'(x)^2dx.$$
+    \end{proof}
+    \newpage
+    \setcounter{enumi}{12}
+    \item
+    {\itshape Let $f_n:\bbR\to\bbR$ be differentiable functions, $n=1,2,\dots$, with $f_n(0)=0$ and $|f_n'(x)|\leq2$ for all $n,x$. Suppose that $$\lim_{n\to\infty}f_n(x)=g(x)$$ for all $x$. Prove that $g$ is continuous.\par}
+    \medskip
+     \begin{proof}
+        Take an $x\in \bbR$ and an $\epsilon>0$. The derivatives of all $f_n$ are bounded by 2, so considering all $y\in \bbR$ such that $|y-x|<\delta=\frac{\epsilon}{6}$, we get $|f_n(x)-f_n(y)|\leq 2|x-y|<\frac{\epsilon}{3}$. 
+
+        Now consider a $y\in \bbR$ such that $|x-y|<\delta$, then $N_1, N_2\in \bbN$ such that if $n\geq N_1$ then $|f_n(x)-g(x)|<\frac{\epsilon}{3}$, and if $m\geq N_2$ then $|f_m(y)-g(y)|<\frac{\epsilon}{3}$. Take $N=\max(N_1,N_2)$, and triangle inequality:
+        $$|g(x)-g(y)|\leq |g(x)-f_N(x)|+|f_N(x)-f_N(y)|+|f_N(y)-g(y)|<\epsilon.$$ Therefore $g$ is continuous at $x$
+    \end{proof}
+    
+\end{enumerate}
+\end{document}

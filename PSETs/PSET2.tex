@@ -1,0 +1,305 @@
+\documentclass[12pt]{article}
+\usepackage{mystyle}
+
+\begin{document}
+
+\pagestyle{plain}
+
+
+%%---  sheet number for theorem counter
+%\setcounter{section}{1}   
+
+\begin{center}
+{\large Honors Analysis HW2} \\ 
+\vspace{.2in}  
+Aditya Vikram Sanghi\\
+\end{center}
+
+\bigskip \bigskip
+\begin{enumerate}
+    \setcounter{enumi}{4}
+    \item
+    {\itshape For $p,q\in S^1$, the unit circle in the plane, let $$d_a(p,q)=\min\{|\theta(p)-\theta(q)|,\ 2\pi-|\theta(p)-\theta(q)|\}$$ where $\theta(z)\in[0,2\pi)$ refers to the angle that $z$ makes with the positive $x$-axis. Use your geometric talent to prove that $d_a$ is a metric on $S^1$.\par}
+    \medskip
+     \begin{proof}
+        The 3 requirements for a metric are the following:\begin{enumerate}
+            \item Positive definiteness
+
+            This is trivial from the definition of the metric. Among the 2 elements considered for the minimum, one is always positive due to the absolute surrounding it, the other is $2\pi-|\measuredangle (p)-\measuredangle(q)|$, and due to the bounds of $\measuredangle(z)$, we know $|\measuredangle (p)-\measuredangle(q)|<2\pi$. Therefore both arguemnts are positive and the minimum will be aswell.
+
+            Furthermore, only the first element can be equal to 0(bounds above), and this is also only possible $|\measuredangle(p)-\measuredangle(q)|=0$, and since each coordinate makes a unique angle with the positive $x$ axis, $p=q$ for $d(p,q)=0$.
+            \item Symmetry
+
+            The modulus in the definition gives us this as $|\measuredangle(p)-\measuredangle(q)|=|\measuredangle(q)-\measuredangle(p)|$.
+
+            \item Triangle inequality
+
+            We want to show $d(x,y)+d(y,z)\geq d(x,z)$ for $x,y,z\in S^1$. The way I am choosing to do this is splitting it based on whether the absolute difference in angles is $\leq\pi$ or $>$ $\pi$. If the angle difference is $\leq$ $\pi$, the first element from the minimum function will be chosen, $>\pi$ would mean the 2nd element is chosen.
+
+                        Due to symmetry, we can reduce some cases as $d(x,y)$ and $d(y,z)$ can be treated identically (swapping the roles of $x$ and $z$). Furthermore, I will use the notation $x_a=\measuredangle(x)$, and write $a=|x_a-y_a|$, $b=|y_a-z_a|$, $c=|x_a-z_a|$, all of which lie in $[0,2\pi)$. Then $d(x,y)=\min(a,2\pi-a)$, $d(y,z)=\min(b,2\pi-b)$ and $d(x,z)=\min(c,2\pi-c)$. Note that in all cases $d(x,z)\leq c$ and $d(x,z)\leq 2\pi-c$.
+            \begin{enumerate}
+                \item $a\leq \pi$ and $b\leq \pi$\\
+                Here $d(x,y)+d(y,z)=a+b$. By the base triangle inequality, $a+b=|x_a-y_a|+|y_a-z_a|\geq |x_a-z_a|=c\geq d(x,z)$.
+                \item $a>\pi$ and $b>\pi$\\
+                Here $d(x,y)+d(y,z)=4\pi-a-b$. We first show $x$ and $z$ lie on the same side of $y$. If $y_a<\pi$, then $y_a-x_a<\pi$, so $a>\pi$ forces $x_a>y_a$, and likewise $z_a>y_a$. If $y_a\geq \pi$, then $x_a-y_a<\pi$, so $a>\pi$ forces $x_a<y_a$, and likewise $z_a<y_a$. In both cases $x_a-y_a$ and $z_a-y_a$ have the same sign, so
+                $$c=|(x_a-y_a)-(z_a-y_a)|=|a-b|.$$
+                Therefore
+                $$4\pi-a-b-c=4\pi-a-b-|a-b|=4\pi-2\max(a,b)>0,$$
+                as $a,b<2\pi$. So $d(x,y)+d(y,z)>c\geq d(x,z)$.
+                \item $a\leq \pi$ and $b>\pi$\\
+                Here $d(x,y)+d(y,z)=a+2\pi-b$. By the base triangle inequality, $b=|y_a-z_a|\leq |y_a-x_a|+|x_a-z_a|=a+c$, so $c\geq b-a$. Therefore
+                $$d(x,z)\leq 2\pi-c\leq 2\pi-(b-a)=a+2\pi-b=d(x,y)+d(y,z).$$
+                \item $a>\pi$ and $b\leq \pi$\\
+                This is case (c) with the roles of $x$ and $z$ swapped, which is allowed by the symmetry of $d$.
+            \end{enumerate}
+            These cases cover all possibilities, so $d(x,y)+d(y,z)\geq d(x,z)$ for all $x,y,z\in S^1$.
+        \end{enumerate}
+    \end{proof}
+    \setcounter{enumi}{5}
+    \item
+    {\itshape For $p,q\in[0,\pi/2)$ let $$d_s(p,q)=\sin|p-q|.$$ Use your calculus talent to decide whether $d_s$ is a metric.\par}
+    \medskip
+     \begin{proof}
+        The 3 requirements for a metric are the following:\begin{enumerate}
+            \item Positive definiteness
+            
+            When considering $p,q\in [0,\pi/2)$, due to these bounds we know $0\leq |p-q|<\pi/2$. This means $\sin|p-q|$ can never take negative values.
+            
+            \item Symmetry
+            
+            $d(p,q)=\sin|p-q|=\sin|q-p|=d(q,p)$
+
+            \item Triangle inequality
+
+            Let $p,q,r\in [0,2\pi)$ and $a=p-q,b=q-r$, and therefore $a+b=p-r$. Without a loss of generality, assume $|a|\geq |b|$ and atleast one term is non 0. Therefore, we must show $\sin|a|+\sin|b|\geq \sin|a+b|$. The question says to use our calculus knowledge, so I am applying the Mean Value Theorem as well as the fact that $\frac{d}{dx}\sin x=\cos x$, and $\cos x$ is decreasing on $[0,\pi/2)$. You can do this through trigonometric identities, but thats boring.
+
+            Consider a function $f(x)=\sin x$. There exists an $m\in (0,|b|)$ such that $f(|b|)-f(0)=(|b|-0)\cdot \cos m$. There exists an $m'\in (|a|,|a+b|)$ such that $f(|a+b|)-f(|a|)=((a+b)-a)\cdot \cos m'$. As $m'>|a|\geq |b|>m$, we have that $\cos m'<\cos m$. 
+
+            We can simplify both equations to \begin{align*}
+                \sin |b|&=|b|\cos m\\
+                \sin |a+b|-\sin |a|&=|b|\cos m'
+            \end{align*}
+            Comparing the 2 right hand sides, we get $\sin |b|>\sin |a+b|-\sin |a|$, so we have shown the strict inequality version of the triangle inequality. If we set $p=q=r=0$, we get $a=b=0$, so $\sin |a|+\sin |b|=\sin|a+b|=0$ the non strict inequality is shown.
+        \end{enumerate}
+    \end{proof}
+    \setcounter{enumi}{6}
+    \item
+    {\itshape Prove that every convergent sequence $(p_n)$ in a metric space $M$ is bounded, i.e., that for some $r>0$, some $q\in M$, and all $n\in\bbN$, we have $p_n\in M_rq$.\par}
+    \medskip
+     Let $(p_n)$ be a sequence that convergent, and therefore there exists an $N\in \bbN$ such that if $m\geq n\geq N$, then $|p_n-p_m|<4.396$. There exists a finite number of elements in $\{p_k:k\in \bbN,k<M\}$, so these can be ordered and they have a minimum and maximum, call these $a$ and $b$ respectively. All $p_n$ such that $n\geq N$ are bounded by $p_N-4.396<p_n<p_N+4.396$. Let $q=\min(a,p_N-4.396)$, so this is a lower bound for all elements, and $r=\max(b,p_N+4.396)-p$, so $B_r(q)$ contains all elements of the sequence.
+    \setcounter{enumi}{8}
+    \item
+    {\itshape A sequence $(x_n)$ in $\bbR$ \textbf{increases} if $n<m$ implies $x_n\leq x_m$. It \textbf{strictly increases} if $n<m$ implies $x_n<x_m$. It \textbf{decreases} or \textbf{strictly decreases} if $n<m$ always implies $x_n\geq x_m$ or always implies $x_n>x_m$. A sequence is \textbf{monotone} if it increases or it decreases. Prove that every sequence in $\bbR$ which is monotone and bounded converges in $\bbR$.\par}
+    \medskip
+     Assume the sequence $(p_n)$ is increasing and bounded. We will show it converges to its supremum. Let $s=\sup(p_n)$, and consider an $\epsilon>0$. By the rules of the supremum, there exists an element $N\in \bbN$ such that $s-\epsilon<x_N\leq s$. Consider any elemenet $m\geq N$, then $s-\epsilon<x_N\leq x_n\leq s$, and we can add $-s$ and multiply by $-1$ to result in $\epsilon>s-x_n>0$. This means for all $n\geq N$, $s-x_n=|x_n-s|<\epsilon$, and since $\epsilon$ was arbitrary, the series converges to $s$.
+
+    The proof for the monotonically decreasing is the same, with some of the words swapped. 
+    
+    Assume the sequence $(p_n)$ is decreasing and bounded. We will show it converges to its infimum. Let $i=\inf(p_n)$, and consider an $\epsilon>0$. By the rules of the infimum, there exists an element $N\in \bbN$ such that $i+\epsilon>x_N\geq i$. Consider any elemenet $m\geq N$, then $i+\epsilon>x_N\geq x_n\geq i$, and we can add $-i$ and we get $\epsilon>x_n-i\geq 0$. This means for all $n\geq N$, $x_n-i=|x_n-i|<\epsilon$, and since $\epsilon$ was arbitrary, the series converges to $i$.
+    \setcounter{enumi}{10}
+    \item
+    {\itshape Let $(x_n)$ be a sequence in $\bbR$.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Prove that $(x_n)$ has a monotone subsequence.
+        \item How can you deduce that every bounded sequence in $\bbR$ has a convergent subsequence?
+        \item Infer that you have a second proof of the Bolzano-Weierstrass Theorem in $\bbR$.
+        \item What about the Heine-Borel Theorem?
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+        The first case I will take is the unbounded case. This means either an upperbound or lower bound does not exist, which means (2 subcases) that you can always choose an element greater than or less than the current element(depending on the subcase) as infinite of such elements exist and you only have eliminated and create a monotone sequence. Assume no above bound, and take $y_1=x_4$. Now for any $x_{n-1}$, there exists infinite elements greater than it, so there are also infinite indexes referring to values greater than it. So we can define $y_n=x_i$ such that if $y_{n-1}=x_j$, then $j<i$, and $x_i>x_j$. The lower bound not existing proof is symmetric.
+
+        Now the more painful, but more interesting, case is when its bounded.
+        
+        Let us first exclude a simple case, where there exists an $i\in \bbN$ such that there exists an infinite $k\in \bbN$ where $x_i=x_k$. This would allow the construction of a constant subsequence by just ordering all $k$, so it would be monotonic. 
+        
+        Let \begin{align*}
+            I&=\{n\in \bbN:\text{There are infinite $k\in \bbN$ such that }x_k> x_n\}\\
+            U&=\{n\in \bbN:\text{There are infinite $k\in \bbN$ such that }x_k< x_n\}\\
+        \end{align*}
+        One of these sets must be non empty, as given any element $x_i$ of the series it must have an infinite number of elements less than or greater than $x_i$ and therefore that index would belong to atleast one of these sets. We can also show that either $I$ or $U$ must be infinite with the following proof:
+
+        ATC $I$ and $U$ are both finite. Then consider any element $x_i$ such that $i\notin I\cup U$, which exists as there are infinite possible $i$ while both the sets are finite. This must have an infinite number of elements less than or greater than $x_i$ so it is a part of one of these sets.
+
+        Now we can split it into cases based on which one of them is infinite to construct the monotonic subsequence. If both are infinite, these cases do not require that the other is finite, so just choose any.
+        \begin{enumerate}
+            \item $I$ is infinite
+
+            First we must consider the sub case that there is a $k\in I$ such that for all $i\in I$, $x_k\geq x_i$.
+            
+            Then the set $J_1=\{j\in \bbN:x_j>x_k\}$ will be infinite, and for all $j\in J_1$, the set $\{i\in \bbN|x_i>x_j\}$ is finite, otherwise this $j$ meets the condition to be in $I$ and $x_j>x_k$. Let $y_1=\min J_1$, and we can recursively define the rest of this series. 
+            
+            An element $y_{m-1}=x_j$ for some $j\in J_{m-1}$. Let $J_m=J_{m-1}\setminus([j]\cup\{i\in \bbN|x_i>x_j\})$. Then let $y_m=x_{\min J_m}$. This defines the subsequence so that it is always decreasing.
+
+            Now consider the subcase that $\not\exists k\in I$ such that for all $i\in I, x_k\geq x_i$. 
+            
+            As the series is bounded, there is some $s=\sup \{x_i:i\in I\}$. For any $j\in I$, there exists an infinite number of indexes $i\in I$ such that $x_j<x_i<s$ by the properties of the supremum. Let $y_1=\min I$, and $I_1=I$. Now we can define the rest of the series recursively, so consider the $j\in \bbN$ such that $y_{n-1}=x_j$. Let $$I_n=I_{n-1}\setminus([j]\cup\{i\in \bbN:x_i<x_j\}),$$ and $I_m$ is still infinite due to the properties of the supremum mentioned above(still infinite $i\in I$ such that $x_i>x_j$) and the fact that $[j]$ is finite. Then let $y_n=\min I_m$.
+            \item $U$ is infinite \textcolor{red}{Please dont bother reading this, I copied and pasted and switched words. It mirrors the previous case.}
+
+            First we must consider the sub case that there is a $k\in U$ such that for all $i\in U$, $x_k\leq x_i$.
+            
+            Then the set $J_1=\{j\in \bbN:x_j<x_k\}$ will be infinite, and for all $j\in J_1$, the set $\{i\in \bbN|x_i<x_j\}$ is finite, otherwise this $j$ meets the condition to be in $U$ and $x_j<x_k$. Let $y_1=\min J_1$, and we can recursively define the rest of this series. 
+            
+            An element $y_{m-1}=x_j$ for some $j\in J_{m-1}$. Let $J_m=J_{m-1}\setminus([j]\cup\{i\in \bbN|x_i<x_j\})$. Then let $y_m=x_{\min J_m}$. This defines the subsequence so that it is always increasing.
+
+            Now consider the subcase that $\not\exists k\in U$ such that for all $i\in U, x_k\leq x_i$. 
+            
+            As the series is bounded, there is some $s=\inf \{x_i:i\in U\}$. For any $j\in U$, there exists an infinite number of indexes $i\in U$ such that $s<x_i<x_j$ by the properties of the infimum. Let $y_1=\min U$, and $U_1=U$. Now we can define the rest of the series recursively, so consider the $j\in \bbN$ such that $y_{n-1}=x_j$. Let $$U_n=U_{n-1}\setminus([j]\cup\{i\in \bbN:x_i>x_j\}),$$ and $U_n$ is still infinite due to the properties of the infimum mentioned above (still infinite $i\in U$ such that $x_i<x_j$) and the fact that $[j]$ is finite. Then let $y_n=\min U_n$.
+        \end{enumerate}
+    \end{proof}
+    \item \begin{proof}
+        Question 9. Bounded + Monotic is the hypothesis, we just showed every bounded sequence has a monotonic subsequence, so this converges to one of its bounds.
+    \end{proof}
+    \item \begin{proof}
+        I inferred.
+    \end{proof}
+    \item \begin{proof}
+        The forward direction is given by Bolzano-Weierstrass Theorem and the definition of closed in-terms of sequences, so I guess we created an alternate proof of it in $\bbR$, which could be extended to $\bbR^n$ using the method shown in class. The reverse direction should be the same however.
+    \end{proof}
+    \end{enumerate}
+    \setcounter{enumi}{11}
+    \item
+    {\itshape Let $(p_n)$ be a sequence and $f:\bbN\to\bbN$ be a bijection. The sequence $(q_k)_{k\in\bbN}$ with $q_k=p_{f(k)}$ is a \textbf{rearrangement} of $(p_n)$.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Are limits of a sequence unaffected by rearrangement?
+        \item What if $f$ is an injection?
+        \item A surjection?
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            Consider a sequence $(p_n)\to p$ and a limit $p$. Let $f:\bbN\to \bbN$ be a bijection, and $q_n=p_{f(n)}$. Consider an $\epsilon>0$, and we want to show $q_n$ converges to $p$. There exists an $N$ such that if $m\geq N$, $|p_n-p|<\epsilon$. Let $N'=\max f(\{n\in \bbN:n<N\})$. Consider an $m\geq N'$, then $q_m=p_n$ such that $n\geq N$. That means $|q_m-p|<\epsilon$. (Ok there is some considerable hand-waving in that last step but I'm really lazy). As the inverse function of $f$ exists, this becomes an if an only if, where $p_n\to p\iff q_n\to p$, and $p_n$ doesnt converge iff $q_n$ doesnt converge. 
+        \end{proof}
+        \item \begin{proof}
+            The rearrangement being an injection changes things. This would mean there is a bijection with a subsequence $(y_n)$, which in the case the overall sequence $(p_n)$ converges, would also converge to the same point. If $(p_n)$ does not converge, and the subsequence converges, then $(q_n)$ would also converge by the previous part.
+        \end{proof}
+        \item \begin{proof}
+            This case is really only different when its a surjection but not an injection. Then we can construct a subsequence $(x_n)$ of $(q_n)$ which just skips every element when it refers to an element that's already been mapped to. Let $A_1=\{f(1)\}$ and $x_1=q_1=p_{f(1)}$ and we will use this to define the subsequence inductively. Let $A_m=\{f(n):n\in\bbN,f(n)\notin A_{m-1}\}$ and $x_m=\min\{n\in \bbN:f(n)\notin A_{m-1}\}$.
+            
+            This subsequence would have a bijection with $(p_n)$ as every element would be mapped due to surjectivity, and our construction makes it injective. Therefore if $p_n$ does not converge to a limit, neither does $(q_n)$ as you cannot have a convergent sequence with a non-convergent subsequence. 
+
+            We cannot claim the converse though, we can construct a $(q_n)$ such that even if $(p_n)$ converges, it would not converge, assuming $(p_n)$ is non constant(then no matter the rearangment, injective surjective or neither both still converge). Let $a\in (p_n)$ such that $a\neq p$, and let $f(n)=\begin{cases}
+                a&n \text{ is odd}\\
+                n&\text {$n$ is even}
+            \end{cases}$
+
+            This creates a sequence that will never converge to $p$ as $d(p,a)>0$.
+        \end{proof}
+    \end{enumerate}
+    \setcounter{enumi}{12}
+    \item
+    {\itshape Assume that $f:M\to N$ is a function from one metric space to another which satisfies the following condition: If a sequence $(p_n)$ in $M$ converges then the sequence $(f(p_n))$ in $N$ converges. Prove that $f$ is continuous. [This result improves Theorem 4.]\par}
+    \medskip
+     \begin{proof}
+         We first want to show for a convergent sequence $(x_n)$ whos limit is $x$, the limit of $f(x_n)$ is $f(x)$. To do this consider the sequence $(y_n)$ which is defined, for every even $n$, as $y_n=x_{\frac{n}{2}}$ and for odd $n$ $y_n=x$. This sequence will converge to $x$, and therefore $f(y_n)$ will converge. Consider the subsequence of $f(y_n)$ defined as $z_n=f(y_{2n-1})$, so for all $n\in \bbN$, $z_n=f(x)$. Therefore this subsequence converges to $f(x)$, and as all subsequences must converge to the same element as the series, $(f(y_n))$ converges to $f(x)$, aswell as $(f(x_n))$ as it is a subsequence of $(f(y_n))$.
+
+         Now assume towards contradiction this property is true but the function is not continuous. Consider an $x\in M$ such that there exists an $\epsilon$, for which there exists no $\delta$ where for all $y\in M$, if $d(y, x)<\delta$, then $d(f(y),f(x))<\epsilon$. Now consider a series $(x_n)$ defined as $x_n=y$ where $d(x,y)<\frac{1}{n}$ and $d(x,y)\geq \epsilon$. If $k\in \bbN$ such that $x_k$ cannot exist, then $\delta=\frac{1}{k}$ meets the condition and the function is not discontinuous. 
+
+         This series converges to $x$ as the elements get closer and closer to $x$, so the mappings should converge to $f(x)$. However the mappings are at a distance $\geq \epsilon$ away from $f(x)$, so these cannot converge to $f(x)$, and this is a contradiction.
+    \end{proof}
+    \setcounter{enumi}{21}
+    \item
+    {\itshape If every closed and bounded subset of a metric space $M$ is compact, does it follow that $M$ is complete? (Proof or counterexample.)\par}
+    \medskip
+     Yes. Assume towards contradiction there is a cauchy sequence $(x_n)$ that does not converge inside the space $M$. Conisder a set $A=\{x_n:n\in\bbN\}$, and $\overline{A}$ which is the set along with all its limits in $M$, so it is closed. By question 7, this is bounded, and by the hypothesis this is a compact set. Therefore the series $(x_n)$ must have a subsequence $(y_n)$ converging to a point $y\in \overline{A}$, and the subsequence must converge to the same point as the main sequence, so $(x_n)\to y$. Therefore this sequence converges to a point in $M$.
+    \setcounter{enumi}{27}
+    \item
+    {\itshape A map $f:M\to N$ is \textbf{open} if for each open set $U\subset M$, the image set $f(U)$ is open in $N$.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item If $f$ is open, is it continuous?
+        \item If $f$ is a homeomorphism, is it open?
+        \item If $f$ is an open, continuous bijection, is it a homeomorphism?
+        \item If $f:\bbR\to\bbR$ is a continuous surjection, must it be open?
+        \item If $f:\bbR\to\bbR$ is a continuous, open surjection, must it be a homeomorphism?
+        \item What happens in (e) if $\bbR$ is replaced by the unit circle $S^1$?
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            No. Consider a function $f:\bbR\to \{0,1\}$, mapped by $f(x)=\begin{cases}
+                0&x\in\bbR\setminus\bbQ\\
+                1&x\in \bbQ
+            \end{cases}.$ This is an open function: any subset of $\{0,1\}$ will be open. Therefore, for any open set $U\subset \bbR$, $f(U)$ is open. Consider the open subset $\{0\}\subset \{0,1\}$. The set $f^{-1}(\{0\})=\bbR\setminus \bbQ$. This is not an open set as any ball formed around an element will contain a rational due to their density in the reals, and therefore this function is not continuous.
+        \end{proof}
+        \item \begin{proof}
+            Yes. Let $f:M\to N$ be a homeomorphic function, and $g$ its inverse, and $g$ is continuous as it is homeomorphic. For any open set $U\in M$, $f(U)=g^{-1}(U)$, so by continuity, $f(U)$ is open.
+        \end{proof}
+        \item \begin{proof}
+            Yes. As $f:M\to N$ is a bijection, it has an inverse $g:N\to M$. Consider an open set $U\subset M$, then $g^{-1}(U)=f(U)$, and since $f$ is open, this preimage is also open so $g$ is continuous. As $f$ is also continuous, this is a homeomorphism.
+        \end{proof}
+        \item \begin{proof}
+            No. Consider a function $f:\bbR\to \bbR$, defined as $f(x)=\begin{cases}
+                x&x\leq 0\\
+                0&0<x< 1\\
+                x-1&1\leq x
+            \end{cases}.$ This will be continuous and surjective, however consider the open set $(0,1)$. Based on the mapping, $f((0,1))=\{0\}$, which is not open in $\bbR$.
+        \end{proof}
+        \item \begin{proof}
+            This is true. We can prove its an injection, and then the question reverts to part (c) and it is therefore homeomorphic.
+
+            Consider $a,b\in \bbR$ such that $f(a)=f(b)=y$, and we want to show $a=b$. ATC $a\neq b$($a<b$ WLOG), and let us consider $f([a,b])$. As this is a compact set and the function is continuous, it must be that the image of this set is also compact, therefore closed and bounded. Therefore it must acheive its bounds, ie $s=\sup f([a,b])$ and $i=\sup f([a,b])$ such that $s,i\in f([a,b])$. 
+
+            If $i=s$, then $f([a,b])=\{i\}=f((a,b))$, so this is a contradiction with it being an open set. Therefore $i\neq s$, so either $s\neq f(a)$ or $i\neq f(a)$. I will choose to assume the first, but you can replace $s$ with $i$ and the proof still works. 
+            
+            There then exists some $c\in (a,b)$ such that $f(c)=s$. Now consider $f((a,b))$. This is a connected set on a continuous function, so it must have a connected image. Therefore, for some $x\in \bbR$, $f((a,b))=[x,s]$ or $f((a,b))=(x,s]$ - Using the convention that if $x>s$ then the interval will just swap so you can still replace $i$ to make the proof work - and neither set is open. Therefore, if $f(a)=f(b)$, then $a=b$, and this function is bijective, and we can revert to the previous case.
+        \end{proof}
+        \item \begin{proof}
+            This same proof fails in $S^1$. We can consider $S^1$ in the complex plane, so the representation will be, for some $\theta\in [0,2\pi)$, $e^{i\theta}\in S^1$. We can define $f(e^{i\theta})=(e^{i\theta})^2=e^{i2\theta}$. Multiplication of $2\cdot \theta$ would be defined as normal for $\theta<\pi$(ie $\theta\cdot 2=\theta\cdot _\bbR \cdot 2$ - multiplication of the reals), but for $\theta\geq \pi$, we have that $2\cdot \theta=2\cdot_\bbR \theta-2\pi$. This means that the half circle covers the full circle, and the full circle covers the full circle twice, so this is a surjection but not an injection.
+
+            The euclidean distance metric and the angle metric are equivalent, so we will use the angle metric to show that this is continuous and open. For a point $x\in S^1$, and an $\epsilon>0$, we can just set $\delta=\frac{\epsilon}{2}$, and similarly for any open set $U\subset S^1$, if $B_r(x)\subset U$, then $B_r(f(x))\subset f(U)$. The proof is the following:
+            
+            Let $x=e^{i\alpha}\in S^1$. For $0<r\leq\pi$, the ball $B_r(x)$ is the set of points $e^{it}$ with $|t-\alpha|<r$ (here $t$ can be any real number, so we do not have to worry about the wraparound at $0$ and $2\pi$).
+
+            Let $x,y\in S^1$ with $d_a(x,y)=\varphi\leq \pi$. Then $y=e^{\pm i\varphi}x$, so $f(y)=e^{\pm 2i\varphi}f(x)$. The shortest way around the circle from $f(x)$ to $f(y)$ is at most $2\varphi$, so $d_a(f(x),f(y))\leq 2\varphi=2d_a(x,y)$. Therefore if $\delta=\frac{\epsilon}{2}$ and $d_a(x,y)<\delta$, then $d_a(f(x),f(y))<\epsilon$, so $f$ is continuous.
+
+            Let $U\subset S^1$ be open and $y\in f(U)$, so $y=f(x)$ for some $x=e^{i\alpha}\in U$. As $U$ is open there is an $r\in (0,\pi]$ such that $B_r(x)\subset U$. We claim $B_r(y)\subset f(B_r(x))$. Take $w\in B_r(y)$, so $w=e^{is}$ for some real $s$ with $|s-2\alpha|<r$. Let $t=\frac{s}{2}$. Then $|t-\alpha|<\frac{r}{2}<r$, so $e^{it}\in B_r(x)$, and $f(e^{it})=e^{2it}=e^{is}=w$. Hence $B_r(y)\subset f(B_r(x))\subset f(U)$. Since $y\in f(U)$ was arbitrary, $f(U)$ is open.
+
+            Therefore, $f$ is a continuous, open surjection, but $f(1)=f(-1)=1$, so it is not injective and therefore not a homeomorphism. 
+        \end{proof}
+    \end{enumerate}
+    \setcounter{enumi}{100}
+    \item
+    {\itshape Let $\Sigma$ be the set of all infinite sequences of zeroes and ones. For example, $(100111000011111\dots)\in\Sigma$. Define the metric $$d(a,b)=\sum_n\frac{|a_n-b_n|}{2^n}$$ where $a=(a_n)$ and $b=(b_n)$ are points in $\Sigma$.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Prove that $\Sigma$ is compact.
+        \item Prove that $\Sigma$ is homeomorphic to the Cantor set.
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            First we must show for any sequence $y_n$ we can construct a subsequence where all elements agree uptil the $n$-th elemenet after some $N\in \bbN$ element. I like the notation that $^iy_n$ refers to $i$-th value of the $n$-th element of the series.
+
+            Defining this recursively, first consider $x_1$. For all $n\in \bbN$, $^1y_n\in \{0,1\}$, so there are either infinite $0$s or(not xor) $1$s in this parameter of the element. Let $p=0$ if there are infinite $n\in \bbN$ such that $^1y_n=0$, and otherwise $p=1$, and let $O_1=\{j\in \bbN:{^1}y_j=p\}$. Then $x_1=y_{\min O_1}$. Note that because there are infinite elements such that the first parameter is equal to $p$, $O_1$ is infinite. 
+
+            Now given we have an established $x_{n-1}$ and $O_{n-1}$ we can construct an $O_n$. Let $p=0$ if there are infinite $j\in O_{n-1}$ such that $^ny_j=0$ and $p=1$ otherwise. Let $$O_n=O_{n-1}\setminus([\min O_{n-1}]\cup \{j\in O_{n-1}:{^n}y_j\neq p\}).$$ This set is still infinite, as there are infinite elements with the $n$th parameter $p$ in $O_{n-1}$ and we are only removing those which do not have $p$ as the $n$th parameter, leaving an infinite number of values. The other set is only removing the finite elements with index values less than $\min O_{n-1}$. Then let $x_n=y_{\min O_n}$, and this is a subsequence since we are choosing a greater index of $y$ each time by removing all previous index values from $O_n$.
+
+            Now we can construct an element $x\in \{0,1\}^\bbN$ (I am using this to refer to the overall set in the sum, using capital sigma to refer to a set is evil) where $^ix={^i}x_i$. We can show the subsequence converges to this element by the fact that for $N\in \bbN$ $x_N$ agrees with $x$ uptil the $N$-th parameter based on our construction. To show the subsequence converges to the point $x$, we must first show that $d(x_N,x)\leq \frac{1}{2^N}$. 
+
+            Based on the metric definition $d(x_N,x)=\sum^\infty_{i=1}\frac{|{^i}x_N-{^i}x|}{2^i}$. For all $i\leq N$, $|{^i}x_N-{^i}x|=0$, and for all $i>N$, $|{^i}x_N-{^i}x|\leq 1$, so $d(x_N,x)\leq \sum^\infty_{i=N+1}\frac{1}{2^i}$
+            
+            We want to show that $$\frac{1}{2^N}=\sum^\infty_{i=N+1}\frac{1}{2^i}.$$ We have a formula for the infinite series of a geometric progression if the common ratio is less than $1$, and in this case it is $\frac{1}{2}$. This formula allows us to compute that \begin{align*}
+                \sum^\infty_{i=N+1}\frac{1}{2^i}=\frac{1}{2^{N+1}}\cdot \frac{1}{1-(1/2)}=
+                \frac{1}{2^N}
+            \end{align*}
+            Therefore, $d(x_N,x)\leq \frac{1}{2^N}$. 
+            
+            Now consider any $\epsilon>0$. Due to the archimedian property, there exists an $N\in \bbN$ such that $0<\frac{1}{2^N}<\frac{1}{N}<\epsilon$. Consider any $n\geq N$, then $d(x_n,x)\leq \frac{1}{2^n}\leq \frac{1}{2^N}<\epsilon$, so the subsequence converges to $x$. Therefore this set is compact.            
+        \end{proof}
+        \item \begin{proof}
+            The cantor set can be represented by $\{0,2\}^\bbN$, where $x\in \{0,2\}^\bbN$ has the norm as $||x||=\sum^\infty_{i=1} \frac{x_i}{3^i}$. Let us create a bijection $f:\{0,1\}^\bbN\to \{0,2\}^\bbN$, where for $x\in \{0,1\}^\bbN$, construct $y\in \{0,2\}^\bbN$ such that $^iy=2\cdot {^i}y$(basically replace all 1s with 2s) and let $f(x)=y$. This is trivially a well defined bijection on a compact domain as shown in the previous part, so we need to show continuity.
+
+            Let $d_C$ be the metric induced by the norm on the Cantor set(same result as euclidean space metric) and $d$ be the metric on $\{0,1\}^\bbN$ given to us. Consider an $x\in \{0,1\}^\bbN$ and an $\epsilon>0$. 
+
+            Considering any 2 elements $x,y$, we can see that $$d_C(f(x),f(y))=\sum\frac{|2\cdot {^i}x-2\cdot {^i}y|}{3^i}=2\cdot \sum \frac{2^{i}}{3^i}\cdot \frac{|{^i}x-{^i}y|}{2^i}.$$
+
+            Each element $\frac{2^i}{3^i}<1$, so $$d_C(f(x),f(y))<2\cdot \sum \frac{|{^i}x-{^i}y|}{2^i}=2\cdot d(x,y).$$ If we let $\delta=\frac{\epsilon}{2}$, then $d(x,y)<\frac{\epsilon}{2}$, so $d_C(f(x),f(y))<\epsilon$. This shows $f$ is continuous.
+        \end{proof}
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}

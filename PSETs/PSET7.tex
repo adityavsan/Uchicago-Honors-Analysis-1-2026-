@@ -1,0 +1,306 @@
+\documentclass[12pt]{article}
+\usepackage{mystyle}
+
+\begin{document}
+
+\pagestyle{plain}
+
+
+\begin{center}
+{\large Honors Analysis HW7} \\ 
+\vspace{.2in}  
+Aditya Vikram Sanghi\\
+\end{center}
+
+\bigskip \bigskip
+\begin{enumerate}
+    \setcounter{enumi}{44}
+    \setcounter{section}{45}
+    \item
+    {\itshape On page 315 there is a definition of $Z\subset\bbR^2$ being a zero set that involves open rectangles.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Show that the definition is unaffected if we require that the rectangles covering $Z$ are open squares.
+        \item What if we permit the squares or rectangles to be nonopen?
+        \item What if we use discs or other shapes instead of squares and rectangles?
+    \end{enumerate}
+    \medskip
+     I am not splitting it into parts, it looks cleaner if I just do each shape that I need. The proofs below all use the same method: to compare two definitions, we take a shape for which one definition is known, cover it with countably many shapes of the other kind, and the total area of the new cover is controlled by the area of the original shape and an $\epsilon$ of our choosing. Throughout, $Z\subset\bbR^2$, and ``$Z$ is a zero set'' means the definition with open rectangles.
+
+    \textbf{Squares.} Proving squares implies rectangle definition is trivial since a square is a rectangle, so showing rectangle implies square definition is what needs a proof.
+    \begin{proof}
+        Consider an $\epsilon>0$, and we will show a countable set of open squares $S_\ell$ covering $Z$ such that $\sum_\ell |S_\ell|<\epsilon$. Take a series of open rectangles $R_\alpha$ covering $Z$ such that $\sum_\alpha |R_\alpha|<\frac{\epsilon}{3}$. Take a specific $R_\alpha$, and we will show you can construct a finite set of open squares $S_\alpha$ covering $R_\alpha$ such that $\sum_{A\in S_\alpha}|A|<3|R_\alpha|$.
+    
+        Let $R_\alpha=(x_1,x_2)\times(y_1,y_2)$. WLOG assume $b=x_2-x_1<y_2-y_1$ (equal is already a square, and otherwise swap the roles of $x$ and $y$) and let $a=\frac{y_2-y_1}{b}>1$ and $k=\ceil{a}+1$, and we will create $k$ squares of side length $b$, so first we will show that the areas are bounded correctly. The areas add up to (last inequality uses $b<y_2-y_1$): $$kb^2=(\ceil{a}+1)b^2<(a+2)b^2=b(y_2-y_1)+2b^2<3b(y_2-y_1)=3|R_\alpha|.$$
+    
+        Let $d=\frac{b(a-1)}{\ceil{a}}$ and $S_\alpha=\{(x_1,x_2)\times (y_1+(i-1)d,y_1+(i-1)d+b):i\in [k]\}$, and we can see that $d>0$ as $a>1$, and $d<b$ as $a-1<a\leq\ceil{a}$. Let $c_i=y_1+(i-1)d$ which would be the bottom line of each square, and $c_i<c_{i+1}=c_i+d<c_i+b$, so the lower line of every square (except the first) lies in the previous square. We can see that $c_1=y_1$ and $$c_k+b=y_1+\ceil{a}d+b=y_1+b(a-1)+b=y_1+ab=y_2.$$ Now take $(x,y)\in R_\alpha$. Clearly $x\in(x_1,x_2)$, and $y\in(c_1,c_k+b)$. Let $i$ be the largest index in $[k]$ with $c_i<y$. If $i=k$ then $y<c_k+b$, and if $i<k$ then $y\leq c_{i+1}<c_i+b$, so in both cases $y\in(c_i,c_i+b)$, and $(x,y)$ is in the $i$-th square. So the squares of $S_\alpha$ cover $R_\alpha$.
+    
+        Putting together the finite sets $S_\alpha$ for all $\alpha$ gives a countable set of open squares which covers $Z$, and the total area is less than $3\sum_\alpha|R_\alpha|<\epsilon$.
+    \end{proof}
+    
+    \textbf{Non-open rectangles and squares.} The definition is equivalent if the rectangles may include any of their boundary points. If we have open rectangles, they are allowed, so we only need to show that if non-open rectangles cover $Z$ with small area, then open rectangles do. Here $\overline{R_\ell}$ is not the closure, it denotes any set with $R_\ell\subset\overline{R_\ell}\subset[x_1,x_2]\times[y_1,y_2]$, where $R_\ell=(x_1,x_2)\times(y_1,y_2)$, ie any choice of boundary points is included (so only some points of a side could be included, and the proof is the same).
+    \begin{lemma}
+        If $Z\subset\bigcup_\ell\overline{R_\ell}$ with $\sum_\ell|\overline{R_\ell}|<\frac{\epsilon}{2}$, then $Z$ is covered by countably many open rectangles of total area less than $\epsilon$.
+    \end{lemma}
+    \begin{proof}
+        The area of $\overline{R_\ell}$ equals the area of the open $R_\ell$, so $\sum_\ell|R_\ell|<0.5\epsilon$. The points of $\overline{R_\ell}\setminus R_\ell$ lie on the 4 sides of $R_\ell$, each of which is a segment $\{x_1\}\times[y_1,y_2]$ (or $\{x_2\}\times[y_1,y_2]$, or $[x_1,x_2]\times\{y_1\}$, or $[x_1,x_2]\times\{y_2\}$) with the corners included. WLOG take a side $\{x_1\}\times[y_1,y_2]$ with $l=y_2-y_1>0$. For any $\epsilon'>0$, $$\{x_1\}\times [y_1,y_2]\subset \left(x_1-\frac{\epsilon'}{4l},x_1+\frac{\epsilon'}{4l}\right)\times\left(y_1-\frac{l}{2},y_2+\frac{l}{2}\right),$$ and this open rectangle has area $\frac{\epsilon'}{2l}\cdot2l=\epsilon'$, which is arbitrary. So each non-open rectangle is covered by 5 open rectangles: $R_\ell$ and one for each side. Enumerate all the rectangles covering sides as $s_n$, which is countable, and choose $|s_n|=\frac{\epsilon}{4^n}$. Then $Z\subset\bigcup_\ell R_\ell\cup\bigcup_n s_n$ and $$\sum_\ell|R_\ell|+\sum_n|s_n|<0.5\epsilon+\frac{\epsilon}{3}<\epsilon.$$
+    \end{proof}
+    So the definition is unaffected by non-open rectangles. 
+
+    \textbf{Discs.} We first show that any disc can be covered by rectangles with almost the same area, so if we have a disk cover with arbitrary area, we have an open rectangle cover with similar area.
+    \begin{lemma}
+        Given any open disc $U$ and $\epsilon>0$, there is a finite set of closed rectangles $R_\ell$ covering $U$ such that $\sum_\ell|R_\ell|<|U|+\epsilon$.
+    \end{lemma}
+    \begin{proof}
+        Proving this for the unit disc applies to every disc: a disc of radius $r$ centered at $c$ is a translation and dilation by $r$ of the unit disc, which multiplies areas by $r^2$, so we just use $\frac{\epsilon}{r^2}$ in place of $\epsilon$. Let $f_1,f_2:[-1,1]\to \bbR$ be $f_1(x)=\sqrt{1-x^2}$ and $f_2(x)=-\sqrt{1-x^2}$. These are 2 continuous functions that draw the unit circle, so both are integrable, and $|U|=\int f_1-\int f_2$.
+    
+        For a partition $P$ of $[-1,1]$ with $M_i=\sup f_1$ and $m_i=\inf f_2$ on $[x_{i-1},x_i]$, the closed rectangles $[x_{i-1},x_i]\times[0,M_i]$ cover the top half of $U$, with total area the upper sum $U(f_1,P)$, and the closed rectangles $[x_{i-1},x_i]\times[m_i,0]$ cover the bottom half, with total area $-L(f_2,P)$ (the lower sum is negative, so we take the additive inverse). Since $f_1,f_2$ are integrable there exist $P_1,P_2$ such that $U(f_1,P_1)-\int f_1<0.5\epsilon$ and $\int f_2-L(f_2,P_2)<0.5\epsilon$, and $P=P_1\cup P_2$ is a refinement so it meets both inequalities. So the rectangles cover $U$ with total area $U(f_1,P)-L(f_2,P)<|U|+\epsilon$.
+    \end{proof}
+    Using this lemma, we can use the fact that our set of rectangles covering any set of disks is countable and has a total area of the disks plus an arbitrary $\epsilon$ (using the $\epsilon_n=\frac{\epsilon}{4^n}$ argument we did in lemma 44.1)
+    
+    Now we can show that if we have a cover of rectangles, we have a cover of disks. We do this by using the previous equivalency, so a cover of rectangles gives us a cover of squares.
+    \begin{lemma}
+        Consider any square $R$ and we can cover it with a disk $U$ such that $|U|<\pi |R|$.
+    \end{lemma}\begin{proof}
+        Take a square $R=(x-s,x+s)\times (y-s,y+s)$, so it has center $(x,y)$ and side lenght $2s$, so $|R|=4s^2$. This can include boundary points, it wont matter. This is inscribed in a disk $U$ centered at $(x,y)$ and radius $r=\sqrt{2}s$, and the area of this is $|U|=\pi(\sqrt{2}s)^2=\pi |R|$. 
+    \end{proof}
+    Using the same argument we made when showing the rectangle implies the square definition, we get our proof.
+    
+    \textbf{Arbitrary shapes} Now we can take an arbitrary shape, and consider whether we can use it to cover a set to show measure 0, aswell as whether the existence of rectangles, squares, or disks implies a cover the arbitrary shape. First we will define the shape to be as loose as possible: It just needs to be any bounded set $P$ with finite non-0 area in the sense that $\int\chi_P=|P|\neq 0$, and it must have a non-empty interior(interior as in the topological sense, the points within the set can be surrounded by epsilon balls. I am fixing a type of shape, which you can adjust the area and location of to cover the set. 
+    \begin{lemma}
+        If $P\subset\bbR^2$ is bounded with an area $|P|$, then for any $\epsilon>0$ there is a finite set of closed rectangles covering $P$ with total area less than $|P|+\epsilon$.
+    \end{lemma}
+    \begin{proof}
+        Let $B$ be a closed rectangle containing $P$. As $\chi_P$ is integrable on $B$, there is a grid $G$ of $B$ such that the upper sum satisfies $U(\chi_P,G)<|P|+\epsilon$. The upper sum is the total area of the grid rectangles $R_{ij}$ on which $\sup\chi_P=1$, ie the grid rectangles which meet $P$. Every point of $P$ lies in some grid rectangle, and this rectangle meets $P$, so these rectangles cover $P$ and have total area $U(\chi_P,G)<|P|+\epsilon$.
+    \end{proof}
+    This proves a cover of arbitrary area of any arbitrary shape would give us measure 0, and we can also create any arbitrary shape.
+    \begin{lemma}
+        For any disk $U$, there exists a version of the shape $P$ such that $U\subset P$ and $|P|=a|U|$, where $a\in \bbR$ is a fixed constant depending on the type of shape.
+    \end{lemma}
+    \begin{proof}
+        Any shape has a fixed maximum inscribed disk: for $P$, consider $r=\sup\{r':(x,y)\in P, B_{r'}(x,y)\subset P\}$. Let $U_r$ be this disk, and then for any version of this shape $P'$ with inscribed disk $U_r'$, we know that $|P'||U_r|=|P||U_r'|$, ie the ratio between the version of the shape and its inscribed disk. 
+        
+        Let $a=|P|/|U_r|$, so we can then find a shape $P'$ such that $|P'|=a|U|$ it has its inscribed disk centered at the center of $|U|$. 
+    \end{proof}
+
+    You can make the same arguments as we did above to show that any rectangular cover of arbitrary area gives us a cover of the type of shape $P$ of arbitrary area, and any cover of a particular type of shape $P$ with arbitrary total area gives us a rectangular/equivalent cover with arbitrary total area.
+    \newpage
+    \setcounter{enumi}{45}
+    \setcounter{section}{46}
+    \setcounter{box}{0}
+    \item
+    {\itshape Assume that $S\subset\bbR^2$ is bounded.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Prove that if $S$ is Riemann measurable then so are its interior and closure.
+        \item Suppose that the interior and closure of $S$ are Riemann measurable and $|\operatorname{int}(S)|=|\cl{S}|<\infty$. Prove that $S$ is Riemann measurable.
+        \item Show that some open bounded subsets of $\bbR^2$ are not Riemann measurable. See Appendix E in Chapter 6.
+    \end{enumerate}
+    \medskip
+     Throughout this proof, I use that \begin{theorem}
+            A set is reimman measurable if and only if the set of its boundary points has measure 0 and its bounded.
+        \end{theorem} 
+    \begin{enumerate}
+        \item \begin{proof}
+        Let $D_s$ be the boundary points of the reimman measurable set $S$. 
+        
+        For the closure, this is bounded as $S$ is bounded, and it simply just adds all boundary points of $S$ not present in the set to the set and creates no new ones(closure of a closure is the same), so $D_{\overline{S}}\subset D_S$, so its boundary points are the 0 set, and therefore it is reimman measureable. 
+        
+        For the interior $S^\circ$ we know this is bounded and want to show its boundary has measure 0. ATC $p\in D_{S^\circ}$ and $p\notin D_S$. Then for all $r>0$, there exists $x_r\in S^\circ \subset S$ and $y_r\notin S^\circ$ such that $x_r,y_r\in B_r(p)$. So the only way this is not a boundary point of $D_S$ is if there exists a $r>0$ such that for all $y\in B_r(p)$, $y\in S$ (the other option, a ball with no points of $S$, is not possible as it would not contain $x_r$), which make $p$ and interior point, and therefore $p\in S^\circ$, so it is not a boundary of $S^\circ$ as the interior set does not contain any of its own limit/boundary points. Therefore, $D_{S^\circ}\subset D_S$ and $D_s$ has measure 0 so $S^\circ$ is reimman measurable.
+        \end{proof}
+        
+        \item \begin{proof}
+            So $S^\circ\subset S\subset \overline{S}$, so we know that this set is bounded as it is a subset of a reimman measurable, and therefore bounded, set. We want to show $D_S$ has measure $0$ to show its reimman measurable. We know that $|S^\circ|=|\overline{S}|$, and since $S^\circ \subset \overline{S}$, we can see that $\overline{S}\setminus S^\circ$ is reimman measurable of measure $0$: its characteristic function is $\chi_{\overline{S}\setminus S^\circ}=\chi_{\overline{S}}-\chi_{S^\circ}$, as it is $1$ exactly on the points of $\overline{S}$ not in $S^\circ$ and $0$ elsewhere. Both $\chi_{\overline{S}}$ and $\chi_{S^\circ}$ are integrable, so $\chi_{\overline{S}\setminus S^\circ}$ so is integrable and $\overline{S}\setminus S^\circ$ is reimman measurable. Its area is then $|\overline{S}\setminus S^\circ|=\int\chi_{\overline{S}}-\int\chi_{S^\circ}=|\overline{S}|-|S^\circ|=0$.
+        
+            We want to show $D_S\subset (\overline{S}\setminus S^\circ)$ so then it has measure 0. Consider a point $p\in D_s$, then $p\in LP(S)\subset \overline{S}$. For all $r>0$, there exists a $y\in \bbR^2\setminus S$ such that $y\in B_r(p)$, so $p\notin S^\circ$. Therefore, $p\in \overline{S}\setminus S\circ$. Therefore, $S$ is reimmann measurable. 
+        \end{proof}
+        \item Let $C_f\subset [0,1]$ be the fat cantor set, construction is given on page 108, but you just remove $\frac{1}{n!}$ from each interval at each step. This has positive outer measure, is nowhere dense, and is closed. Therefore the set $[0,1]\times C_f$ is closed and will also have non-0 outer measure. It is the set of boundary points of $\{(0,1)\times(0,1)\} \setminus\{[0,1]\times C_f\}$ which is open but not reimman measurable.
+    \end{enumerate}
+    
+    \newpage
+    \setcounter{enumi}{46}
+    \setcounter{section}{47}
+    \setcounter{box}{0}
+    \item
+    {\itshape The ambiguity in Fubini's formula $\int_Rf=\int_c^d\left(\int_a^bf(x,y)\,dx\right)dy$ revolves around writing $\int_a^bf(x,y)\,dx$ at points $y$ where $f(x,y)$ fails to be integrable as a function of $x$. What we actually showed in the proof of Fubini's Theorem on pages 316-318 is that the lower and upper integrals of $f$ with respect to $x$ are integrable with respect to $y$, equal for almost every $y$, and their integrals with respect to $y$ equal $\int_Rf$. (The lower and upper integrals with respect to $x$ are $\underline{F}(y)$ and $\overline{F}(y)$. They \emph{always} exist.) Let $E\subset[c,d]$ denote the ``equality set'' $\{y:\underline{F}(y)=\overline{F}(y)\}$, and let $E(y)$ denote the ``equality value'' $\underline{F}(y)=\overline{F}(y)$ on $E$. The complement of $E$ is a zero set. To remove the ambiguity one must ``define'' the integral of $f(x,y)$ with respect to $x$ at points $y\in E^c$ -- that's exactly where the integral doesn't exist! One way is to take the average, $F(y)=(\underline{F}(y)+\overline{F}(y))/2$. Then $F$ is integrable, defined everywhere, agrees with $E(y)$ at all $y\in E$, and its integral equals $\int_Rf$. A more general way is to choose \emph{any} Riemann integrable function $F(y)$ which equals $E(y)$ on $E$. Then $F(y)=\int_a^bf(x,y)\,dx$ ``by definition.'' Justify this approach by proving the following.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Riemann integrable functions $g,h:[a,b]\to\bbR$ that are almost everywhere equal have equal integrals. [Hint: This is like Corollary 31 in Chapter 3. For any partition $P$ of $[a,b]$, why is there a choice of sample points $T$ such that the Riemann sums $R(g,P,T)$ and $R(h,P,T)$ are equal, and why does this imply that $\int g=\int h$?]
+        \item Under the hypotheses above, if $F(y)$ is any function such that $\underline{F}(y)\leq F(y)\leq\overline{F}(y)$ for all $y\in[c,d]$, show that $F(y)$ is Riemann integrable and its integral agrees with those of $\underline{F}(y)$ and $\overline{F}(y)$.
+        \item If $F(y)$ is any Riemann integrable function which equals $E(y)$ on $E$, show that the integral of $F$ equals those of $\underline{F}$ and $\overline{F}$.
+        \item Find a counterexample to (c) if we remove the hypothesis that $F$ is Riemann integrable.
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item Following theorem makes this trivial(corollary 31, page 181)\begin{theorem}
+            A Riemann integrable function $f:[a,b]\to [0,M]$ has integral zero if and only if $f(x)=0$ almost everywhere.
+        \end{theorem}
+    
+        \begin{proof}
+            Take $f,g:[a,b]\to\bbR$ such that they are equal almost everwhere. Then $$\left|\int f-\int g\right|=\left|\int f-g\right|\leq \int|f-g|.$$ We know that $(f-g)(x)=0$ almost everywhere, and therefore, letting $M=\sup_{x\in[a,b]}|f(x)-g(x)|$, $h:[a,b]\to [0,M]$ defined as $h=|f-g|$ is such that $h(x)=0$ almost everywhere. Therefore by the theorem, $\int |f-g|=\int h=0$, so $|\int f-\int g|\leq 0$, and $\int f=\int g$.
+        \end{proof}
+        \item \begin{proof}
+            A function is integrable if it is continuous everywhere but a 0 set. To do the first part of the proof(proving integrability of $F(y)$), we just need to consider that for all $y\in E$, $\underline{F}(y)=F(y)=\overline{F}(y)$. We first want to show $D_1=\{y\in E:F(y) \text{ is discontinuous},\overline{F}(y) \text{ and } \underline{F}(y)\text{ are continuous}\}$ is an empty set. This would mean every point of the set $D'\subset E$ where $F$ is discontinuous is a discontinuity of $\overline{F}$ or of $\underline{F}$. These are integrable on $[c,d]$ (the lower and upper integrals of $f$ with respect to $x$ are integrable with respect to $y$), so each of their sets of discontinuities has measure $0$, and $D'$ lies in the union of the two, which has measure $0$.
+    
+            ATC $\exists x\in D_1$, so there exists an $\epsilon>0$ such that for all $\delta>0$, there exists a $y\in (x-\delta,x+\delta)\cap [c,d]$ such that $|F(x)-F(y)|\geq \epsilon$. Consider the $\delta$ such that both $\overline{F}$ and $\underline{F}$ meet the epsilon definition at $x$, and the $y$ such that $y\in (x-\delta,x+\delta)$ and $|F(x)-F(y)|\geq \epsilon$. Now $F(x)=\overline{F}(x)=\underline{F}(x)$, and $\overline{F}(y)\geq F(y)\geq \underline{F}(x)$, so we can prove the contradiction by considering the cases of whether the value in the absolute is positive or negative:\begin{align*}
+                |F(x)-F(y)|&=F(x)-F(y)=\underline{F}(x)-F(y)\leq \underline{F}(x)-\underline{F}(y)\leq |\underline{F}(x)-\underline{F}(y)|<\epsilon\\
+                |F(x)-F(y)|&=F(y)-F(x)=F(y)-\overline{F}(x)\leq \overline{F}(y)-\overline{F}(x)\leq |\overline{F}(y)-\overline{F}(x)|<\epsilon.
+            \end{align*}
+            Therefore, $F$ is continuous at $x$, and $D_1=\emptyset$, so $D'$ has measure 0.
+            
+            Now, $[c,d]\setminus E$ also has measure $0$, so the set of discontinuities of $F(y)$ is $D\subset D'\cup \{[c,d]\setminus E\}$, which has measure $0$. This means that $F(y)$ is integrable on $[c,d]$ 
+    
+            The second part, that the values agree, is just based on the definition as $\underline{F}(y)\leq F(y)\leq \overline{F}(y)$, so $$\int \underline{F}(y)\leq \int F(y)\leq \int \overline{F}(y),$$ and since $\overline{F}(y)=\underline{F}(y)$ for all $y\in E$ and $[c,d]\setminus E$ has measure $0$, these functions are equal almost everywhere, so by (a), $\int \overline{F}(y)=\int \underline{F}(y)$. Therefore, $$\int \underline{F}(y)= \int F(y)= \int \overline{F}(y).$$
+        \end{proof}
+        \item \begin{proof}
+            That means for all $y\in E$, $\overline{F}(y)=F(y)=\underline{F}(y)$, and since $[a,b]\setminus E$ has measure $0$, these functions are equal almost everywhere, and by the first part, have equal integrals.
+        \end{proof}
+        \item \begin{proof}
+            We can define $f:[0,1]\times [0,1]\to\bbR$ as $$f(x,y)=\begin{cases}
+                \frac{1}{q}&(x,y)\in \bbQ^2,y=\frac{p}{q}, \text{ lowest terms}, q\geq1\\
+                0&\text{otherwise}
+            \end{cases}$$
+        
+            Then we get, for $y\in [0,1]$ \begin{align*}
+                \overline{F}(y)&=\begin{cases}
+                \frac{1}{q}&y=\frac{p}{q}\in \bbQ, \text{ lowest terms}\\
+                0&y\in [0,1]\setminus\bbQ
+            \end{cases}\\
+            \underline{F}(y)&=0\\
+            G(y)&=\begin{cases}
+                1&y\in \bbQ\\
+                0&y\in [0,1]\setminus\bbQ
+            \end{cases}
+            \end{align*}
+            Here $E=\{y:\underline{F}(y)=\overline{F}(y)\}=[0,1]\setminus\bbQ$, as at a rational $y=\frac{p}{q}$ we have $\underline{F}(y)=0\neq\frac{1}{q}=\overline{F}(y)$, and $E(y)=0$ for $y\in E$, so $G$ equals $E(y)$ on $E$. The integral of $G$ does not exist as every point is discontinuous while $f(x,y)$ is only discontinuous on $[0,1]\times(\bbQ\cap[0,1])$, which has measure 0, so $f$ is integrable, and then its lower and upper integrals with respect to $x$ are integrable with respect to $y$, so all integrals exist except $G$, giving a counterexample.
+        \end{proof}
+    \end{enumerate}
+    \newpage
+    \setcounter{enumi}{48}
+    \item
+    {\itshape Using the Fundamental Theorem of Calculus, give a direct proof of Green's Formulas $$-\iint_Rf_y\,dxdy=\int_{\partial R}f\,dx\quad\text{and}\quad\iint_Rg_x\,dxdy=\int_{\partial R}g\,dy$$ where $R$ is a square in the plane and $f,g:\bbR^2\to\bbR$ are smooth. (Assume that the edges of the square are parallel to the coordinate axes.)\par}
+    \medskip
+     \begin{proof}
+        Let $[a,b]\times [c,d]$ be our rectangle. Taking the first equation.\begin{align*}
+            -\int\int_R f_ydxdy &= -\int\int_R f_ydydx\\
+            &=-\int_a^b\int_c^d\frac{\partial f(x,y)}{\partial y}dydx&\text{Fubinis}\\
+            &=-\int^b_a f(x,d)-f(x,c)dx&\text{FTC}\\
+            &=\int^b_a f(x,c)-f(x,d)dx\\
+            &=\int_{\partial R}f(x,y)dx.
+        \end{align*}
+        Moving through the boundary of a square, the vertical lines have $x$ constant, so they are 0. If you move through it anticlockwise, then the bottom line ($f(x,c)$ term) is positive, and the other is negative, so it resolves as above.
+
+        Taking the second equation
+        \begin{align*}
+            \int\int_R g_xdxdy 
+            &=\int_c^d\int_a^b\frac{\partial g(x,y)}{\partial x}dxdy\\
+            &=\int_c^d g(b,y)-g(a,y)dy&\text{FTC}\\
+            &=\int_{\partial R}f(x,y)dx.
+        \end{align*}
+        Move through it anti clockwise, top and bottom line are 0, and signs resolve correctly.
+    \end{proof}
+    \newpage
+    \setcounter{enumi}{50}
+    \setcounter{section}{51}
+    \setcounter{box}{0}
+    \item
+    {\itshape A region $R$ in the plane is of \textbf{type 1} if there are smooth functions $g_1:[a,b]\to\bbR$, $g_2:[a,b]\to\bbR$ such that $g_1(x)\leq g_2(x)$ and $$R=\{(x,y):a\leq x\leq b\text{ and }g_1(x)\leq y\leq g_2(x)\}.$$ $R$ is of \textbf{type 2} if the roles of $x$ and $y$ can be reversed, and it is a \textbf{simple region} if it is of both type 1 and type 2.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Give an example of a region that is type 1 but not type 2.
+        \item Give an example of a region that is neither type 1 nor type 2.
+        \item Is every simple region starlike? Convex?
+        \item If a convex region is bounded by a smooth simple closed curve, is it simple?
+        \item Give an example of a region that divides into three simple subregions but not into two.
+        \item If a region is bounded by a smooth simple closed curve $C$ then it need not divide into a finite number of simple subregions. Find an example.
+        \item Infer that the standard proof of Green's Formulas for simple regions (as, for example, in J. Stewart's \emph{Calculus}) does not immediately carry over to the general planar region $R$ with smooth boundary; i.e., cutting $R$ into simple regions can fail.
+        \item Is there a planar region bounded by a smooth simple closed curve such that for every linear coordinate system (i.e., a new pair of axes), the region does not divide into finitely many simple subregions? In other words, is Stewart's proof of Green's Theorem doomed?
+        \item Show that if the curve $C$ in (f) is analytic, then no such example exists. [Hint: $C$ is analytic if it is locally the graph of a function defined by a convergent power series. A nonconstant analytic function has the property that for each $x$, there is some derivative of $f$ which is nonzero, $f^{(r)}(x)\neq0$.]
+    \end{enumerate}
+    \medskip
+     \textcolor{red}{Most of these proofs are incomplete. Parts (h) and (i) are completely unfinished. I had a lot of supporting ideas for parts (h) and (i) that I was trying to add to my preamble but could not formalise into LaTeX in time for the PSET. Parts (a), (b), (c) and (d) are complete. Parts (e) and (f) were based on items that I had proven for (h) and (i), but couldn't put into Latex. The sketch of the proof is the following:\begin{enumerate}
+        \item Formalise the list of steps to cut any region into finitely many simple regions - Beyond just drawing straight lines parrallel to the axis, we need to use a smooth function to "glue" the line to the curve. Personally I never figured out if you could do this, I just did the rest of the work with piecewise smooth since that should be good enough. Main thing we want is those intervals anyways.
+        \item Show that this only breaks with infinitely many oscillations parallel to the $x$ or $y$ axis. \textcolor{blue}{This step is what I need for the other parts of the question. It also proves part (i) as no analytic functions can have infinitely many oscillation. I did not have time to type this up since I was trying the other parts.}
+        \item Show that due to the curve being smooth, the oscillations tunnel so fast around the accumulation point that if you have one axis of oscillation, any rotation of the shape(this is equivalent to rotation of the axis) would allow the algorithim to work. 
+        \item So if a smooth curve could not be cut, for every $\theta\in [0,\pi/2)$, it needs it accumulation point. This is uncountably many. We assume the shape exists use this to create a contradiction with the function being smooth: you have uncountably many sets of oscillations so the perimeter is infinite(uncountably non 0 terms never converge).
+        The way you do this is very fucked up and this explanation does not suffice but it should work out. We need to figure out "bounds" of an oscillation: think interms of $t_\theta\in [0,1]$ such that $\phi(t_\theta)$ is the accumulation point for $\theta$, then some interval $t_\theta\subset (l_\theta,u_\theta)\subset [0,1]$, and using these we get notions of "nested" and "disjoint" intervals. Formalising that all accumulation points must have this relation between eachother automatically limits your number to countable. 
+    \end{enumerate}}
+    \begin{remark}
+        The last step is very confusing and I left it like that on purpose its very fun to think about and Ive kinda embedded 2 ways of looking at this problem within that. The solution exists and there are many ways of doing it, have fun. Also google Sard's Theorem thats pretty chill.
+    \end{remark}
+    Firstly, I am going to make my list of definitions/classifications I am using for each of these. I also include a theorem that is important to the general understanding of what I am doing while progressing through the question. I apologize for this being very long and my rigor still being lacking, but I did not have the time to clean this up too much and make it more rigorous. 
+    \begin{Def}
+        A region $R$ is a nonempty bounded and connected set such that $R=\overline{R^\circ}$, and whose boundary has outer measure $0$.
+    \end{Def}
+    Therefore, any region is Riemann measurable with finite non-0 area, and we use the fact that it is equal to the closure of its interior to avoid any random lines, also for this question since its about integration and based on reading the parts, I think we just assume a region needs to be closed. 
+    
+    I think some redefinitions of type 1 and type 2 regions will also be useful to understanding/proving counterexamples. Also I am not going to make the functions smooth at the end points. The overall function is still smooth with respect to its parametrization, but smooth with respect to endpoints is often nonsensical.
+    \begin{Def}
+        $R$ is a type 1 region if $a=\inf\{x:(x,y)\in R\}$, $b=\sup\{x:(x,y)\in R\}$, then for every $x\in[a,b]$ the slice $\{y:(x,y)\in R\}$ is an interval, and $g_1,g_2:[a,b]\to \bbR$ defined as $g_1(x)=\inf\{y:(x,y)\in R\}$ and $g_2(x)=\sup\{y:(x,y)\in R\}$ are continuous on $[a,b]$ and smooth on $(a,b)$.
+    \end{Def}
+    \begin{Def}
+        $R$ is a type 2 region if $c=\inf\{y:(x,y)\in R\}$, $d=\sup\{y:(x,y)\in R\}$, then for every $y\in[c,d]$ the slice $\{x:(x,y)\in R\}$ is an interval, and $f_1,f_2:[c,d]\to \bbR$ defined as $f_1(y)=\inf\{u:(u,y)\in R\}$ and $f_2(y)=\sup\{u:(u,y)\in R\}$ are continuous on $[c,d]$ and smooth on $(c,d)$.
+    \end{Def}
+    These are just the same definitions, just written in a way so that any set with these properties can be written to meet the definition given in the textbook. The interval comes from the definition as for a type 1 region $R_1$ at a particular $x\in [a,b]$, any point $(x,y)\in R_1\iff g_1(x)\leq y\leq g_2(x)$, smooth boundaries are from the definition in the book, and I only consider smooth on the interval since pugh is ambigous while defining smooth in chapter 3, but derivatives are only defined by their right/left hand limits on the endpoints. I am also using $g$ and $[a,b]$ for the type 1 parts and $f$ and $[c,d]$ for the type 2 parts to make it easier to read.
+
+    I am also going to use without proof the idea that if I have smooth disjoint curves, I can connect then endpoints together, without intersecting the other curves, to create a smooth closed curve. You do this with a smooth bump function. 
+
+    This next theorem is a condition of what regions with smooth boundary are stopped from being simple. It is relevant to the later parts, where if we are cutting regions along a predefined smooth curve, where we would need to cut the regions. It describes what kind and how many valleys/bumps you can have in each $f$ and $g$. If there are infinite monotonicity switches on any of the supremum/infinimum bounds dictated by the smooth curve you cut, it makes you make infinite cuts. 
+
+    \begin{theorem}
+        Let $R$ be a simple region with $g_1,g_2:[a,b]\to\bbR$ and $f_1,f_2:[c,d]\to\bbR$ as in the definitions. Then there exists an $m\in[a,b]$ such that $g_1$ is non-increasing on $[a,m]$ and non-decreasing on $[m,b]$. In particular $g_1$ switches monotonicity at most once, and it has no local maximum(other than the endpoints). Analogously, $g_2$ is non-decreasing and then non-increasing(no local minimum other than endpoints), and $f_1$ and $f_2$ are respectively non-increasing then non-decreasing(no local maximum other than endpoints), and non-decreasing then non-increasing(no local minimum other than endpoints).
+    \end{theorem}
+    \begin{proof}
+        We first show that $g_1$ has no peak. ATC there exist $x<x'<x''$ in $[a,b]$ with $g_1(x')>\max\{g_1(x),g_1(x'')\}$, and take a $y$ with $\max\{g_1(x),g_1(x'')\}<y<g_1(x')$. As $g_1$ is continuous on $[a,b]$, the Intermediate Value Theorem gives $x_1\in(x,x')$ and $x_2\in(x',x'')$ with $g_1(x_1)=g_1(x_2)=y$. Since a point $(u,v)$ is in $R$ if and only if $g_1(u)\leq v\leq g_2(u)$, we have $(x_1,y),(x_2,y)\in R$. However $y<g_1(x')$, so $(x',y)\notin R$, even though $x_1<x'<x_2$. This means the slice $\{u:(u,y)\in R\}$ is not an interval, and as $y\in[c,d]$ (because $R$ contains a point at height $y$), this contradicts the fact that $R$ is type 2. So $g_1$ has no peak.
+    
+        Now let $m\in[a,b]$ be a point where the continuous function $g_1$ attains its minimum on $[a,b]$. Suppose $g_1$ is not non-increasing on $[a,m]$, so there are $x<x'\leq m$ with $g_1(x)<g_1(x')$. If $x'=m$ this contradicts $g_1(m)$ being the minimum, as $g_1(m)\leq g_1(x)<g_1(x')=g_1(m)$. If $x'<m$, then $g_1(m)\leq g_1(x)<g_1(x')$, so $g_1(x')>\max\{g_1(x),g_1(m)\}$ with $x<x'<m$, which is a peak, a contradiction. So $g_1$ is non-increasing on $[a,m]$. Similarly suppose $g_1$ is not non-decreasing on $[m,b]$, so there are $m\leq x<x'$ with $g_1(x)>g_1(x')$. If $x=m$ then $g_1(m)>g_1(x')\geq g_1(m)$, which is a contradiction, and if $x>m$ then $g_1(x)>\max\{g_1(m),g_1(x')\}$ with $m<x<x'$, which is a peak, a contradiction. So $g_1$ is non-decreasing on $[m,b]$.
+    
+        The same argument applies to the other three functions. For $g_2$, a strict valley ($x<x'<x''$ with $g_2(x')<\min\{g_2(x),g_2(x'')\}$) gives a height $y$ with $g_2(x')<y<\min\{g_2(x),g_2(x'')\}$, and points of the graph of $g_2$ at height $y$ on both sides of $x'$, but $(x',y)$ lies above the upper boundary, so the horizontal slice at height $y$ is not an interval. For $f_1$ and $f_2$ we swap the roles of $x$ and $y$, and use that $R$ is type 1, so every vertical slice is an interval. 
+    \end{proof}
+
+    The way I will divide smooth boundary curves $\phi(t)=(x(t),y(t))$ into simple regions is based on this: \begin{enumerate}
+        \item Select a region $[\tau_1,\tau_2]$ around which $x(t)$ or $y(t)$ is strictly monotonic, at every point this region exists otherwise  This means it has a well defined inver
+    \end{enumerate}
+
+    Now we can move onto the actual question.
+    \begin{enumerate}
+        \item \begin{proof}
+            Define $[a,b]$ as $[0,1]$, $g_1(x)=-x$, and $g_2(x)=x$. Both these functions are smooth, and they create the region $R=\{(x,y):x\in [0,1], g_1(x)\leq y\leq g_2(x)\}$. This is an isosceles triangle with its base parallel to the $y$ axis.
+
+            Then if we try and make a type 2 region from this, our 2 functions $f_1,f_2:[c,d]\to \bbR$ are defined such that $[c,d]=[-1,1]$, $f_1(y)=|y|$ and $f_2(y)=1$. It is clear that $f_1$ is not smooth, so this cannot be type 2.
+        \end{proof}
+        \item \begin{proof}
+            We will define the functions on the domain $[0,2]$ such that $g_2(x)=\begin{cases}
+                x&x\leq 1\\
+                2-x&x>1
+            \end{cases}$ and $g_1=-g_2$. Then $R=\{(x,y):x\in [0,2], g_1(x)\leq y\leq g_2(x)\}$. This is just a square rotated $45^\circ$. This is not type 1 as these functions are not smooth, and $[c,d]=[-1,1]$, with $f_1(y)=|y|$ and $f_2(y)=2-|y|$. These aren't smooth either. 
+        \end{proof}
+        \item \begin{proof}
+            Neither is true. Let $a<b$ be the two positive solutions to $x^2=(x+0.1)^3$ and let $[a,b]$ be the interval, $g_1(x)=(x+0.1)^6$ and $g_2(x)=x^4$. For $x\in[a,b]$ we have $g_1(x)\leq g_2(x)$, with equality exactly at $x=a$ and $x=b$. Then $[c,d]=[a^4,b^4]$, $f_1(y)=y^{1/4}$ and $f_2(y)=y^{1/6}-0.1$ and these functions are all smooth.
+                
+            Here $R=\{(x,y):x\in[a,b],\ g_1(x)\leq y\leq g_2(x)\}$ and $A=(a,a^4)$, $B=(b,b^4)$ are its endpoints. They do not connect within the set (the midpoint of the segment $AB$ lies above the curve $y=x^4$ by the strict convexity of $t^4$), so $R$ is not convex. ATC $p=(p_1,p_2)\in R$ connects to both endpoints with a segment in $R$. Now $p\neq A,B$, as otherwise $A$ would connect to $B$. The points of $R$ with $x=a$ or $x=b$ are $A$ and $B$ themselves, so $p_1\in(a,b)$.
+                
+            Since $R$ lies below the curve $y=x^4$, the segments from $p$ to $A$ and to $B$ must stay below this curve. The segment starting at $A$ cannot rise faster than the curve does at $A$, as otherwise it would go above the curve right after leaving $A$, so its slope is at most $4a^3$, ie $\frac{p_2-a^4}{p_1-a}\leq4a^3$, which gives $$p_2\leq T_A(p_1)=a^4+4a^3(p_1-a).$$ Similarly, the segment arriving at $B$ cannot rise slower than the curve does at $B$, as otherwise it would be above the curve just before $B$, so its slope is at least $4b^3$, ie $\frac{b^4-p_2}{b-p_1}\geq4b^3$, which gives $$p_2\leq T_B(p_1)=b^4-4b^3(b-p_1).$$ These are the tangent lines to $y=x^4$ at $A$ and $B$. We also have $p_2\geq g_1(p_1)=(p_1+0.1)^6>0$ as $p\in R$.
+        
+            Now $T_B(x)=4b^3x-3b^4=4b^3\left(x-\frac{3b}{4}\right)$, and $T_A$ and $T_B$ are both increasing, as $a,b>0$. We also use that $a<0.1$ and $0.5<b<1$. To see this, let $h(x)=x^2-(x+0.1)^3$, so $h(0)<0<h(0.1)$ and $h(0.5)>0>h(1)$, which gives a root in $(0,0.1)$ and a root in $(0.5,1)$. By Descartes' rule of signs $h$ has at most 2 positive roots, so these are $a$ and $b$. We have 2 cases for $p_1\in(a,b)$.
+            \begin{itemize}
+                \item If $p_1\leq\frac{3b}{4}$, then $p_2\leq T_B(p_1)=4b^3\left(p_1-\frac{3b}{4}\right)\leq0$, but $p_2\geq(p_1+0.1)^6>0$, which is a contradiction.
+                \item If $p_1>\frac{3b}{4}$, then as $b>0.5$ we have $p_1>0.375$, and as $x\mapsto(x+0.1)^6$ is increasing, $p_2\geq(p_1+0.1)^6>(0.475)^6>0.011$. On the other hand, as $T_A$ is increasing and $p_1<b$, $$p_2\leq T_A(p_1)\leq T_A(b)=a^4+4a^3(b-a)<a^4+4a^3<(0.1)^4+4(0.1)^3<0.0041,$$ using $a<0.1$ and $b-a<1$. So $0.011<p_2<0.0041$, which is a contradiction.
+            \end{itemize}
+            Each case is a contradiction, so no such $p$ exists. So no point of $R$ connects to both $A$ and $B$, and $R$ has no center, ie it is not starlike.
+        \end{proof}
+        \item \begin{proof}
+            This is true. Because of convexity, every slice is an interval. And since it is bounded by a smooth curve, the $f_1,f_2,g_1,g_2$ we create based on suprema and infima will just be restrictions of the parametrization of the smooth curve, so they will also be smooth.
+        \end{proof}
+        \item \begin{proof}
+            Consider the region $$R=\{(x,y):0\geq y\geq (x-1)(x-2)...(x-6)-6\}.$$ This is the general shape, place some bump function to make the corner smooth while keeping it an interval.
+            
+            This can only be cut into 3 simple regions, as there are 5 points where the derivative switches for the $g_1$ of this set, so we can cut the set at 2 of these vertices to make sure we have the right valleys. 
+        \end{proof}
+        \item Take the smooth curves $\phi_1(t)=\left(t-0.5,\ e^{-\frac{1}{(t-0.5)^2}}\sin\left(\frac{1}{t-0.5}\right)\right)$ for $t\in[0,1]\setminus\{0.5\}$ (with $\phi_1(0.5)=(0,0)$) and $\phi_2(t)=(t-0.5,-10)$, and connect the endpoints to form a region. Then there are infinite monotonicity switches for some $f_2$ no matter how you create the simple regions if there are finitely many of them, so the slices at a $y$ value are not going to be intervals.
+        \item The proof requires you to cut any region into finitely many simple regions, but its clear that this is not possible.
+        \item Refer to sketch above.
+        \item Refer to sketch above.
+    \end{enumerate}
+\end{enumerate}
+\end{document}

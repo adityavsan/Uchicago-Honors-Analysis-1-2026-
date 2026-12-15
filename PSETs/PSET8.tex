@@ -1,0 +1,127 @@
+\documentclass[12pt]{article}
+\usepackage{mystyle}
+
+\begin{document}
+
+\pagestyle{plain}
+
+
+\begin{center}
+{\large Honors Analysis HW8} \\ 
+\vspace{.2in}  
+Aditya Vikram Sanghi\\
+\end{center}
+
+\bigskip \bigskip
+\begin{enumerate}
+    \setcounter{enumi}{0}
+    \setcounter{section}{1}
+    \setcounter{box}{0}
+    \item
+    {\itshape Let $F:\bbR^n\to\bbR^n$ be a continuous vector field. Prove that the following three statements are equivalent:\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item For every closed loop $C$ in $\bbR^n$, we have $\int_CF\cdot\tau\,ds=0$.
+        \item There exists a $C^1$ function $f:\bbR^n\to\bbR$ such that $F=\nabla f$.
+        \item For any two curves $C_1$ and $C_2$ in $\bbR^n$ with the same endpoints, we have $\int_{C_1}F\cdot\tau\,ds=\int_{C_2}F\cdot\tau\,ds$.
+    \end{enumerate}
+    \medskip
+     Firstly, piecewise $C^1$ curves are acceptable and can be self intersecting. The line integral over such a curve is the sum of the line integrals over its $C^1$ pieces. The theorem used is the following.
+    \begin{theorem}
+        If $C$ runs from $a$ to $b$, for a $C^1$ function we get $$\int_C\nabla f\cdot \tau\,ds=f(b)-f(a)$$
+    \end{theorem}
+        \begin{itemize}
+            \item \textbf{(a) implies (c)}\begin{proof}
+            Assume (a), and take 2 curves with the same endpoints $C_1, C_2$ which move from $a$ to $b$, with parametrisations $\gamma_1,\gamma_2:[0,1]\to\bbR^n$, so $\gamma_i(0)=a$ and $\gamma_i(1)=b$. Let $\bar\gamma_2(t)=\gamma_2(1-t)$ be the reverse of $\gamma_2$, which moves from $b\to a$. Take it so $C$ is parametrised by $$\gamma(t)=\begin{cases}
+                \gamma_1(2t)&t\leq 0.5\\
+                \bar\gamma_2(2t-1)&t> 0.5
+            \end{cases}.$$ This is continuous at $t=0.5$ as $\gamma_1(1)=b=\bar\gamma_2(0)$, and $\gamma(0)=a=\bar\gamma_2(1)=\gamma(1)$, so this forms a closed loop (it is piecewise $C^1$ and may intersect itself). Splitting the integral at $t=0.5$ and substituting $u=2t$ and $u=2t-1$, we get $\int_CF\cdot\tau\,ds=\int_{C_1}F\cdot\tau\,ds+\int_0^1F(\bar\gamma_2(u))\cdot\bar\gamma_2'(u)\,du$. Since $\bar\gamma_2'(u)=-\gamma_2'(1-u)$, the substitution $v=1-u$ gives $\int_0^1F(\bar\gamma_2(u))\cdot\bar\gamma_2'(u)\,du=-\int_{C_2}F\cdot\tau\,ds$ (direction swaps sign). By (a), $$\int_{C_1}F\cdot\tau\,ds-\int_{C_2}F\cdot\tau\,ds=\int_{C}F\cdot\tau\,ds=0$$ so $$\int_{C_1}F\cdot\tau\,ds=\int_{C_2}F\cdot\tau\,ds.$$
+            \end{proof}
+            \item \textbf{(c) implies (a)}\begin{proof}
+            We take any closed loop $C$ parametrised by $\gamma$ with $\gamma(0)=\gamma(1)=a$, and split it at $t=0.5$ into $C_1$ (from $a$ to $c=\gamma(0.5)$) and $C_2$ (from $c$ to $a$). The reverse $-C_2$ runs from $a$ to $c$, so $C_1$ and $-C_2$ have the same endpoints, and (c) gives $\int_{C_1}F\cdot \tau\,ds=\int_{-C_2}F\cdot \tau\,ds=-\int_{C_2}F\cdot \tau\,ds$. Then $$\int_CF\cdot \tau\,ds=\int_{C_1}F\cdot \tau\,ds+\int_{C_2} F\cdot \tau\,ds=\int_{C_1}F\cdot \tau\,ds-\int_{C_1}F\cdot \tau\,ds=0.$$
+            \end{proof}
+            \item \textbf{(c) implies (b)}\begin{proof}
+            Assume (c). We want to define a scalar function $f$ such that $\nabla f=F$, ie $Df=F^\top=\begin{bmatrix}
+                F_1&...&F_n
+            \end{bmatrix}$. For $x\in\bbR^n$ let $C_x$ be any piecewise $C^1$ curve from $0$ to $x$ (for example the straight segment), and define $$f(x)=\int_{C_x}F\cdot\tau\,ds.$$ This is well defined: by (c) the integral is the same for every curve with these endpoints, so $f$ does not depend on the choice of $C_x$. Fix $x$ and $i\in\{1,\dots,n\}$, and let $h\neq0$. The curve $C_x$ followed by the straight segment from $x$ to $x+he_i$ is a curve from $0$ to $x+he_i$, so by (c) $$f(x+he_i)-f(x)=\int_0^hF_i(x+te_i)\,dt.$$ As $F_i$ is continuous, the Fundamental Theorem of Calculus gives $\frac{\partial f}{\partial x_i}(x)=F_i(x)$. So $f$ has continuous partial derivatives $\frac{\partial f}{\partial x_i}=F_i$, which means $f$ is $C^1$ (a function with continuous partial derivatives is differentiable with continuous derivative), and $\nabla f=F$.
+            \end{proof} 
+            \item \textbf{(b) implies (c)}\begin{proof}
+            The gradient theorem stated above just gives us this. We have that $F=\nabla f$ for a $C^1$ function $f$, and $C_1$ and $C_2$ have the same endpoints $a$ and $b$, so $\int_{C_1}F\cdot\tau\,ds=f(b)-f(a)=\int_{C_2}F\cdot\tau\,ds$.
+            \end{proof}
+    \end{itemize}
+    \newpage
+    \item
+    {\itshape Let $R_t=(t,t+2\pi)\times(-\frac12,\frac12)\subset\bbR^2$. For each $t$, parametrize the M\"obius band by $\alpha_t:R_t\to\bbR^3$ as $$\alpha_t(\theta,r)=\begin{pmatrix}(1+r\sin(\theta/2))\cos\theta\\(1+r\sin(\theta/2))\sin\theta\\r\cos(\theta/2)\end{pmatrix}.$$ Show that the surface integral $$\iint_{R_t}F\cdot\left(\pd{\alpha_t}{\theta}\times\pd{\alpha_t}{r}\right)d\theta\,dr$$ for the constant vector field $F=\begin{pmatrix}1\\1\\1\end{pmatrix}$ will depend on $t$. Evaluate the surface integral for $t\in\{0,\frac{\pi}{2},\pi,\frac{3\pi}{2},2\pi\}$. Why are the values for $t=0$ and $t=2\pi$ related?\par}
+    \medskip
+     We can compute that 
+    $$\frac{\partial\alpha_t}{\partial\theta}=\begin{pmatrix}
+        -\sin\theta-r\sin\theta\sin(\frac{\theta}{2})+\frac{r}{2}\cos\theta\cos(\frac{\theta}{2})\\
+        \cos\theta+\frac{r}{2}\cos(\frac{\theta}{2})\sin\theta+r\sin(\frac{\theta}{2})\cos\theta\\
+        \frac{-r}{2}\sin(\frac{\theta}{2})
+    \end{pmatrix}$$
+    $$\frac{\partial\alpha_t}{\partial r}=\begin{pmatrix}
+        \cos\theta\sin(\frac{\theta}{2})\\
+        \sin\theta\sin(\frac{\theta}{2})\\
+        \cos(\frac{\theta}{2})
+        \end{pmatrix}.$$
+
+    Now that I did that, we can find the cross product. $$\frac{\partial\alpha_t}{\partial\theta}\times\frac{\partial\alpha_t}{\partial r}=\begin{pmatrix}
+        \cos(\frac{\theta}{2})\left(1+r\sin(\frac{\theta}{2})\right)\cos\theta+\frac{r}{2}\sin\theta\\
+        \cos(\frac{\theta}{2})\left(1+r\sin(\frac{\theta}{2})\right)\sin\theta-\frac{r}{2}\cos\theta\\
+        -\sin(\frac{\theta}{2})\left(1+r\sin(\frac{\theta}{2})\right)
+    \end{pmatrix}.$$ 
+
+    Now as $F=(1,1,1)$, our integrand is just the sum of these 3 components, and we can integrate over $r$ first. Every component is affine in $r$ (there are no $r^2$ terms). Since we are going from $-0.5$ to $0.5$, this is symmetric, so you can drop all $r$ terms since their integral is 0, and the remaining part does not depend on $r$ and the interval has width 1. So we get \begin{align*}
+        \int_t^{t+2\pi}\int^{0.5}_{-0.5}F\cdot \left(\frac{\partial\alpha_t}{\partial\theta}\times\frac{\partial\alpha_t}{\partial r}\right)dr\,d\theta
+        &=\int_t^{t+2\pi}\cos(\tfrac{\theta}{2})\cos\theta+\cos(\tfrac{\theta}{2})\sin\theta-\sin(\tfrac{\theta}{2})\,d\theta\\
+        &=\int_t^{t+2\pi}\tfrac12\cos(\tfrac{3\theta}{2})+\tfrac12\sin(\tfrac{3\theta}{2})+\tfrac12\cos(\tfrac{\theta}{2})-\tfrac12\sin(\tfrac{\theta}{2})\,d\theta\\
+        &=\left[\tfrac13\sin(\tfrac{3\theta}{2})-\tfrac13\cos(\tfrac{3\theta}{2})+\sin(\tfrac{\theta}{2})+\cos(\tfrac{\theta}{2})\right]_t^{t+2\pi}\\
+        &=-\tfrac23\left(\sin(\tfrac{3t}{2})-\cos(\tfrac{3t}{2})\right)-2\left(\sin(\tfrac{t}{2})+\cos(\tfrac{t}{2})\right).
+    \end{align*}
+    The surface integral is a function of $t$: it depends on $t$. The table of values is
+    \begin{center}
+    \begin{tabular}{|c|c|}
+    \hline
+    $t$ & Surface integral\\
+    \hline
+    $0$ & $-\dfrac43$\\[6pt]
+    $\dfrac{\pi}{2}$ & $-\dfrac{8\sqrt2}{3}$\\[6pt]
+    $\pi$ & $-\dfrac43$\\[6pt]
+    $\dfrac{3\pi}{2}$ & $0$\\[6pt]
+    $2\pi$ & $\dfrac43$\\
+    \hline
+    \end{tabular}
+    \end{center}
+    The values for $t=0$ and $t=2\pi$ are negatives of each other. The reason is that shifting $\theta$ by $2\pi$ shifts $\frac{\theta}{2}$ by $\pi$, which flips the sign of $\sin(\frac{\theta}{2})$ and $\cos(\frac{\theta}{2})$ while $\sin\theta,\cos\theta$ are unchanged, so $\alpha_{2\pi}(\theta+2\pi,r)=\alpha_0(\theta,-r)$. So $\alpha_{2\pi}$ parametrizes the same surface as $\alpha_0$, with $r$ replaced by $-r$ (we go along the "inside" at $2\pi$ compared to the "outside" at 0). This reparametrization has Jacobian determinant $-1$, so it reverses the direction of the unit normal, and the flux integral flips sign. In general $I(t+2\pi)=-I(t)$.
+    \newpage
+    \item
+    
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Compute the surface integral $$\iint_{S_r}F\cdot n\,dA,$$ where $F$ is the vector field $$F(x,y,z)=\frac{\vec r}{|r|^3}=\left(\frac{x}{(x^2+y^2+z^2)^{\frac32}},\frac{y}{(x^2+y^2+z^2)^{\frac32}},\frac{z}{(x^2+y^2+z^2)^{\frac32}}\right).$$ Here $S_r$ is the sphere of radius $r$ centered at the origin.
+        \item Compute $\divg F$ on $\bbR^3\setminus\{0\}$.
+        \item Let $\Omega$ be some arbitrary bounded open set in $\bbR^3$ that contains the origin and has a smooth boundary. Compute $$\int_{\partial\Omega}F\cdot n\,dA.$$
+    \end{enumerate}
+    {\itshape Note. This motivates us saying that $\divg F=4\pi\delta$ (where $\delta$ is the ``Dirac delta'').\par}
+    \medskip
+     \begin{enumerate}
+        \item The outward unit normal at a point $\vec x$ of $S_r$ is $n=\vec x/r$. We parametrize $S_r$ by $\varphi(\theta,\phi)=(r\sin\phi\cos\theta,\ r\sin\phi\sin\theta,\ r\cos\phi)$ for $(\theta,\phi)\in[0,2\pi]\times[0,\pi]$. Then $\varphi_\phi\times\varphi_\theta=r\sin\phi\,\varphi$, which points outward (and has length $r^2\sin\phi$). On $S_r$, $F(\varphi)=\frac{\varphi}{r^3}$, so $$F(\varphi)\cdot(\varphi_\phi\times\varphi_\theta)=\frac{\varphi}{r^3}\cdot r\sin\phi\,\varphi=\frac{\sin\phi\,|\varphi|^2}{r^2}=\sin\phi .$$ Therefore $$\iint_{S_r}F\cdot n\,dA=\int_0^{2\pi}\int_0^\pi\sin\phi\,d\phi\,d\theta=4\pi,$$ independent of the radius $r$.
+        \item Write $\rho^2=x^2+y^2+z^2$. For the first component, $$\frac{\partial}{\partial x}\left(x\rho^{-3}\right)=\rho^{-3}-3x^2\rho^{-5}=\frac{\rho^2-3x^2}{\rho^5},$$ and similarly for $y$ and $z$. Summing, $$\operatorname{div}F=\frac{3\rho^2-3(x^2+y^2+z^2)}{\rho^5}=0\quad\text{on }\bbR^3\setminus\{0\}.$$
+        \item The answer is $4\pi$. As $\Omega$ is open and contains the origin, there exists an $\epsilon>0$ such that the closed ball $\overline{B_\epsilon(0)}\subset\Omega$. Let $\Omega_\epsilon=\Omega\setminus\overline{B_\epsilon(0)}$, which is a bounded open set with a smooth boundary consisting of $\partial\Omega$ and $S_\epsilon$. The field $F$ is $C^1$ on a neighbourhood of $\overline{\Omega_\epsilon}$, as this set does not contain the origin. The outward normal of $\Omega_\epsilon$ is $n$ on $\partial\Omega$, but on $S_\epsilon$ it points towards the origin, so it is $-\vec x/\epsilon$. The divergence theorem and (b) give $$\int_{\partial\Omega}F\cdot n\,dA-\int_{S_\epsilon}F\cdot\frac{\vec x}{\epsilon}\,dA=\int_{\Omega_\epsilon}\operatorname{div}F\,dx=0,$$ where the sphere $S_\epsilon$ is now oriented outward from the origin. By (a), the integral over $S_\epsilon$ is $4\pi$, so $$\int_{\partial\Omega}F\cdot n\,dA=4\pi .$$ This does not depend on the shape of $\Omega$, as long as it contains the origin.
+    \end{enumerate}
+    \newpage
+    \item
+    {\itshape For a $C^2$ function $f:U\subset\bbR^2\to\bbR$, we define the Laplacian as $$\Delta f=\divg(\nabla f).$$ Let $\Omega$ be any open set inside $U$ with a piecewise smooth boundary. We write $\partial\Omega$ to denote the boundary of $\Omega$ and $n$ is the unit normal vector pointing outwards. We write $dA$ to denote the differential of area on $\partial\Omega$ and $\partial_nu$ is the directional derivative in the direction $n$. Prove the following two identities. $$\int_\Omega|\nabla u|^2+u\Delta u\,dx=\int_{\partial\Omega}u\,\partial_nu\,dA,$$ $$\int_\Omega u\Delta v-v\Delta u\,dx=\int_{\partial\Omega}u\,\partial_nv-v\,\partial_nu\,dA.$$\par}
+    \medskip
+     Let $u,v\in C^2$ on an open set $U$, and let $\Omega$ be bounded with piecewise smooth boundary and $\overline\Omega\subset U$, so that the divergence theorem applies. First we need the product rule for the divergence: for a $C^1$ function $\varphi$ and a $C^1$ vector field $G$, $$\operatorname{div}(\varphi G)=\sum_i\frac{\partial}{\partial x_i}(\varphi G_i)=\sum_i\left(\frac{\partial\varphi}{\partial x_i}G_i+\varphi\frac{\partial G_i}{\partial x_i}\right)=\nabla\varphi\cdot G+\varphi\operatorname{div}G.$$ Take $\varphi=u$ and $G=\nabla v$ (which is $C^1$ as $v\in C^2$). Then $\operatorname{div}(u\nabla v)=\nabla u\cdot\nabla v+u\Delta v$, and the divergence theorem gives the following claim: $$\int_\Omega\nabla u\cdot\nabla v+u\Delta v\,dx=\int_\Omega\operatorname{div}(u\nabla v)\,dx=\int_{\partial\Omega}u\nabla v\cdot n\,dA=\int_{\partial\Omega}u\,\partial_nv\,dA.$$
+    \begin{itemize}
+        \item \textbf{First identity.} Taking $v=u$ in the claim, as $\nabla u\cdot\nabla u=|\nabla u|^2$, $$\int_\Omega|\nabla u|^2+u\Delta u\,dx=\int_{\partial\Omega}u\,\partial_nu\,dA.$$
+        \item \textbf{Second identity.} Apply the claim to $(u,v)$ and with the roles of $u$ and $v$ swapped, $$\int_\Omega\nabla u\cdot\nabla v+u\Delta v\,dx=\int_{\partial\Omega}u\,\partial_nv\,dA,\qquad\int_\Omega\nabla v\cdot\nabla u+v\Delta u\,dx=\int_{\partial\Omega}v\,\partial_nu\,dA.$$ Subtracting the second from the first, the terms $\nabla u\cdot\nabla v=\nabla v\cdot\nabla u$ cancel, which gives $$\int_\Omega u\Delta v-v\Delta u\,dx=\int_{\partial\Omega}u\,\partial_nv-v\,\partial_nu\,dA.$$
+    \end{itemize}
+    \newpage
+    \item
+    {\itshape Find an open set $\Omega\subset\bbR^2$ and a smooth vector field $F:\Omega\to\bbR^2$ such that the set $$\left\{\int_CF\cdot\tau\,ds:C\text{ is a closed loop contained in }\Omega\right\}$$ is dense in $\bbR$.\par}
+    \medskip
+     Let $\Omega=\bbR^2$ and $F(x,y)=(-y,x)$, which is smooth. Take the closed loop $\gamma_\rho(t)=(\rho\cos2\pi t,\ \rho\sin2\pi t)$ for $t\in[0,1]$ and $\rho>0$. Then $\gamma_\rho'(t)=2\pi(-\rho\sin2\pi t,\ \rho\cos2\pi t)$ and $F(\gamma_\rho(t))=(-\rho\sin2\pi t,\ \rho\cos2\pi t)$, so $$\int_{\gamma_\rho}F\cdot\tau\,ds=\int_0^1F(\gamma_\rho(t))\cdot\gamma_\rho'(t)\,dt=\int_0^12\pi\rho^2\,dt=2\pi\rho^2 .$$ The reversed loop $\gamma_\rho(1-t)$ has integral $-2\pi\rho^2$ and the constant loop has integral $0$. Given a real number $x$, take $\rho=\sqrt{|x|/2\pi}$ with the counterclockwise loop if $x>0$, the reversed loop if $x<0$, and the constant loop if $x=0$. So the set of integrals of closed loops is all of $\bbR$, which is dense in $\bbR$.
+\end{enumerate}
+\end{document}

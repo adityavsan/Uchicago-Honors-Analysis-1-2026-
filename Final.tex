@@ -1,0 +1,56 @@
+\documentclass[12pt]{article}
+\usepackage{mystyle}
+
+\newcommand{\silvestre}{\cS\sI\cL\cV\sE\cS\cT\cR\sE}
+\newcommand{\Alt}{\textup{Alt}}
+
+\title{Final Honors Analysis Autumn 2026}
+\author{$\silvestre$}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\noindent\textbf{Question 1}\\
+Give an example of each of the following. One is not possible.
+\begin{enumerate}[(a)]
+    \itshape
+    \item A connected set of of $\bbR^2$ which is not path connected.
+    \item An infinite compact set of $\bbR$ which is countable.
+    \item An uncountable compact set with empty interior.
+    \item A compact subset of $C([0,1])$ which is not finite dimensional.*
+    \item An unbounded continuous function on a compact set.
+\end{enumerate}
+\textit{*Finite dimensional means all $f\in A$ can be written as $f=a_1f_1+...+a_nf_n$}
+
+\noindent\textbf{Question 2}\\
+One of the following subsets of $\{f:[0,1]\to \bbR\}$ is complete and the other is not. Justify which one is which.
+\begin{enumerate}
+    \itshape
+    \item [(1)] The set of all bounded functions with the metric $d(f,g)=\underset{x\in [0,1]}{\sup}|f(x)-g(x)|$
+    \item [(2)] The set of all \textbf{continuous} functions with the metric $d(f,g)=\displaystyle\int^1_0|f(x)-g(x)|\,dx$
+\end{enumerate}
+\textbf{Question 3}\\
+Consider the continuous function $K:[0,1]^2\to \bbR$ and linear transformation $T:C^0([0,1])\to C^0([0,1])$ defined as $$Tf(x)=\int^1_0K(x,y)f(y)\, dy$$
+Prove for every $g\in C^0[0,1]$ and some $\lambda\in \bbR$, there is a unique function $f$ such that $$\lambda f-Tf=g$$
+Might have been the most obvious hint ever, but\\
+\textit{Hint:Rewrite this as a fixed point problem and you have a contraction for $\lambda$ large enough.}\\
+
+\noindent\textbf{Question 4}\\
+For a $C^1$ function $F:\bbR^n\to \bbR$, with some point $x_0\in \bbR^n$ such that $F(x_0)=0$ $DF_{x_0}\neq 0$, show there exists a $\phi:[-1,1]^{n-1}\to \bbR^n$ such that the following are true.
+\begin{enumerate}[(a)]
+    \itshape
+    \item $\phi$ is $C^1$
+    \item $\phi$ is one-to-one
+    \item $F(\phi(u))=0$ for all $u\in [-1,1]^n$
+    \item $\phi(0,...,0)=x_0$
+\end{enumerate}
+\textit{This is not a differential forms question, it is showing that the level set of a function can be parameterized by an $n-1$ cell}\\
+\textbf{Question 5}
+\begin{enumerate}[(a)]
+    \item If $\omega=(z-y)dx+(z-x)dy+F(x,y,z)dz$, and $d\omega=0$, find a possible definition of $F$.
+    \item If $\omega=(x_1x_3)\,dx_3dx_4+(x_2x_3)\, dx_2dx_4+G(x_1,x_2,x_3,x_4)\, dx_3dx_4$ and $d\omega=0$, find a possible definition of $G$.
+    \item If $G_1$ and $G_2$ are both candidate functions for $G$, so $G_1-G_2$ must be a function of $x_3$ and $x_4$ only.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,102 @@
+\documentclass[12pt]{article}
+\usepackage{mystyle}
+
+
+\title{PSET 9}
+\author{Aditya Sanghi}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{enumerate}
+    \setcounter{enumi}{48}
+    \item
+    {\itshape Using the Fundamental Theorem of Calculus, give a direct proof of Green's Formulas $$-\iint_Rf_y\,dxdy=\int_{\partial R}f\,dx\quad\text{and}\quad\iint_Rg_x\,dxdy=\int_{\partial R}g\,dy$$ where $R$ is a square in the plane and $f,g:\bbR^2\to\bbR$ are smooth. (Assume that the edges of the square are parallel to the coordinate axes.)\par}
+    \medskip
+     \begin{proof}
+        Define a 1-form in $\bbR^2$ as $\omega=fdx$. Then $d\omega=(f_ydy+f_xdx)\wedge dx=f_ydydx=-f_ydxdy$, so by Generalized stokes $$-\int\int_R f_ydxdy=\int_Rd\omega=\int_{\partial R}\omega=\int_{\partial R}fdx$$
+
+        For the other part, $\omega=g\,dx$, and $d\omega=g_xdxdy$, and the same thing.
+    \end{proof}
+
+    \newpage
+    \setcounter{enumi}{55}
+    \item
+    {\itshape True or false? For every $k$-form $\alpha$ we have $\alpha\wedge\alpha=0$.\par}
+    \medskip
+     This is false. Consider $\alpha=dx_{(1,2)}+dx_{3,4}$ and then $\alpha\wedge\alpha = 2dx_{(1,2,3,4)}$. There is also the trivial 0 form example, but thats boring. It is true for any odd value of $k$ function because of the signed commutivity and it would be equal to its additive inverse.
+
+    \newpage
+    \setcounter{enumi}{60}
+    \item
+    {\itshape Assume $d^2f=0$ for all smooth functions $f$, and prove that $d^2\omega=0$ for all smooth $k$-forms $\omega$.\par}
+    \medskip
+     This proof should be done but I guess $d(dx_I)=0$ hasn't been proved. 
+    \begin{proof}
+        Considering an $\omega=fdx_I$ which works as the exterior derivative behaves well with addition, then $d\omega=df\wedge dx_I+(-1)^kf\wedge d(dx_I)$, and $$d^2\omega=d^2f\wedge dx_I+(-1)^{k+1}df\wedge d(dx_I)+(-1)^kdf\wedge d(dx_I)+(-1)^k(-1)^{k+1}f\wedge d^2(dx_I).$$
+
+        Now $(-1)^k+(-1)^{k+1}=0$ and $(-1)^k(-1)^{k+1} =-1$, and $d^2f=0$ by the hypothesis. Therefore, $$d^2\omega=-f\wedge d^2(dx_I).$$ 
+
+        Now instead of showing $d^2(dx_I)=0$, I can just show $d(1\wedge dx_I)=0$ because its easier. This just computes as $$d(1\wedge dx_I)=\sum_{j\in [n]}\pd{(1)}{x_j}dx_I=0$$
+
+        
+    \end{proof}
+    \newpage
+    \setcounter{enumi}{64}
+    \item
+    {\itshape Show that the 1-form defined on $\bbR^2\setminus\{(0,0)\}$ by $$\omega=\frac{-y}{r^2}\,dx+\frac{x}{r^2}\,dy$$ is closed but not exact. Why do you think that this 1-form is often referred to as $d\theta$ and why is the name problematic?\par}
+    \medskip
+     \begin{proof}
+        We can use the fact that a 1-form on $\bbR^2$ corresponds to a vector field, so if this is exact it must be a gradient field. We can consider the unit circle parameterized by $\phi(t)=(\cos(2\pi t),\sin (2\pi t))$. This has the same end and starting point, so $\int_\phi\omega =0$ if this is a gradient field(previous PSET)
+
+        Performing the actual integration, we get \begin{align*}
+            \int_\phi\omega&=\int_0^1-\sin(2\pi t)(-2\pi\sin(2\pi t))+\cos(2\pi t)(2\pi\cos(2\pi t))dt\\&=\int^1_02\pi\sin^2(2\pi t)+2\pi\cos^2(2\pi t)dt\\
+            &=\int^1_02\pi dt=2\pi
+        \end{align*}
+        Therefore, this is not a gradient field.
+
+        We can compute $d\omega$ to see it is closed. $$d\omega=\frac{y^2-x^2}{(x^2+y^2)^2}dydx+\frac{y^2-x^2}{(x^2+y^2)^2}dxdy=0$$
+
+        If we apply a substitution/pull back with $x=r\cos \theta$ and $y=r\sin\theta$, then we just get $\omega=d\theta$. This is slightly misleading since this is not defined on $\bbR^2$ but on $\bbR^2\setminus \{(0,0)\}$, unlike the basic 1-form.
+    \end{proof}
+    \newpage    
+    \item \textbf{Other question}
+    {\itshape In any dimension, a 1-form is associated to a vector field $F$. In particular, in 3D it takes the form $$\omega_F=F_1\,dx+F_2\,dy+F_3\,dz.$$ In 3D, 2-forms are also associated to a vector field $F$ by the following identification $$\omega_F^*=F_1\,dy\,dz+F_2\,dz\,dx+F_3\,dx\,dy.$$ We say that $G=\curl F$ if $d\omega_F=\omega_G^*$.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Compute an explicit formula for $\curl F$ in terms of the components of $F$ and their partial derivatives.
+        \item For any $C^1$ scalar function $p:\bbR^3\to\bbR$, prove that $dp=\omega_{\nabla p}$.
+        \item For any $C^1$ vector field $F:\bbR^3\to\bbR^3$, prove that $d\omega_F^*=(\divg F)\,dV$. (here $dV$ is the usual differential of volume $=dx\,dy\,dz$)
+        \item For any $C^2$ scalar function $p:\bbR^3\to\bbR$, prove that $\curl\nabla f=0$.
+        \item For any $C^2$ vector field $F:\bbR^3\to\bbR^3$, prove that $\divg(\curl F)=0$.
+    \end{enumerate}
+    \medskip
+    
+    \begin{note}
+        We never covered what happens when $F$ is not smooth, so I am just assuming that all our ideas work well anyways
+    \end{note}
+    \begin{enumerate}
+        \item We can see the definition of $G=\curl F$ is $$G=\left(\pd{F_3}{y}-\pd{F_2}{z},\pd{F_1}{z}-\pd{F_3}{x},\pd{F_2}{x}-\pd{F_1}{y}\right)$$
+
+        \item So $dp(x)=(Dp)=\begin{bmatrix}
+            P_1&P_2&P_3
+        \end{bmatrix}=\nabla p^\top$. Therefore, $\nabla p=(P_1, P_2, P_3)$ and defines a vector field, so $\omega_{\nabla p}=P_1dx+P_2dy+P_3dz$. These are dual basis elements, so this is just $\omega_{\nabla p}=\begin{bmatrix}
+            P_1&0&0
+        \end{bmatrix}+\begin{bmatrix}
+            0&P_2&0
+        \end{bmatrix}+\begin{bmatrix}
+            0&0&P_3
+        \end{bmatrix}=(Dp)$
+        \item Plug and chug  \begin{align*}
+            (\divg F)dV&=\left(\pd{F_1}{x}+\pd{F_2}{y}+ \pd{F_3}{z}\right)dxdydz\\\\
+            d\omega_F^*&=\pd{F_1}{x}dxdydz+\pd{F_2}{y}dydzdx+\pd{F_3}{z}dzdxdy\\
+            &=\pd{F_1}{x}dxdydz+(-1)^2\pd{F_2}{y}dxdydz+(-1)^2\pd{F_3}{z}dxdydz\\
+            &=(\divg F)dV
+        \end{align*}
+        \item From part (b) and the definitions, we get $\omega^*_{\curl \nabla p}=d(\omega_{\nabla p})=d(dp)=0$.
+        \item Plug and chug 
+            $$\divg G=\pd{F_3}{xy}-\pd{F_2}{xz}+\pd{F_1}{yz}-\pd{F_3}{xy}+\pd{F_2}{xz}-\pd{F_1}{yz}=0$$
+    \end{enumerate}
+\end{enumerate}
+\end{document}

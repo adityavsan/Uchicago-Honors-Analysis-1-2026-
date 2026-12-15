@@ -1,0 +1,1368 @@
+\documentclass[12pt]{article}
+\usepackage{mystyle}
+
+\newcommand{\silvestre}{\cS\sI\cL\cV\sE\cS\cT\cR\sE}
+
+\title{Math 20700 Autumn 2026}
+\author{Aditya Sanghi}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\noindent
+These are a cross between my notes, pugh and some other notes. Not all of them were typed in LaTeX from the beginning, so Claude transcribed quite a bit. 
+
+\section{The Real Numbers and \texorpdfstring{$\bbR^m$}{Rm} 9/29 and 9/30}
+\subsection{Dedekind cuts}
+\begin{Def}
+    \textbf{Real numbers} are defined using Dedekind cuts (thank god not series). A \textbf{cut} $A|B$ is a pair of subsets of $\bbQ$ such that $A,B\neq\emptyset$, $A\cup B=\bbQ$, $A$ has no max, and $$B=\{b\in\bbQ\,|\,\forall a\in A,\ b>a\}.$$ $A$ is the cut, and $B$ is just whatever is left over (the rest of $\bbQ$), we will write $A|B$ as the pair. $\bbR$ is the set of all cuts.
+\end{Def}
+\begin{Def}
+    \textbf{Addition on cuts.} For $x,y\in\bbR$, write $x=A_x|B_x$ and $y=A_y|B_y$. Then $$x+y=A_x+A_y\,|\,B_x+B_y.$$
+    \begin{remark}
+        This is the definition from class, but careful: $B_x+B_y$ can miss a point of $\bbQ$ in degenerate cases (take $\sqrt{2}+(-\sqrt{2})$, this is PSET 1), so really it should be $A_x+A_y\,|\,$rest of $\bbQ$.
+    \end{remark}
+\end{Def}
+\begin{theorem}[Least upper bound property]
+    If $S\subset\bbR$ is non-empty and bounded above, then there exists a minimum upper bound for $S$, called the \textbf{supremum} $\sup S$.
+\end{theorem}
+\begin{proof}
+    Let $S\subset\bbR$ such that $S\neq\emptyset$ and there exists an upper bound. For all $x\in S$, let us write $x=A_x|B_x$. Let $$A_b=\bigcup_{x\in S}A_x,\qquad B_b=\bigcap_{x\in S}B_x.$$ $A_b$ is non-empty as $S$ is non-empty, and $B_b$ is non-empty as $S$ is bounded above (the cut of any upper bound has its $B$ inside every $B_x$). $A_b$ has no max as each $A_x$ has no max, and $A_b\cup B_b=\bbQ$ (if $q\notin A_b$ it is in every $B_x$). So $A_b|B_b$ is a cut, and it is an upper bound since $A_x\subset A_b$ for every $x$. Any other upper bound $A|B$ has $A_x\subset A$ for all $x$, so $A_b\subset A$, and $A_b|B_b$ is the least one.
+\end{proof}
+This is basically why we use Dedekind cuts: the proof of the sup property is easy. Everything else with them is a pain.
+
+\subsection{Cauchy sequences}
+\begin{Def}
+    We say a sequence $x_n$ is \textbf{Cauchy} if for all $\epsilon>0$ there exists $N\in\bbN$ such that if $n,m>N$ then $|x_n-x_m|<\epsilon$.
+\end{Def}
+\begin{remark}
+    Cauchy is the way you express convergence without referencing the limit.
+\end{remark}
+\begin{theorem}
+    Any Cauchy sequence of real numbers converges to some real number, ie the real numbers are \textbf{complete}.
+    \begin{remark}
+        All convergent rational sequences can be used as a definition of $\bbR$ instead of cuts (the completion of $\bbQ$).
+    \end{remark}
+\end{theorem}
+\begin{proof}
+    Let $(x_n)$ be a Cauchy sequence. Let $$S:=\{x:\exists\text{ infinitely many indices }n\text{ such that }x<x_n\}$$ and $x_\infty=\sup S$ (Cauchy sequences are bounded, so this exists). \textbf{Claim:} this is the limit of $(x_n)$.
+
+    For any $\epsilon>0$, $x_\infty+\epsilon\notin S$, so $x_n>x_\infty+\epsilon$ for only finitely many $n\in\bbN$, ie there exists $N$ such that $x_n\leq x_\infty+\epsilon$ if $n\geq N$ (also take $N$ large enough that $|x_n-x_m|<\epsilon$ for $n,m\geq N$). Also $x_\infty-\epsilon<x_\infty$, so there exist infinitely many $x_n$ such that $x_n>x_\infty-\epsilon$, and in particular one with $n\geq N$. Then for $m\geq N$, $|x_n-x_m|<\epsilon$, so $x_m\geq x_n-\epsilon\geq x_\infty-2\epsilon$. Therefore, for all $\epsilon>0$ and all $n$ sufficiently large, $$x_\infty-2\epsilon\leq x_n\leq x_\infty+\epsilon.$$
+\end{proof}
+
+\subsection{Euclidean space}
+\begin{Def}
+    \textbf{Euclidean space} is $\bbR^m=\{(x_1,\dots,x_m)\}$, with
+    \begin{itemize}
+        \item \textbf{Norm:} $|x|=\sqrt{x_1^2+x_2^2+\dots+x_m^2}$, which can be used to define distance.
+        \item \textbf{Inner product:} $x\cdot y=\ip{x}{y}=\sum_{i=1}^mx_iy_i$. We can write $|x|=\sqrt{\ip{x}{x}}$.
+        \item \textbf{Distance:} $d(x,y)=|x-y|$.
+    \end{itemize}
+\end{Def}
+\begin{theorem}[Cauchy-Schwarz inequality]
+    $\ip{x}{y}\leq|x|\cdot|y|$.
+\end{theorem}
+\begin{proof}
+    For any $t\in\bbR$, $$0\leq\ip{x+ty}{x+ty}=|x|^2+t^2|y|^2+2t\ip{x}{y}.$$ This is a polynomial in terms of $t$, and $t=\frac{-2\ip{x}{y}}{2|y|^2}=-\frac{\ip{x}{y}}{|y|^2}$ would be the vertex, ie the lowest point, which is still $\geq0$. Plugging it in,
+    \begin{align*}
+        0&\leq|x|^2+\left(\frac{-\ip{x}{y}}{|y|^2}\right)^2|y|^2+2\left(\frac{-\ip{x}{y}}{|y|^2}\right)\ip{x}{y}\\
+        &=|x|^2+\frac{\ip{x}{y}^2}{|y|^2}-2\frac{\ip{x}{y}^2}{|y|^2}
+    \end{align*}
+    so $\ip{x}{y}^2\leq|x|^2\cdot|y|^2$.
+\end{proof}
+\begin{theorem}[Triangle inequality]
+    $d(x,y)+d(y,z)\geq d(x,z)$, ie $|x-y|+|y-z|\geq|x-z|$.
+\end{theorem}
+\begin{proof}
+    Let $a=x-y$ and $b=y-z$, so $a+b=x-z$, and we want $|a|+|b|\geq|a+b|$. Then
+    \begin{align*}
+        |a+b|^2&=\ip{a+b}{a+b}\\
+        &=|a|^2+|b|^2+2\ip{a}{b}\\
+        &\leq|a|^2+|b|^2+2|a||b|=(|a|+|b|)^2
+    \end{align*}
+    by Cauchy-Schwarz.
+\end{proof}
+\begin{Def}
+    A \textbf{vector space} is a set with addition and multiplication times a scalar. An \textbf{inner product space} is a vector space with an inner product. Cauchy-Schwarz always applies (the proof above only used the properties below).
+\end{Def}
+\begin{Def}
+    An \textbf{inner product} is a function $\ip{\cdot}{\cdot}:V\times V\to\bbR$ which is
+    \begin{itemize}
+        \item symmetric: $\ip{x}{y}=\ip{y}{x}$
+        \item bilinear: $\ip{x_1+\lambda x_2}{y}=\ip{x_1}{y}+\lambda\ip{x_2}{y}$
+        \item positive: $\ip{x}{x}\geq0$, and $\ip{x}{x}=0$ iff $x=0$.
+    \end{itemize}
+\end{Def}
+\begin{eg}
+    In $\bbR^m$, $\ip{x}{y}=\sum_{i=1}^mx_iy_i$. In function spaces like $V=C([a,b])$, $$\ip{f}{g}=\int_a^bf\cdot g\,dx,$$ where this is multiplication, not composition.
+\end{eg}
+
+\subsection{Countability}
+There are 2 different kinds of infinity: countable and uncountable.
+\begin{Def}
+    An infinite set $X$ is \textbf{countable} if you can list it as $\{x_1,x_2,x_3,\dots\}$. \textbf{Uncountable} sets are NOT countable.
+\end{Def}
+The rationals are countable - Cantor's diagonal method gives a visualisation (list them in a grid by numerator and denominator and snake through it).
+\begin{theorem}
+    $[0,1)\subset\bbR$ is uncountable.
+\end{theorem}
+\begin{proof}
+    Assume $\{x_1,x_2,\dots\}=[0,1)$ is a list. Write out the decimal expansions $x_1=0.\square\square\square\dots$, $x_2=0.\square\square\square\dots$, and so on. Now create $y=0.\square\square\square\dots$, where we choose each decimal such that it is different from the place on the diagonal: the $n$-th digit of $y$ is different from the $n$-th digit of $x_n$ (and not a 9, so we dont get two expansions of the same number). You produce a new number that wasn't counted.
+\end{proof}
+
+\begin{theorem}
+    Let $f:[a,b]\to\bbR$ be continuous. Then $f([a,b])$ is some closed interval $[c,d]$. These are 3 theorems in 1:
+    \begin{itemize}
+        \item A continuous function on a closed interval is bounded
+        \item The maximum and minimum are achieved
+        \item No holes: IVT
+    \end{itemize}
+\end{theorem}
+The proof for this is useless in $\bbR$, we will do it in a metric space (compactness and connectedness).
+\newpage
+
+\section{Metric Spaces 10/2 and 10/5}
+\begin{Def}
+    A \textbf{metric space} $(M,d)$ is any set $M$ with a function $d:M\times M\to[0,\infty)$ which gives distance, such that
+    \begin{itemize}
+        \item $d(x,y)=0$ iff $x=y$
+        \item $d(x,y)=d(y,x)$
+        \item Triangle inequality: $d(x,y)+d(y,z)\geq d(x,z)$.
+    \end{itemize}
+\end{Def}
+\begin{eg}
+    $\bbR^m$ is a metric space based on the norm function, $d(x,y)=|x-y|$. Alternate norms are $|x|=\max_i|x_i|$ and $|x|=\sum_i|x_i|$. Norms on functions: $|f|=\left(\int_a^bf(x)^2\,dx\right)^{\frac12}$ and $|f|=\sup\{|f(x)|:x\in[a,b]\}$.
+\end{eg}
+We also know if $(M,d)$ is a metric space and $N\subset M$, then $(N,d|_{N\times N})$ is a metric space. Subspaces of $\bbR^n$ are a good way to come up with examples.
+\begin{Def}
+    We say a sequence $(x_n)$ in $M$ \textbf{converges} to $x$ if for all $\epsilon>0$ there exists $N$ such that for every $n>N$, $d(x_n,x)<\epsilon$.
+\end{Def}
+\begin{prop}
+    Sequence convergence is unique.
+\end{prop}
+\begin{proof}
+    If $x_n\to x$ and $x_n\to y$, then $d(x,y)\leq d(x,x_n)+d(x_n,y)$, which goes to $0$, so $d(x,y)=0$ and $x=y$.
+\end{proof}
+\begin{Def}
+    Let $f:M\to N$ where $N,M$ are metric spaces. $f$ is \textbf{continuous} at $x$ if for all $\epsilon>0$ there exists $\delta>0$ such that if $d_M(x,y)<\delta$ then $d_N(f(x),f(y))<\epsilon$.
+\end{Def}
+\begin{prop}
+    A function is continuous iff it maps convergent sequences to convergent sequences, ie $x_n\to x$ implies $f(x_n)\to f(x)$.
+\end{prop}
+\begin{Def}
+    $M$ and $N$ are \textbf{homeomorphic} if there exists $\phi:M\to N$ which is bijective and continuous, and $\phi^{-1}$ is also continuous.
+\end{Def}
+\begin{eg}
+    Both $\phi$ and $\phi^{-1}$ are assumed to be continuous. Example: $[0,1)$ is not homeomorphic to $S^1$ (the unit circle), even though $$\phi(x)=(\cos(2\pi x),\sin(2\pi x))$$ is continuous and bijective: it maps $0$ to $(1,0)$, and continues around the circle. The inverse is not continuous at $(1,0)$.
+
+    To prove a homeomorphism is not possible, you need to remove points in a certain manner: if you remove a point from the middle of $[0,1)$ the remaining points are disconnected, but if you remove a point from $S^1$, the remaining points are still connected.
+\end{eg}
+
+\subsection{Open and closed sets}
+\begin{Def}
+    $B_r(x)=\{y\in M:d(x,y)<r\}$ is the \textbf{ball} centered at $x$ with radius $r$. Let $A\subset M$. Then
+    \begin{itemize}
+        \item $x$ is an \textbf{interior point} of $A$ if there exists $r>0$ such that $B_r(x)\subset A$.
+        \item $x$ is an \textbf{exterior point} if there exists $r>0$ such that $B_r(x)\subset A^c$ (the complement).
+        \item $x$ is a \textbf{boundary point} if for all $r>0$, $B_r(x)\cap A\neq\emptyset$ and $B_r(x)\cap A^c\neq\emptyset$.
+    \end{itemize}
+\end{Def}
+\begin{Def}
+    A set $A$ is \textbf{open} if all its points are interior points. A set $A$ is \textbf{closed} if it contains all its boundary points. Equivalent statements are
+    \begin{itemize}
+        \item $A$ is closed iff $A^c$ is open
+        \item If $x_n$ is a sequence in $A$ and $\lim x_n=x$, then $x\in A$.
+    \end{itemize}
+\end{Def}
+\begin{prop}
+    If $A_1,A_2,\dots,A_N$ are open sets, then $\bigcap_{i=1}^NA_i$ is open.
+\end{prop}
+\begin{proof}
+    If $x\in\bigcap_{i=1}^NA_i$, we want to show there exists $r>0$ such that $B_r(x)\subset\bigcap_{i=1}^NA_i$. Let $r=\min\{r_i:B_{r_i}(x)\subset A_i\}$, which is positive as it is a min of finitely many positive numbers.
+    \begin{remark}
+        The min (inf) of infinite sets can be $0$, which is why this fails for infinitely many sets: $\bigcap(-\frac1n,\frac1n)=\{0\}$.
+    \end{remark}
+\end{proof}
+\begin{prop}
+    If $\{A_\alpha\}_{\alpha\in\cA}$ is a collection of open sets then $\bigcup_{\alpha\in\cA}A_\alpha$ is open.
+\end{prop}
+\begin{proof}
+    If $x$ is in the union, it is in some $A_\alpha$, so some ball $B_r(x)\subset A_\alpha\subset\bigcup A_\alpha$.
+\end{proof}
+\begin{prop}
+    A finite union of closed sets is closed, an infinite intersection of closed sets is closed.
+\end{prop}
+\begin{proof}
+    De Morgan's laws.
+\end{proof}
+\begin{prop}
+    $f:M\to N$ is continuous iff for all $A\subset N$ open, $f^{-1}(A)$ is also open.
+\end{prop}
+\begin{proof}
+    ($\Rightarrow$) Assume $f$ is continuous and let $A\subset N$ be open. Let $x\in f^{-1}(A)$. Since $A$ is open, $f(x)$ is an interior point of $A$, ie there exists $B_\epsilon(f(x))\subset A$. $f$ is continuous, so choose $\delta>0$ such that $d(x,y)<\delta$ implies $d(f(x),f(y))<\epsilon$. Then $B_\delta(x)\subset f^{-1}(A)$.
+
+    ($\Leftarrow$) Let $x\in M$ and $\epsilon>0$. Let $A=B_\epsilon(f(x))$, which is open in $N$, so $f^{-1}(A)$ is open, and there exists $\delta>0$ such that $B_\delta(x)\subset f^{-1}(A)$, ie for all $y$ such that $d(x,y)<\delta$, $d(f(x),f(y))<\epsilon$.
+\end{proof}
+\begin{remark}
+    It is not true that if $f$ is continuous and $A\subset M$ is open then $f(A)$ is open: $f:\bbR\to\bbR$, $f(x)=0$.
+\end{remark}
+
+\subsection{Completeness}
+\begin{Def}
+    A \textbf{Cauchy sequence} in a metric space is a sequence $(x_n)$ such that for all $\epsilon>0$ there exists $N\in\bbN$ such that if $m,n\geq N$, $d(x_m,x_n)<\epsilon$.
+\end{Def}
+Cauchy sequence $\not\Rightarrow$ convergent.
+\begin{Def}
+    A \textbf{complete metric space} is a space where every Cauchy sequence is convergent.
+\end{Def}
+\begin{eg}
+    The rationals are not - sequences in the rationals can converge to irrationals. Add the points of convergence to the space to complete it.
+\end{eg}
+\begin{Def}
+    Let $(M,d_1)$ and $(N,d_2)$ be metric spaces. We define $(M\times N,d_{1\times2})$ as the \textbf{product metric space}, where $M\times N=\{(x,y):x\in M,y\in N\}$ and $$d_{1\times2}((x_1,y_1),(x_2,y_2))=\sqrt{d_1(x_1,x_2)^2+d_2(y_1,y_2)^2}.$$
+\end{Def}
+\newpage
+
+\section{Compactness 10/5 and 10/7}
+\begin{Def}
+    A set $A\subset M$ in a metric space $(M,d)$ is called \textbf{compact} if every sequence $(x_n)\subset A$ has a subsequence converging to a point in $A$.
+\end{Def}
+\begin{prop}
+    If $a<b\in\bbR$, $[a,b]$ is compact.
+\end{prop}
+\begin{proof}
+    \textbf{Lemma:} Any bounded sequence has a convergent subsequence.
+
+    Let $(x_n)$ be a sequence in $[a,b]$, $$S=\{x\in[a,b]:x_n\in[x,b]\text{ for infinitely many values of }n\}$$ and $c=\sup S$ ($a\in S$, so it exists). \textbf{Claim:} there exists a subsequence $x_{n_1},x_{n_2},\dots$ such that $x_{n_k}\to c$ as $k\to\infty$.
+
+    \textbf{Sub-claim:} for all $\epsilon>0$ there exist infinitely many $n$ such that $x_n\in(c-\epsilon,c+\epsilon)$.
+    \begin{enumerate}
+        \item For all $\epsilon>0$, there exist infinitely many $x_n$ such that $x_n>c-\epsilon$, as $c-\epsilon<\sup S$.
+        \item There exist only finitely many $x_n$'s such that $x_n>c+\epsilon$, as $c+\epsilon\notin S$ as $c+\epsilon>\sup S$.
+    \end{enumerate}
+    Therefore, you can construct such a subsequence converging to $c$, by picking $x_{n_k}\in(c-\frac1k,c+\frac1k)$ with $n_k>n_{k-1}$.
+\end{proof}
+\begin{prop}
+    A compact set is closed and bounded.
+\end{prop}
+\begin{proof}
+    $A$ is closed iff if $(x_n)\subset A$ and $x_n\to x$, then $x\in A$. $A$ compact $\Rightarrow$ $A$ closed is basically by definition: any subsequence converges to the same limit $x$, and compactness puts it in $A$.
+
+    $A$ compact $\Rightarrow$ $A$ bounded: contrapositive, if $A$ is unbounded then a sequence can be created which gets increasingly far apart ($d(x_0,x_n)>n$), preventing any convergent subsequence.
+\end{proof}
+\begin{prop}
+    If $A$ is compact and $B\subset A$ and $B$ is closed, then $B$ is compact.
+\end{prop}
+\begin{proof}
+    Closedness gives us the fact that every sequence in $B$ which converges would converge into $B$, and since $(x_n)\subset B\subset A$, it has a convergent subsequence.
+\end{proof}
+\begin{prop}
+    If $A\subset M$ and $B\subset N$ are compact then $A\times B$ is compact in $M\times N$.
+\end{prop}
+\begin{proof}
+    Let $(x_n,y_n)\subset A\times B$. $A$ is compact so $x_n$ has a convergent subsequence $x_n'\to x\in A$. $B$ is compact so $y_n$ has a convergent subsequence $y_n'\to y\in B$. The issue is we dont know, for a fixed $p$, that $(x_p',y_p')\in(x_n,y_n)$ [For a certain $p\in\bbN$, $x_p$ might be in $(x_n')$ but not necessarily $y_p$].
+
+    Therefore you create $(y_n'')$ as a convergent subsequence of the $y$'s along the indices of $(x_n')$, such that $(x_n'',y_n'')$ is a subsequence of $(x_n',y_n)$, and $(x_n'',y_n'')\to(x,y)\in A\times B$ (as a subsequence of a convergent sequence still converges). This can be extended countably without AOC.
+\end{proof}
+\begin{theorem}[Heine-Borel]
+    Let $A\subset\bbR^n$. $A$ is compact iff it is closed and bounded.
+\end{theorem}
+\begin{proof}
+    ($\Rightarrow$) True for any metric space.
+
+    ($\Leftarrow$) $A$ is a closed subset of $[-M,M]\times\dots\times[-M,M]$, which is compact as a product of compact sets.
+\end{proof}
+Non $\bbR^n$ spaces can have sets which are closed and bounded but not compact:
+\begin{eg}
+    \begin{enumerate}
+        \item $M=C([0,1])$, the continuous functions from $[0,1]\to[0,1]$, with the sup norm, is closed and bounded. But $f_n(x)=x^n$ converges to $$f=\begin{cases}1&x=1\\0&x\neq1\end{cases}\notin C([0,1]).$$
+        \item Any set in $\bbQ$ which is closed in $\bbQ$ but not in $\bbR$, like $\{q\in\bbQ:1\leq q\leq\sqrt2\}$.
+    \end{enumerate}
+\end{eg}
+\begin{prop}
+    If $f:M\to N$ is continuous and $A\subset M$ is compact, then $f(A)$ is compact in $N$.
+\end{prop}
+\begin{proof}
+    Consider the sequence definition of continuity: project the sequence back, then take a subsequence. That is, for $(y_n)\subset f(A)$ pick $x_n$ with $f(x_n)=y_n$, take $x_{n_k}\to x\in A$, then $y_{n_k}=f(x_{n_k})\to f(x)\in f(A)$.
+\end{proof}
+\begin{prop}
+    If $M$ is compact and $f:M\to N$ is continuous and bijective, then $f$ is a homeomorphism.
+\end{prop}
+\begin{proof}
+    $N=f(M)$ is compact, and we want to show $f^{-1}$ is continuous. Take $x_n\to x\in N$, $y_n=f^{-1}(x_n)$, $y=f^{-1}(x)$.
+
+    ATC $y_n\not\to y$, so there exists $\epsilon>0$ and a subsequence with $d(y_{n_k},y)\geq\epsilon$, and from $y_{n_k}$ by compactness we get a convergent subsequence, call it $p_n$. Consider $p_n\to p$, and $(f(p_n))\to f(p)$ is a subsequence of $x_n$, so $(f(p_n))\to x$. Therefore $f(p)=x$ and $p=y$. That means there exists $N\in\bbN$ such that for all $n\geq N$, $d(p_n,p)<\epsilon$, but $(p_n)$ is a subsequence of $y_{n_k}$, so $d(p_n,p)\geq\epsilon$ which is a contradiction.
+\end{proof}
+\begin{prop}
+    $f:M\to N$ continuous for compact $M$ is uniformly continuous.
+\end{prop}
+\begin{proof}
+    ATC there exists $\epsilon>0$ such that for all $\delta>0$ there exist $x,y\in M$ with $d(x,y)<\delta$ and $d(f(x),f(y))\geq\epsilon$. Consider $\delta=\frac1n$ for all $n\in\bbN$, and create 2 sequences $(x_n),(y_n)$, with convergent subsequences $(x_{n_k})$ and $(y_{n_k})$ (take the subsequence of $x$ first, then of $y$ along it), and as $d(x_n,y_n)\to0$, $(x_{n_k})\to x=y\leftarrow(y_{n_k})$. Then $(f(x_{n_k}))\to f(x)=f(y)\leftarrow(f(y_{n_k}))$, and $$\epsilon\leq d(f(x_{n_k}),f(y_{n_k}))\leq d(f(x_{n_k}),f(x))+d(f(y_{n_k}),f(y))$$ which can both be bounded by $\frac\epsilon2$ (strictly, for $k$ large), a contradiction.
+\end{proof}
+\newpage
+
+\section{Connectedness 10/7 and 10/9}
+\begin{Def}
+    If $(M,d)$ is a metric space, it is \textbf{disconnected} if there exist $A,B\subset M$ such that $A\cup B=M$, $A\cap B=\emptyset$, $A,B\neq\emptyset$, and $A,B$ are open.
+
+    $D\subset M$ is disconnected if $D=A\cup B$, $A\neq\emptyset\neq B$, and $A\cap\cl{B}=\cl{A}\cap B=\emptyset$. They do not contain the others limit points. Equivalently, $A$ and $B$ are open \emph{relative to $D$}.
+
+    A set is \textbf{connected} if it is not disconnected.
+\end{Def}
+\begin{prop}
+    $[a,b]$ is connected.
+\end{prop}
+\begin{proof}
+    ATC it is disconnected, $[a,b]=A\cup B$, WLOG $a\in A$. Let $c=\sup\{x\in[a,b]:[a,x)\subset A\}$. $A,B$ are open, so $c\notin A$ (otherwise a ball around $c$ is in $A$ and $c$ isnt the sup, unless $c=b$, but then $[a,b]\subset A$), so $c\in B$. There exists $r>0$ such that $B_r(c)\subset B$, so $c-r$ would be an upper bound, which is a contradiction.
+\end{proof}
+\begin{prop}
+    If $f:M\to N$ is continuous and $M$ is connected, then $f(M)$ is connected.
+\end{prop}
+\begin{proof}
+    ATC not, take preimages of the two sets, they are both open, disjoint and non-empty, and they cover $M$.
+\end{proof}
+\begin{theorem}
+    If $f:[a,b]\to\bbR$ is continuous then $f$ achieves its min, max and everything in between.
+\end{theorem}
+This is the theorem from the start: compactness gives the min and max, connectedness gives everything in between.
+\begin{prop}
+    Every open set $A\subset\bbR$ is a countable union of disjoint open intervals.
+\end{prop}
+\begin{proof}
+    \textbf{Observation 1:} Each $x\in A$ belongs to a ``maximal'' open interval $I_x\subset A$ (the union of all open intervals in $A$ containing $x$).
+
+    \textbf{Observation 2:} Two different maximal open intervals contained in $A$ do not overlap, otherwise their union would be a larger open interval.
+
+    \textbf{Observation 3:} They are disjoint, so choose any rational from each interval, therefore there are countably many.
+\end{proof}
+\begin{theorem}
+    An open set in $\bbR$ is connected iff it is a single interval.
+\end{theorem}
+\begin{Def}
+    We say $X$ is \textbf{path connected} if for all $x,y\in X$, there exists $\gamma:[0,1]\to X$ such that $\gamma(0)=x$, $\gamma(1)=y$, and $\gamma$ is continuous.
+\end{Def}
+\begin{theorem}
+    Every path connected set is connected.
+\end{theorem}
+\begin{proof}
+    ATC disconnected, then pick a point in each of the sets and a path $\gamma$ between them, the image $\gamma([0,1])$ would be disconnected, but it is the continuous image of a connected set. So we can show $X$ is not path connected.
+\end{proof}
+The opposite is not necessarily true.
+\begin{eg}
+    \textbf{Topologist's sine curve}\\
+    $$X=(\{0\}\times[-1,1])\cup\left\{\left(x,\sin\tfrac1x\right):x>0\right\}.$$ This cannot be disconnected as the limit points of the $\sin$ part are in $\{0\}\times[-1,1]$, however there is no path between the sets as they are disjoint (the curve oscillates infinitely fast as you approach $0$).
+\end{eg}
+\begin{prop}
+    Every open connected set in $\bbR^n$ is path connected.
+    \begin{remark}
+        $\silvestre$ gave no proof for this one: ``I'll let you figure it out. It's a fun exercise I don't want to spoil it.''
+    \end{remark}
+\end{prop}
+\newpage
+\section{Covering Compactness 10/9 to 10/14}
+\begin{Def}
+    There are two definitions of compact:
+    \begin{enumerate}
+        \item $A$ is \textbf{(sequentially) compact} if every sequence $(x_n)$ in $A$ has a subsequence that converges to some point in $A$.
+        \item $A$ is \textbf{(covering) compact} if for all open covers $\cF$ there exists a finite subcover $\cF'$. That is, if $A\subset\bigcup_{F\in\cF}F$, then there exists $\cF'\subset\cF$ with $|\cF'|=n$ finite and $A\subset\bigcup_{F\in\cF'}F$.
+    \end{enumerate}
+\end{Def}
+\begin{theorem}
+    (1)$\iff$(2).
+\end{theorem}
+\begin{proof}
+    (1)$\Rightarrow$(2) is more difficult and subtle, so we start with the other way.
+
+    \textbf{(2)$\Rightarrow$(1):} Let $(x_n)$ be a sequence in $A$.
+
+    \textbf{Claim 1:} If there exists $x\in A$ such that there is no $\epsilon>0$ so that $B_\epsilon(x)$ contains finitely many $x_j$'s, then a convergent subsequence exists towards $x$ (just pick $x_{n_k}\in B_{1/k}(x)$).
+
+    ATC no convergent subsequence exists. Then by the claim, for all $x\in A$ there exists $\epsilon_x>0$ such that $B_{\epsilon_x}(x)$ contains only finitely many terms of $(x_n)$. Let $\cF=\{B_{\epsilon_x}(x):x\in A\}$, which is an open cover, so there exists a finite subcover $\cF'$. Each ball contains finitely many elements of the sequence, and there are finitely many balls covering it, so there are finitely many elements of the sequence in $A$, contradiction.
+
+    \textbf{(1)$\Rightarrow$(2):} 2 steps. Let $\{G_\alpha\}$ be an open cover of $A$.
+
+    \textbf{Step 1.} Find $\lambda>0$ such that for all $x\in A$, $B_\lambda(x)\subset G_\alpha$ for some $G_\alpha\in\{G_\alpha\}$ (this is called a Lebesgue number). Otherwise, for $\lambda=\frac1n$ pick $x_n$ so that $B_{1/n}(x_n)$ is not contained in any $G_\alpha$. By sequential compactness there is a subsequence $x_{n_k}\to x\in A$. $x\in G_\alpha$ for some $\alpha$, and since it is open there is an $r$ with $B_r(x)\subset G_\alpha$. For large enough $k$, $\frac{1}{n_k}<\frac r2$ and $d(x,x_{n_k})<\frac r2$, so $B_{1/n_k}(x_{n_k})\subset B_r(x)\subset G_\alpha$, a contradiction.
+
+    \textbf{Step 2.} Find the finite subcover. Let $x_1\in A$, and pick $G_{\alpha_1}\supset B_\lambda(x_1)$. If this contains $A$ we are done. Otherwise, pick $x_2\in A\setminus G_{\alpha_1}$ and $G_{\alpha_2}\supset B_\lambda(x_2)$, and so on. If this process ends after finitely many steps we are done. If it continues forever, we get a sequence with $d(x_n,x_m)\geq\lambda$ for all $n\neq m$, so no subsequence is Cauchy, and there can never be a convergent subsequence. Contradiction.
+\end{proof}
+\begin{Def}
+    \textbf{Cantor set}: A weird set which is a good counterexample. Start with $[0,1]$, then remove the middle third to get $[0,1]\setminus(\frac13,\frac23)$, then remove the middle thirds of the remaining intervals to get $[0,1]\setminus(\frac13,\frac23)\setminus\left((\frac19,\frac29)\cup(\frac79,\frac89)\right)$, and so on. The Cantor set is what's left after infinite removals.
+    \begin{remark}
+        If you can write a number's ternary expansion with $0$s and $2$s, it's in the Cantor set.
+    \end{remark}
+\end{Def}
+\begin{eg}
+    Examples where closed and bounded $\not\Rightarrow$ compact:
+    \begin{enumerate}
+        \item Incomplete metric spaces.
+        \item Let $\ell_\infty=\{(a_n)_{n\in\bbN}:\text{bounded sequences}\}$, with $\norm{(a_n)}_{\ell_\infty}=\sup\{|a_n|:n\in\bbN\}$ and $d((a_n),(b_n))=\norm{(a_n-b_n)}$. The closed unit ball is closed and bounded, but the sequences $e_k=(0,\dots,0,1,0,\dots)$ are all distance $1$ apart.
+    \end{enumerate}
+\end{eg}
+\begin{Def}
+    $A$ is \textbf{totally bounded} if for all $\epsilon>0$, $A$ can be covered with finitely many balls of radius $\epsilon$.
+\end{Def}
+\begin{theorem}
+    In a complete metric space, totally bounded and closed $\iff$ compact.
+\end{theorem}
+\begin{proof}
+    ($\Leftarrow$) Repeat the open cover proof: if you cant cover with finitely many $\epsilon$ balls, you get a sequence of points all $\epsilon$ apart.
+
+    ($\Rightarrow$) Given a sequence, cover $A$ with finitely many balls of radius $1$, infinitely many terms are in at least one of them. Then do that again inside that ball with radius $\frac12$, then $\frac13$, and so on. Taking one term from each step gives a Cauchy subsequence, which converges by completeness, into $A$ as it is closed.
+\end{proof}
+\newpage
+
+\section{Differentiation and Series 10/14 and 10/16}
+\subsection{Taylor}
+\begin{Def}
+    $C^k([a,b])=\{f:[a,b]\to\bbR:f\text{ has }k\text{ continuous derivatives}\}$. $C^\infty$ just has all derivatives.
+\end{Def}
+\begin{Def}
+    The \textbf{Taylor polynomial} of $f$ at $x_0$ is $$P_k(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2!}(x-x_0)^2+\dots+\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k.$$ This approximates values of $f(x)$ when $x$ is near $x_0$.
+\end{Def}
+\begin{prop}
+    $\displaystyle\frac{|f(x)-P_k(x)|}{|x-x_0|^k}\to0$ as $x\to x_0$.
+\end{prop}
+\begin{theorem}[Remainder theorem]
+    This is the higher order version of the remainder theorem. For any $x$ there exists $h\in(x_0,x)$ such that $$f(x)-P_k(x)=\frac{(h-x_0)^{k+1}}{(k+1)!}f^{(k+1)}(h).$$
+\end{theorem}
+\begin{proof}
+    $\silvestre$ struggles with it, so ignore.
+\end{proof}
+\begin{Def}
+    An \textbf{analytic function} is one such that for all $x_0$, if $|x-x_0|\ll1$ then $P_k(x)\to f(x)$ as $k\to\infty$.
+\end{Def}
+\begin{eg}
+    \textbf{A non analytic $f\in C^\infty$} (all derivatives exist)
+    $$f(x)=\begin{cases}e^{-1/x}&x>0\\0&x\leq0\end{cases}$$ $P_k(x)\equiv0$ at $x_0=0$, but for all $x>0$, $f(x)>0$.
+\end{eg}
+
+\subsection{Series}
+\begin{Def}
+    $\displaystyle\sum_{k=1}^\infty a_k=\lim_{N\to\infty}\sum_{k=1}^Na_k$. The \textbf{geometric series} is $$\sum_{k=0}^\infty\lambda^k=\begin{cases}\frac{1}{1-\lambda}&|\lambda|<1\\\text{diverges}&|\lambda|\geq1.\end{cases}$$
+\end{Def}
+\begin{theorem}[Comparison test]
+    If $|a_n|\leq b_n$ and $\sum b_n<+\infty$, then $\sum a_n$ converges absolutely.
+\end{theorem}
+\begin{Def}
+    A series of $a_n$ \textbf{converges absolutely} if $\sum|a_n|$ converges. Absolute convergence $\Rightarrow$ regular convergence. A series is \textbf{converging conditionally} if it doesnt absolutely converge but just converges.
+\end{Def}
+\begin{theorem}
+    You can rearrange the terms of a conditionally convergent series to get different answers.
+\end{theorem}
+
+\subsection{Differentiation (out of lecture)}
+\begin{Def}
+    The \textbf{derivative} is $$f'(x)=\lim_{t\to x}\frac{f(t)-f(x)}{t-x}=L,\qquad\text{or}\qquad f'(x)=\lim_{\Delta x\to0}\frac{\Delta f}{\Delta x}.$$
+\end{Def}
+\begin{prop}
+    \begin{enumerate}[(a)]
+        \item Differentiability $\Rightarrow$ continuity
+        \item $f',g'$ exist $\Rightarrow$ $(f+g)'$ exists and $(f+g)'=f'+g'$
+        \item Leibniz formula: $f',g'$ exist $\Rightarrow$ $(f\cdot g)'=f'\cdot g+f\cdot g'$
+        \item Constant $f(x)=c$ $\Rightarrow$ $f'(x)=0$
+        \item $f',g'$ exist, $g(x)\neq0$ $\Rightarrow$ $\left(\frac fg\right)'=\frac{f'\cdot g-f\cdot g'}{g^2}$
+        \item $f'(x)$ exists, $g'(f(x))$ exists $\Rightarrow$ $g(f(x))'=g'(f(x))\cdot f'(x)$
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    BORING
+\end{proof}
+\begin{prop}
+    If $f:(a,b)\to\bbR$ is differentiable and there exists a min/max at $\theta\in(a,b)$, then $f'(\theta)=0$.
+\end{prop}
+\begin{proof}
+    $$f'(\theta)=\lim_{t\to\theta}\frac{f(\theta)-f(t)}{\theta-t}.$$ Say it is a max, so for all $t\in(a,b)$, $f(\theta)-f(t)\geq0$ (for a min it is $\leq0$, same proof). If $t<\theta$ then $\theta-t>0$, and if $t>\theta$ then $\theta-t<0$. So the limit as $t\to\theta^-$ is $\geq0$ and the limit as $t\to\theta^+$ is $\leq0$, and $f'(\theta)$ is both, so $f'(\theta)=0$.
+\end{proof}
+
+\subsection{Root test and power series}
+\begin{Def}
+    $$\limsup_{n\to\infty}(a_n)=\lim_{n\to\infty}\sup\{a_k\,|\,k\geq n\},\qquad\liminf_{n\to\infty}(a_n)=\lim_{n\to\infty}\inf\{a_k\,|\,k\geq n\}.$$
+\end{Def}
+\begin{prop}[Root test]
+    \begin{itemize}
+        \item If $\limsup_{n\to\infty}|a_n|^{1/n}<1$, the series is absolutely convergent.
+        \item If $\limsup_{n\to\infty}|a_n|^{1/n}>1$, the series is divergent.
+    \end{itemize}
+\end{prop}
+\begin{Def}
+    A \textbf{power series} is anything of the form $$f(x)=\sum_{n=0}^\infty a_nx^n.$$
+\end{Def}
+For what values of $x$ does $f(x)$ converge? Root test: we need $\limsup|a_nx^n|^{1/n}<1$, so $$|x|<\frac{1}{\limsup_{n\to\infty}|a_n|^{1/n}}=\liminf_{n\to\infty}|a_n|^{-1/n}=R,$$ the \textbf{radius of convergence}. Therefore if $|x|<R$, the power series converges, and if $|x|>R$, the power series diverges (at $|x|=R$ who knows).
+\newpage
+
+\section{Function Spaces 10/16 to 10/21}
+\subsection{Uniform convergence}
+\begin{Def}
+    Let $(f_n:M\to N)$ be a sequence of functions.
+    \begin{itemize}
+        \item $(f_n)\to f$ \textbf{uniformly} if for all $\epsilon>0$ there exists $N$ such that for all $x\in M$ and $n\geq N$, $d(f_n(x),f(x))<\epsilon$.
+        \item $(f_n)\to f$ \textbf{pointwise} if for all $\epsilon>0$ and all $x$, there exists $N_x$ such that if $n\geq N_x$, $d(f_n(x),f(x))<\epsilon$.
+    \end{itemize}
+    For uniform, $N$ is chosen independently of $x$.
+\end{Def}
+\begin{notation}
+    $\displaystyle\text{unif}\lim_{n\to\infty}f_n=f$, or $f_n\rightrightarrows f$.
+\end{notation}
+\begin{eg}
+    \textbf{Pointwise but not uniform.}
+    $$f_n(x)=\begin{cases}\text{bump}(n\cdot x)&0\leq x\leq\frac1n\\0&x>\frac1n\end{cases}$$ where the bump is a hill of height $1$ sitting on $[0,1]$ with $\text{bump}(0)=0$. For each $x$, eventually $\frac1n<x$ so $f_n(x)=0$, so $f_n\to0$ pointwise, but there is always some $x$ (the top of the bump) with $|f_n(x)-0|=1$.
+\end{eg}
+\begin{prop}
+    Uniform convergence is equivalent to convergence with respect to the sup norm.
+\end{prop}
+\begin{proof}
+    $d(f,g)=\sup\{d(f(x),g(x)):x\in M\}$, so if $(f_n)\subset(\{\text{functions }M\to N\},d)$ converges to $f$, then $\sup_xd(f_n(x),f(x))<\epsilon$ for large $n$, which is exactly uniform convergence (and vice versa).
+\end{proof}
+\begin{prop}
+    If $(f_n)$ are all continuous and $(f_n)\to f$ uniformly, then $f$ is continuous.
+\end{prop}
+\begin{proof}
+    Take $\epsilon>0$, let $x\in M$. Take $N\in\bbN$ such that for all $n\geq N$ and all $y\in M$, $d(f(y),f_n(y))<\frac\epsilon3$. $f_n$ is continuous, so there exists $\delta>0$ such that if $d(x,y)<\delta$ then $d(f_n(x),f_n(y))<\frac\epsilon3$. If $d(x,y)<\delta$, $$d(f(x),f(y))\leq d(f_n(x),f(x))+d(f_n(y),f_n(x))+d(f_n(y),f(y))<\frac\epsilon3+\frac\epsilon3+\frac\epsilon3=\epsilon.$$
+\end{proof}
+\begin{prop}
+    Suppose $N$ is a complete space and consider $C(M,N)=\{f:M\to N:\text{cont}\}$ with the sup norm metric. Then $C(M,N)$ is complete. (Equivalent to the previous prop.)
+\end{prop}
+\begin{proof}
+    If $f_n$ is a Cauchy sequence in $C(M,N)$, then $f_n(x)$ is a Cauchy sequence in $N$ as $d(f_n(x),f_m(x))\leq d(f_n,f_m)$. So $f_n(x)$ converges for all $x\in M$, and let $f(x):=\lim_{n\to\infty}f_n(x)$. Letting $m\to\infty$ in $d(f_n(x),f_m(x))<\epsilon$ shows this convergence is uniform, so $f$ is continuous and $C(M,N)$ is complete.
+\end{proof}
+\begin{prop}
+    If $f_n:[a,b]\to\bbR$ are all integrable and $f_n\to f$ uniformly, then $$\lim_{n\to\infty}\int_a^bf_n\,dx=\int_a^bf(x)\,dx.$$
+\end{prop}
+\begin{proof}
+    $$\left|\int_a^bf(x)\,dx-\int_a^bf_n(x)\,dx\right|\leq\int_a^b\underbrace{|f(x)-f_n(x)|}_{<\epsilon}\,dx\leq(b-a)\cdot\epsilon.$$
+\end{proof}
+\begin{eg}
+    \textbf{Counterexample with an unbounded domain.} $f_n:\bbR\to\bbR$, $f_n$ a rectangle of height $\frac1n$ and length $n$. Then $f_n\rightrightarrows0$, but $$\lim_{n\to\infty}\int_{-\infty}^\infty f_n=1,\qquad\int_{-\infty}^\infty\lim f_n=0.$$
+\end{eg}
+\begin{eg}
+    \textbf{Pointwise counterexample.} $$f_n(x)=\begin{cases}\text{bump}(n\cdot x)\cdot n&0\leq x\leq\frac1n\\0&\text{otherwise}\end{cases}$$ converges to $0$ pointwise, but the integrals stay the same nonzero number.
+\end{eg}
+\begin{theorem}
+    If $f_n\rightrightarrows f$ and $f_n'\rightrightarrows g$, then $g=f'$.
+    \begin{remark}
+        Also, assume $f_n\in C^1$ [derivative is continuous - probably not needed].
+    \end{remark}
+\end{theorem}
+\begin{proof}
+    By the FTC, $f_n(b)-f_n(a)=\int_a^bf_n'(x)\,dx$. Letting $n\to\infty$ (using the previous prop on the right), $$f(b)-f(a)=\int_a^bg(x)\,dx,$$ and $g$ is continuous as a uniform limit of continuous functions, so $f'=g$.
+\end{proof}
+
+\subsection{Power series again}
+\begin{Def}
+    A \textbf{power series} $f(x)=\sum_{n=0}^\infty a_nx^n$ with $R=\liminf_{n\to\infty}|a_n|^{-1/n}>0$ is absolutely convergent for $|x|<R$.
+\end{Def}
+\begin{prop}
+    If $r<R$, the series is uniformly convergent in $[-r,r]$.
+\end{prop}
+\begin{proof}
+    $|a_nx^n|\leq|a_n|\cdot r^n\leq\left(\frac{r}{R-\epsilon}\right)^n$ for $n$ large enough, and choosing $\epsilon$ so that $\frac{r}{R-\epsilon}<1$ this is a geometric series (M-test).
+\end{proof}
+\begin{prop}
+    Let $f(x)$ be a power series with radius $R$, and $f'(x)$ is a power series with radius $R'$. Then $R=R'$.
+\end{prop}
+\begin{proof}
+    $$R'=\liminf_{n\to\infty}|(n+1)a_{n+1}|^{-1/n}=\liminf_{n\to\infty}(n+1)^{-1/n}\cdot|a_{n+1}|^{-1/n}=\liminf_{n\to\infty}|a_n|^{-1/n}=R,$$ as $(n+1)^{-1/n}\to1$.
+\end{proof}
+\begin{prop}
+    Analytic functions (equal to a power series) are smooth.
+\end{prop}
+\begin{proof}
+    You can differentiate again and again resulting in power series with the same radius, and they converge uniformly on $[-r,r]$, so the theorem above lets us differentiate term by term.
+\end{proof}
+
+\subsection{Arzel\`a-Ascoli}
+Let $M=C([a,b],\bbR)$ with $\norm{f}=\max\{|f(x)|:x\in[a,b]\}$ and $d(f,g)=\norm{f-g}$.
+
+\textbf{Question:} What are the compact sets in $M$?
+\begin{Def}
+    Given a set of functions $\cF\subset C([a,b],\bbR)$, it is \textbf{equicontinuous} if for all $\epsilon>0$ there exists $\delta>0$ such that if $|x-y|<\delta$ then for all $f\in\cF$, $|f(x)-f(y)|<\epsilon$.
+\end{Def}
+\begin{theorem}[Arzel\`a-Ascoli]
+    If $f_n\in C([a,b],\bbR)$ is bounded, ie there exists $M>0$ such that for all $n\in\bbN$ and $x\in[a,b]$, $|f_n(x)|\leq M$, and $\{f_n\}$ is equicontinuous, then there is a subsequence that converges uniformly. That is, a sequence that is bounded and equicontinuous $\Rightarrow$ convergent subsequence.
+\end{theorem}
+\begin{proof}
+    \textbf{Step 1:} Find a subsequence converging at $x=a$ (ie $f_{n_k}(a)$ converges), which exists as $(f_n(a))$ is a bounded sequence of reals. Using a diagonal argument, find a subsequence $(g_n)$ that converges at every point of $$X=\left\{\frac{ma+nb}{2^k}:m+n=2^k;\ m,n,k\in\bbN_0\right\}$$ which is dense in $[a,b]$ (the dyadic points).
+
+    \textbf{Step 2:} We want to show the subsequence converges uniformly in $[a,b]$, by showing it is Cauchy in the sup norm. Take $\epsilon>0$. By equicontinuity there exists $\delta>0$ such that $|x-y|<\delta$ implies $|g_n(x)-g_n(y)|<\frac\epsilon3$ for all $n\in\bbN$. Pick a dyadic division of $[a,b]$ thin enough that the width is less than $\delta$, so there are finitely many points $x_1,\dots,x_p\in X$ and every $x\in[a,b]$ has some $x_k$ with $|x-x_k|<\delta$. The sequence converges at each of these finitely many points, so there is an $N$ such that $|g_n(x_k)-g_m(x_k)|<\frac\epsilon3$ for all $n,m\geq N$ and all $k$. Then for any $x$, $$|g_n(x)-g_m(x)|\leq|g_n(x)-g_n(x_k)|+|g_n(x_k)-g_m(x_k)|+|g_m(x_k)-g_m(x)|<\frac\epsilon3+\frac\epsilon3+\frac\epsilon3,$$ where the first and last come from equicontinuity. $C([a,b],\bbR)$ is complete, so it converges uniformly.
+\end{proof}
+\begin{lemma}
+    Compact $\Rightarrow$ separable (there is a countable dense subset: take the centres of the finitely many $\frac1n$ balls from total boundedness, for every $n$).
+\end{lemma}
+\begin{theorem}[Arzel\`a-Ascoli for metric spaces]
+    For $f_n:M\to N$ such that $M,N$ are compact (and the $f_n$ are equicontinuous), there exists a uniformly convergent subsequence.
+\end{theorem}
+\begin{proof}
+    Same as for $f_n:C^0\to\bbR$, the countable dense set from the lemma replaces the dyadic points.
+\end{proof}
+\begin{theorem}
+    For $M=C([a,b],\bbR)$, $K\subset M$ is compact iff it is closed, bounded and equicontinuous.
+\end{theorem}
+\begin{proof}
+    ($\Leftarrow$) is Arzel\`a-Ascoli (plus closed so the limit is in $K$).
+
+    ($\Rightarrow$) Compact $\Rightarrow$ closed and totally bounded is known, so we just need equicontinuity. Take $\epsilon>0$. Totally bounded gives $K\subset\bigcup_{i=1}^NB_{\epsilon/3}(f_i)$. Each $f_i$ is uniformly continuous as $[a,b]$ is compact, so there is one $\delta>0$ (the min over the finitely many $i$) such that $|x-y|<\delta$ implies $|f_i(x)-f_i(y)|<\frac\epsilon3$ for all $i$. For any $f\in K$, pick $f_i$ with $\norm{f-f_i}<\frac\epsilon3$, then $$|f(x)-f(y)|\leq|f(x)-f_i(x)|+|f_i(x)-f_i(y)|+|f_i(y)-f(y)|<\epsilon.$$
+\end{proof}
+\begin{eg}
+    For $f_n:\bbR\to[0,1]$ this fails: a bump function moving off to infinity has no subsequence that converges uniformly.
+\end{eg}
+\newpage
+
+\section{Approximation 10/23}
+\begin{Def}
+    The \textbf{convolution} is $$f*g(x)=\int_\bbR f(y)\cdot g(x-y)\,dy=\int f(x-z)g(z)\,dz.$$
+\end{Def}
+Let $g_n:\bbR\to\bbR$ be defined as continuous functions which satisfy
+\begin{itemize}
+    \item $g_n(x)\geq0$
+    \item For all $n$, $\int_\bbR g_n(y)\,dy=1$
+    \item For all $\epsilon>0$, $\int_{\bbR\setminus(-\epsilon,\epsilon)}g_n(y)\,dy\to0$ as $n\to\infty$.
+\end{itemize}
+So the mass accumulates around the origin.
+\begin{theorem}
+    Let $f$ be bounded and continuous at $x$. Then $\lim_{n\to\infty}f*g_n(x)=f(x)$.
+\end{theorem}
+\begin{cor}
+    If $f$ is uniformly continuous, the convergence of $f*g_n(x)$ to $f(x)$ is uniform.
+\end{cor}
+\begin{proof}
+    \begin{align*}
+        f*g_n(x)-f(x)&=\int_\bbR f(y)g_n(x-y)\,dy-f(x)\\
+        &=\int_\bbR f(y)g_n(x-y)\,dy-f(x)\int_\bbR g_n(x-y)\,dy\\
+        &=\int_\bbR(f(y)-f(x))g_n(x-y)\,dy.
+    \end{align*}
+    Take $\epsilon>0$. There exists $\delta$ such that $|f(x)-f(y)|<\frac\epsilon2$ if $|x-y|<\delta$. Then $$|f*g_n(x)-f(x)|\leq\int_{(x-\delta,x+\delta)}|f(y)-f(x)|g_n(x-y)\,dy+\int_{|x-y|\geq\delta}|f(y)-f(x)|g_n(x-y)\,dy.$$ The first term is at most $\frac\epsilon2\int g_n=\frac\epsilon2$. For the second, $f$ is bounded, say $|f|\leq B$, so it is at most $2B\int_{|x-y|\geq\delta}g_n(x-y)\,dy$, and we can consider $N\in\bbN$ such that for all $n>N$ this integral is less than $\frac{\epsilon}{4B}$ (it goes to $0$). Then $|f*g_n(x)-f(x)|<\epsilon$. If $f$ is uniformly continuous then $\delta$ does not depend on $x$, and neither does $N$.
+\end{proof}
+\begin{theorem}
+    Given $f:[a,b]\to\bbR$ continuous, there exists a sequence of polynomials $p_n(x)$ that converge uniformly to $f$, ie polynomials are dense in $C^0$.
+\end{theorem}
+\begin{proof}
+    (By convolution) $f*g$ is a polynomial if $g$ is a polynomial: $$f*g=\int f(y)(a_n(x-y)^n+\dots+a_0)\,dy,$$ which expands to a polynomial in $x$ whose coefficients are integrals of $f$.
+
+    Assume $[a,b]=[0,1]$ WLOG. Take a function $f:[0,1]\to\bbR$ continuous. Choose $p_1(x)=a_1x+a_0$ such that $f(x)-p_1(x)=0$ at $x=0,1$ (so $f-p_1$ is $f$ tilted until both ends sit on the axis). We want to find $g_n(x)$ such that it is a polynomial and $f-p_1=\lim_{n\to\infty}(f-p_1)*g_n$, and then add $p_1$ back at the end.
+
+    Normally, polynomials go to infinity at infinity, but if we only care about $[-1,1]$ then it is fine: let $$f-p_1(x)=\begin{cases}f-p_1(x)&x\in[0,1]\\0&x\notin[0,1]\end{cases}$$ (continuous since it is $0$ at the ends), so the convolution only integrates over $[0,1]$ and $x-y\in[-1,1]$. Take $$g_n(x)=b_n(1-x^2)^n$$ with $b_n$ chosen so the area over $[-1,1]$ is $1$. The mass concentrates at $0$ as $n\to\infty$ (checking the third property is annoying), so by the theorem above $(f-p_1)*g_n\rightrightarrows f-p_1$ on $[0,1]$.
+\end{proof}
+\begin{theorem}[Weierstrass]
+    Let $M$ be a compact metric space, and $\cA\subset C(M,\bbR)$ such that
+    \begin{itemize}
+        \item $\cA$ is an algebra (addition/multiplication is closed)
+        \item $\cA$ doesnt vanish anywhere: for all $x\in M$ there exists $f\in\cA$ such that $f(x)\neq0$
+        \item $\cA$ separates points: for all $x\neq y\in M$ there exists $f\in\cA$ such that $f(x)\neq f(y)$
+    \end{itemize}
+    THEN $\cA$ is dense in $C(M,\bbR)$.
+\end{theorem}
+\begin{eg}
+    \begin{enumerate}
+        \item $M=[a,b]$, $\cA$ the polynomials. Dense in $C([a,b],\bbR)$.
+        \item $M=[0,1]^d\subset\bbR^d$, $\cA$ the polynomials in $x_1,\dots,x_d$.
+        \item $M=S^1$: trigonometric series $$S(x)=a_0+\sum_{n=1}^Na_n\cos(nx)+b_n\sin(nx).$$ These are an algebra because $$\cos(nx)=\frac{e^{inx}+e^{-inx}}{2},\qquad\sin(nx)=\frac{e^{inx}-e^{-inx}}{2i}.$$
+    \end{enumerate}
+\end{eg}
+\newpage
+\section{The Inverse and Implicit Function Theorems 11/2 and 11/4}
+\begin{theorem}[Implicit Function Theorem, rough version]
+    Take $f:\bbR^n\times\bbR^m\to\bbR^m$, writing points as $(x,y)$ with $x\in\bbR^n$, $y\in\bbR^m$. Near a point $f(x_0,y_0)=z_0$, if $f\in C^1$ (and $\pd fy$ is invertible), there exists a function $g:\bbR^n\to\bbR^m$ such that $g(x)=y$ iff $f(x,y)=z_0$ near $(x_0,y_0)$.
+\end{theorem}
+\begin{theorem}[Inverse Function Theorem]
+    Let $f:\bbR^n\to\bbR^n$, assume $f\in C^1$ and the derivative is invertible at some $x_0\in\bbR^n$, $f(x_0)=y_0$. Then it is a local \textbf{diffeomorphism}: there exist open sets $U,V$ such that $x_0\in U$, $y_0\in V$, $f:U\to V$ is invertible and $f^{-1}:V\to U$ is $C^1$.
+\end{theorem}
+\begin{theorem}
+    Implicit Function Theorem $\iff$ Inverse Function Theorem.
+\end{theorem}
+\begin{proof}
+    \textbf{Implicit $\Rightarrow$ inverse.} Take $f$ as in the inverse function theorem and let $h(x,y)=f(x)-y$, so we want to solve $h(x,y)=0$ for $x$. We can do this with the implicit function theorem (with the roles of $x$ and $y$ swapped) if $\pd hx$ is invertible at $(x_0,y_0)$. But this is precisely $Df(x_0)$, so we're immediately done.
+
+    \textbf{Inverse $\Rightarrow$ implicit.} Let $f:\bbR^n\times\bbR^m\to\bbR^m$ as in the implicit function theorem. It goes from dimension $n+m$ to $m$, so we need to enlarge the dimension first: let $$\tilde f(x,y)=(x,f(x,y)),$$ so $\tilde f:\bbR^{n+m}\to\bbR^{n+m}$ and $\tilde f(x_0,y_0)=(x_0,0)$. As a block matrix $$D\tilde f(x_0,y_0)=\begin{bmatrix}I&0\\\pd fx&\pd fy\end{bmatrix},$$ which has determinant $\det\pd fy\neq0$, so $D\tilde f$ is invertible. Applying the inverse function theorem, $(x,y)=\tilde g(x,z)$ near $(x_0,0)$, and we can just set $z=0$ and let $y$ be the second part of $\tilde g(x,0)$.
+\end{proof}
+\begin{note}
+    $$f(x,y)=\begin{pmatrix}f_1(x_1,x_2,\dots,x_n,y_1,\dots,y_m)\\f_2(x_1,x_2,\dots,x_n,y_1,\dots,y_m)\\\vdots\\f_m(x_1,x_2,\dots,x_n,y_1,\dots,y_m)\end{pmatrix}\qquad\text{then}\qquad\pd fy=\begin{pmatrix}\partial f_1/\partial y_1&\partial f_1/\partial y_2&\cdots&\partial f_1/\partial y_m\\\partial f_2/\partial y_1&\partial f_2/\partial y_2&\cdots&\partial f_2/\partial y_m\\\vdots&\vdots&&\vdots\\\partial f_m/\partial y_1&\partial f_m/\partial y_2&\cdots&\partial f_m/\partial y_m\end{pmatrix}$$ an $m\times m$ matrix. For a scalar $f:\bbR^n\to\bbR$, $$\nabla f(x)=\begin{pmatrix}\partial_1f(x)\\\vdots\\\partial_nf(x)\end{pmatrix}$$ is the gradient, $Df(x)$ is the derivative, and $Df(x)^\top=\nabla f(x)$.
+\end{note}
+\begin{proof}[Proof of the inverse function theorem]
+    Find $U\ni x_0$ such that $f$ is one-to-one. Let $A=Df(x_0)$, then $A^{-1}$ exists, and
+    \begin{align*}
+        f(y)-f(x)&=\int_0^1Df(ty+(1-t)x)\cdot(y-x)\,dt\\
+        &=\int_0^1(A+R(ty+(1-t)x))(y-x)\,dt\\
+        &=A(y-x)+\underbrace{\int_0^1R(ty+(1-t)x)(y-x)\,dt}_{\text{want to bound, }\leq\epsilon|x-y|}
+    \end{align*}
+    where $R(z)=Df(z)-A$ is small for $z$ near $x_0$ by continuity of $Df$. Pick $\epsilon<\frac{1}{2\norm{A^{-1}}}$ (and $U$ a ball small enough that $\norm{R}\leq\epsilon$ on it). We want to show $|f(y)-f(x)|\geq\frac{1}{2\norm{A^{-1}}}|y-x|$. We have $$\norm{x-y}=\norm{A^{-1}\cdot A\cdot(y-x)}\leq\norm{A^{-1}}\cdot\norm{A(y-x)},$$ so $\norm{A(y-x)}\geq\frac{1}{\norm{A^{-1}}}\norm{x-y}$, and the remainder can take away at most $\frac{1}{2\norm{A^{-1}}}\norm{x-y}$, so $\norm{f(y)-f(x)}\geq\frac{1}{2\norm{A^{-1}}}\norm{x-y}$. In particular $f$ is one-to-one on $U$.
+
+    Set $V=f(U)$, so $f:U\to V$ is a bijection. Is $V$ open? Take $f(x_0)=y_0\in V$, and take $y$ close to $y_0$. We want $f(x)=y$, ie $f(x)-f(x_0)=y-y_0$, and the left side is $\approx A(x-x_0)$. So let $$G(x)=x+A^{-1}(y-f(x)),$$ and let $x_n=G(x_{n-1})$ (a fixed point of $G$ is exactly a solution of $f(x)=y$). Then $DG(x_0)=I-A^{-1}\cdot A=0$. $DG$ is small around $x_0$ $\Rightarrow$ $G$ is a contraction in a neighbourhood of $x_0$, so it has a fixed point, and $y\in V$.
+\end{proof}
+\begin{theorem}[Implicit Function Theorem]
+    Let $f:\bbR^n\times\bbR^m\to\bbR^m$, $f\in C^1$, with $(x_0,y_0)\in\bbR^n\times\bbR^m$, $f(x_0,y_0)=0$ and $\pd fy$ an invertible matrix at $(x_0,y_0)$. Then there exist a neighbourhood $U$ of $x_0$ and a neighbourhood $V$ of $y_0$ such that there is $g:U\to\bbR^m$ with $g\in C^1$, $f(x,g(x))=0$, and there is no $y\in V$, $y\neq g(x)$, such that $f(x,y)=0$.
+\end{theorem}
+The theorem allows us to describe the curve around any point with a non-0 derivative. This $g$ is a parametrisation: if you draw a closed curve (the level set) and pick a point $(x_0,y_0)$ where $Df(x_0,y_0)\neq0$, then near that point the curve is the graph of $g$, with $g'(x_0)$ tangent to the curve.
+\begin{eg}
+    Consider $f(x,y)$ defined as $x^2-y^2=0$, with $f'=[2x,\ -2y]$. This is the two diagonal lines $y=\pm x$. At any $(x_0,y_0)\neq(0,0)$ on it, we can describe the nearby region with $g$. At $0$, it breaks and cannot be described by $g(x,y)$: the two lines cross, and $f'(0,0)=0$.
+\end{eg}
+\begin{remark}
+    $(Df)_{x,y}$ is perpendicular to $(Dg)_{x,y}$: the gradient is perpendicular to the level set. If $\gamma$ is a $C^1$ parametrisation of the level set, then $0=\partial_tf(\gamma(t))=\nabla f(\gamma(t))\cdot\gamma'(t)$.
+\end{remark}
+
+\subsection{Lagrange Multipliers}
+This is finding the maximums on a surface. Let a function $g:\bbR^n\to\bbR^m$ be such that $S=\{x\in\bbR^n:g(x)=0\}$ is a surface of dimension $n-m$.
+\begin{theorem}
+    Suppose $f:U\to\bbR$ ($S\subset U$) achieves a max or min on $S$ at a point $x_0\in S$. Then $\nabla g_1(x_0),\nabla g_2(x_0),\dots,\nabla g_m(x_0)$ and $Df(x_0)$ are $m+1$ vectors in $\bbR^n$ which are linearly dependent.
+\end{theorem}
+\begin{remark}
+    For $m=1$ (and $\nabla g(x_0)\neq0$) this is the usual $\nabla f=\lambda\nabla g$.
+\end{remark}
+\begin{proof}
+    ATC they are linearly independent. Then we can add $(b_{m+2},\dots,b_n)$ to this list to get a full basis of $\bbR^n$ (WLOG these are standard basis vectors $e_{m+2},\dots,e_n$). Let $$H(x)=(g_1(x),\dots,g_m(x),f(x),x_{m+2},\dots,x_n)$$ be a function $\bbR^n\to\bbR^n$. Then $\partial_iH=\nabla g_i$ for $i\in[m]$, $\partial_{m+1}H=\nabla f$, and $\partial_iH=b_i$ for all other $i$ (as rows of $DH$). So $(DH)(x_0)$ is invertible [complete basis].
+
+    The inverse function theorem gives $H^{-1}:V\to\bbR^n$ with $y_0=H(x_0)\in V$, and $H$ is a bijection from a neighbourhood of $x_0$ onto $V$. On $S$ every $g_i$ is $0$, so $y_0=(0,\dots,0,f(x_0),\text{coordinates of }x_0)$. $V$ is open, so for small $\epsilon$ the point $(0,\dots,0,f(x_0)+\epsilon,\text{coordinates of }x_0)\in V$, so it is $H(x)$ for some $x$ near $x_0$, and that $x$ has $g(x)=0$, ie $x\in S$, with $f(x)=f(x_0)+\epsilon>f(x_0)$. This contradicts $f$ achieving its max at $x_0$ (take $\epsilon<0$ for a min).
+\end{proof}
+\newpage
+
+\section{Multivariable Riemann Integration 11/6}
+Riemann integration for $f:U\subset\bbR^2\to\bbR$. Let $R=[a,b]\times[c,d]$.
+\begin{Def}
+    Divide it into $[a,b]=\bigcup_n[x_i,x_{i+1}]$ and $[c,d]=\bigcup_m[y_j,y_{j+1}]$. Let $R_{ij}=[x_i,x_{i+1})\times[y_j,y_{j+1})$, $ij\in[n]\times[m]$, and let $G$ be the collection of $R_{ij}$, called a \textbf{grid}. Let $S$ be a collection of ``sample points'' $(s_{ij},t_{ij})$ in each $R_{ij}$.
+    \begin{remark}
+        Why half open? (So that the $R_{ij}$ are disjoint. With closed rectangles they overlap on edges, which have area $0$, so it doesnt matter.)
+    \end{remark}
+\end{Def}
+\begin{Def}
+    The \textbf{Riemann sum} is $$R(f,G,S)=\sum_{ij}f(s_{ij},t_{ij})|R_{ij}|,$$ and we take the limit as the mesh goes to $0$. Let $$m_{ij}=\inf\{f(x,y):(x,y)\in R_{ij}\},\qquad M_{ij}=\sup\{f(x,y):(x,y)\in R_{ij}\}.$$ The \textbf{upper sum} is $U(f,G)=\sum_{ij}M_{ij}|R_{ij}|$, the \textbf{lower sum} is $L(f,G)=\sum_{ij}m_{ij}|R_{ij}|$, so $U(f,G)\geq L(f,G)$.
+\end{Def}
+\begin{theorem}
+    If $G\subset G'$ is a refinement, then $L(f,G)\leq L(f,G')$ and $U(f,G')\leq U(f,G)$.
+\end{theorem}
+\begin{proof}
+    Boring cases.
+\end{proof}
+\begin{theorem}
+    For all $G_1,G_2$, $L(f,G_1)\leq U(f,G_2)$.
+\end{theorem}
+\begin{proof}
+    Let $G=G_1\cup G_2$ be the common refinement. Then $L(f,G_1)\leq L(f,G)\leq U(f,G)\leq U(f,G_2)$.
+\end{proof}
+The lower integral is $\sup_GL(f,G)$ and the upper integral is $\inf_GU(f,G)$, and $f$ is integrable if they are equal.
+\begin{Def}
+    Given any bounded set $A\subset\bbR^2$, the \textbf{area} of $A$ is $|A|=\int\indic_A$, where $$\indic_A(x)=\begin{cases}1&x\in A\\0&x\notin A.\end{cases}$$
+\end{Def}
+\begin{Def}
+    A \textbf{zero set} $A\subset\bbR^2$ is a set such that for all $\epsilon>0$, there exists a countable grid (collection of rectangles) $G$ such that $A\subset\bigcup_{R_{ij}\in G}R_{ij}$ and $\sum|R_{ij}|<\epsilon$.
+\end{Def}
+\begin{eg}
+    \textbf{A zero set $A$ such that $\int\indic_A$ does not exist.} $$A=\{(x,y)\in([0,1]\cap\bbQ)\times[0,1]\}.$$ Enumerating the rationals as $x_i$, $A\subset\bigcup_i\left[x_i-\epsilon2^{-i-2},x_i+\epsilon2^{-i-2}\right]\times[0,1]$, which has total area less than $\epsilon$. But every rectangle of every grid contains points with $x$ rational and irrational, so $U(\indic_A,G)=1$, $L(\indic_A,G)=0$.
+\end{eg}
+\begin{theorem}[Riemann-Lebesgue]
+    A (bounded) function $f:R\to\bbR$ is integrable iff its set of discontinuities is a zero set.
+\end{theorem}
+Therefore $\int_Df$ only makes sense if $\partial D$ is a zero set, and $$\int_Df=\int_Rf\indic_D$$ for some rectangle such that $D\subset R$.
+\begin{theorem}[Fubini]
+    Assume $f$ is integrable in $R=[a,b]\times[c,d]$. Then $$\int_Rf=\int_c^d\int_a^bf(x,y)\,dx\,dy=\int_a^b\int_c^df(x,y)\,dy\,dx.$$
+    \begin{remark}
+        $f(x,y)$ may not be integrable w.r.t.\ $x$ for every $y$, but the set of such bad $y$ is a zero set, so we use the lower (or upper) integral in $x$ there.
+    \end{remark}
+\end{theorem}
+\begin{proof}
+    Let $G$ be a grid made from partitions $P$ of $[a,b]$ and $Y$ of $[c,d]$, and consider the function $F(y)=\underline{\int_a^b}f(x,y)\,dx$. Fix $y\in[y_j,y_{j+1})$. From the definition of the lower integral, $$F(y)\geq\sum_i(x_{i+1}-x_i)m_{ij},$$ so multiplying by $(y_{j+1}-y_j)$ and summing over $j$, $L(F,Y)\geq L(f,G)$. In the same way $U(\overline{F},Y)\leq U(f,G)$ for the upper integral $\overline{F}$, so $$L(f,G)\leq L(F,Y)\leq U(\overline F,Y)\leq U(f,G).$$ By integrability of $f$ the two ends get squeezed together, so $\int_c^dF(y)\,dy=\int_Rf$. Swap the roles of $x$ and $y$ for the other order.
+\end{proof}
+\newpage
+
+\section{Change of Variables 11/9}
+Let $\phi:U\to W$ be a diffeomorphism, $U,W\subset\bbR^n$ open, and $R\subset U$ a rectangle. $\phi$ takes $R$ to some warped shape $\phi(R)\subset W$.
+\begin{Def}
+    $\text{Jac}\,\phi=\det(D\phi_x)$, the determinant of $D\phi_x\in\bbR^{n\times n}$.
+\end{Def}
+\begin{theorem}[Change of variables formula]
+    $$\int_{\phi(R)}f(y)\,dy=\int_Rf(\phi(x))|\text{Jac}\,\phi|\,dx.$$
+\end{theorem}
+The $|\text{Jac}\,\phi|$ is the area of the shape.
+
+\textbf{Explanation of the stupidest thing possible (Det).} Take a grid on $R$, and $\phi$ sends it to a warped grid on $\phi(R)$. For a shaded box $R_{ij}$ we take a sample point $x$ in the shaded box, and $$\det(D\phi_x)=\text{area ratio}=\frac{|D\phi_x(R_{ij})|}{|R_{ij}|}.$$ [This formula takes a single portion and is an approximation of $\phi(R_{ij})$ with the sample point $x\in R_{ij}$.] So we want to show that the area ratio = Jacobian for a linear map.
+
+Multiplication of matrices: $\det A\cdot\det B=\det(A\cdot B)$. Some types of matrices:
+\begin{enumerate}
+    \item \textbf{Diagonal.} $$D_{n\times n}=\begin{pmatrix}\lambda_1&0&\cdots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\cdots&0&\lambda_n\end{pmatrix},\qquad\det(D)=\lambda_1\cdot\lambda_2\cdots\lambda_n.$$ This is also the area transformation of the $n$ dimensional unit square.
+    \item \textbf{Permutation matrix.} $1$ in each column, $1$ in each row: shuffled columns of $I_{n\times n}$. $A_{n\times n}\cdot P$ shuffles the columns of $A$, $P\cdot A_{n\times n}$ shuffles rows. $\det P=\pm1$.
+    \item \textbf{Linear addition.} Add a scalar multiple of 1 row to another, $L$. $\det L=1$ (it is a shear, which doesnt change area).
+\end{enumerate}
+It can be shown the determinant of any combination of these 3 types of matrices is the product of the determinants.
+\begin{theorem}
+    Any (isomorphism) $A$ is such that $$A=P\cdot L_1\cdot L_2\cdots L_k\cdot D,$$ (reverse row reduction) so $\det A=\det(P)\cdot\det(L_1)\cdots\det(D)$.
+    \begin{note}
+        If $A$ is not invertible, $\det(D)=0$, so $\det A=0$.
+    \end{note}
+\end{theorem}
+Each of these has area ratio equal to $|\det|$, and both area ratios and determinants multiply, so the area ratio of $A$ is $|\det A|$.
+
+\textbf{Sign of the determinant:} $\sgn(A)$ is given by $\det(P)$: $-$ means the orientation swaps.
+
+\textbf{Returning to $\phi$:} If $\sgn(A)>0$, the boundary is in the same direction.
+\newpage
+
+\section{Vector Calculus 11/11 and 11/13}
+\subsection{The terms}
+\begin{Def}
+    A \textbf{Vector field} is a function $F:U\to\bbR^n$, where $U\subset\bbR^n$ is open (often just $\bbR^n$), which gives an arrow $F(x)$ at each point, with components $F=(F_1,\dots,F_n)$. Most $F$ we will deal with will be at least $C^0$ (continuous, which is all the line integrals need) and $C^1$ for the big theorems.
+\end{Def}
+\begin{Def}
+    A \textbf{$k$-cell} is a $C^1$ function $\phi:Q\to\bbR^{n}$ where $Q\subset\bbR^{k}$ is a "rectangle" (we usually take $Q=[0,1]^k$) and $k\leq n$. We call $u=(u_1,\dots,u_k)$ the coordinates on $Q$. The partial derivatives $\pd{\phi}{u_1},\dots,\pd{\phi}{u_k}\in\bbR^n$ are tangent vectors to the image, and we will usually want $\phi$ to be one-to-one with these tangent vectors linearly independent, so that they are a basis of the tangent space of $\phi(Q)$ at each point. That is what makes the dimension of the $k$ cell equal to $k$. We make our $k$ cells by gluing together other $k$ cells, but its still $C^1$ almost everywhere/piecewise $C^1$, the distinction will not affect us here.
+\end{Def}
+\begin{Def}
+    We call a $k$-cell a \textbf{surface} when $k=n-1$. A \textbf{Curve} is just a 1-cell which we parametrize by $\gamma:[0,1]\to\bbR^n$. Here $\gamma'(t)$ is the velocity, $|\gamma'(t)|$ the speed, and $\tau(t)=\frac{\gamma'(t)}{|\gamma'(t)|}$ (when $\gamma'(t)\neq0$) is the \textbf{unit tangent} which is only dependent on direction. The parametrization fixes a \emph{direction}.
+\end{Def}
+\begin{Def}
+    For a differentiable vector field $F:\bbR^n\to \bbR^n$, the \textbf{Divergence} is $\divg F=\sum_i\pd{F_i}{x_i}$, a scalar. "It measures how much the field spreads out of a point" is the AI definition, but something more is required: If I give it a small ball, then $F$ will stretch it weirdly, and this is dependent on the values of $F$ at the shell. The divergence of the ball would be how much ball it kicks out and how much ball it pulls in(Change in volume). Thats the intuitive definition I can give. Shrink the ball infinitely, you get the divergence at a point. The \textit{divergence theorem} (Section 4) is what makes this precise: divide the total outward flux through the shell by the volume of the ball, shrink the ball, and you get $\divg F$.
+\end{Def}
+\begin{Def}
+    The \textbf{Curl} is a beautiful vector that makes negligible amounts of sense in $\bbR^3$, and only exists as a vector in $\bbR^3$ (it uses the cross product), once you get to $\bbR^n$ the thing that survives is the table of numbers $\pd{F_j}{x_i}-\pd{F_i}{x_j}$ which you get from differential forms. YAY. The formula is $$\curl F=\big(\pd{F_z}{y}-\pd{F_y}{z},\ \pd{F_x}{z}-\pd{F_z}{x},\ \pd{F_y}{x}-\pd{F_x}{y}\big),$$ which is "a vector measuring local rotation". What that means? Who knows. But basically I'm a tiny paddle wheel held at a point. Will $F$ make me spin around? Then the curl is the axis I spin about (right hand rule), and its length is how fast. What that could mean in $n$ dimensions is beyond me but I barely understand what it means in $\bbR^3$.
+\end{Def}
+\begin{Def}
+     The \textbf{Unit normal} $n$ is just the unit vector perpendicular to whatever you're considering (for a surface: perpendicular to all of its tangent vectors. Which of the two directions we pick is fixed by the parametrization, or by "pointing outward" for the boundary of a region). We will see how to compute it in Section 3.
+\end{Def}
+
+
+\subsection{Integrals over curves}
+
+\begin{Def}
+    \textbf{Scalar integral.} $$\int_Cf\,ds=\int_0^1f(\gamma(t))\,|\gamma'(t)|\,dt$$ is the limit of $\sum f(\xi_i)\,|x_i-x_{i-1}|$, where $x_0,\dots,x_N$ are points along the curve and $\xi_i$ is a point of the curve between $x_{i-1}$ and $x_i$ - Sample points. For $f=1$ it is the just the length of $C$. 
+\end{Def}
+\begin{theorem}
+    The Scalar integral does not depend on the parametrization or the direction of travel.
+\end{theorem}\begin{proof}
+     Let $\gamma_1, \gamma_2:[0,1]\to\bbR^n$ be 2 $C^1$, one-to-one parameterisations of the same curve $C$ with $\gamma_i'\neq0$. We want to show $$\int^1_0f(\gamma_1(t)) |\gamma_1'(t)|\,dt=\int^1_0f(\gamma_2(t)) |\gamma_2'(t)|\,dt.$$
+
+     There exists a function $\alpha(t):[0,1]\to [0,1]$ such that $\gamma_2(t)=\gamma_1(\alpha(t))$. This will be continuous and differentiable and also monotonic (this is where one-to-one and $\gamma'\neq0$ are used). We also then write $\gamma_2'(t)=\gamma_1'(\alpha(t))\cdot\alpha'(t)$ by the chain rule.
+     
+     Then we can use change of variables with the substitution $u=\alpha(t)$, and then $\frac{du}{dt}=\alpha'(t)$, multiply the $dt$ on both sides and we get $du=\alpha'(t)dt$: \begin{align*}
+        \int^1_0f(\gamma_2(t))\cdot|\gamma'_2(t)| dt
+        &=\int^1_0f(\gamma_1(\alpha (t)))\cdot|\gamma'_1(\alpha(t))\cdot \alpha'(t)|dt\\
+        &=\int^1_0f(\gamma_1(\alpha (t)))|\gamma'_1(\alpha(t))|\cdot\alpha'(t)dt\\
+        &=\int^1_0f(\gamma_1(u))|\gamma'_1(u)|du 
+     \end{align*}
+     Now in step 2, one may wonder: what happens if $\alpha'(t)<0$? Step 2 as written is for $\alpha'>0$; in general $|\alpha'|=-\alpha'$ when $\alpha'<0$, so we pick up a minus sign, but then $\alpha$ goes from $1$ to $0$, so the bounds would switch aswell for decreasing $\alpha$, so negative gets taken out and switches them back.
+\end{proof}
+\begin{Def}
+    \textbf{Vector Integral.}
+$$\int_CF\cdot\tau\,ds=\int_0^1F(\gamma(t))\cdot\frac{\gamma'(t)}{|\gamma'(t)|}\,|\gamma'(t)|\,dt=\int_0^1F(\gamma(t))\cdot\gamma'(t)\,dt .$$
+This is basically telling us how much the vector field is helping the curve along: If I am a particle moving along this curve, my velocity(Magnitude+direction) of movement is $\gamma'(t)$, but we ignore magnitude and just consider direction, making this the $\textbf{unit tangent}$ $\tau$, and then weigh it by the arclength $ds=|\gamma'(t)|dt$. Because only the direction and the arclength enter, we arent dependent on how fast we run along the curve, just the path we take (it is the same substitution as before, but now we keep the sign of $\alpha'$). 
+
+Now $F$ can either push me along this direction, or go against me, and this is given by the dot product. The total amount I am helped is the work done by the vector field. If I move in the opposite direction(different parameterization), the work done would be the negative of the same integral.
+\end{Def}
+\begin{notation}
+    Writing out the dot product, $\gamma'(t)\,dt$ has components $dx_i=x_i'(t)\,dt$, which gives the notation
+$$\int_CF\cdot\tau\,ds=\int F_1\,dx_1+\dots+F_n\,dx_n .$$
+\end{notation}
+
+The integral of a gradient field depends only on the endpoints. One might wonder: What is a gradient field? Its just a vector field $F$ that can be described as $F=\nabla f$ for a $C^1$ function $f$. We prove this on this weeks PSET. This is the theorem describing its behaviour, which is just the FTC. However its a little odd cus derivative vs gradient if youre stupid like me and need a breakdown of whats going on everytime the $\nabla$ symbol appears.
+\begin{theorem}
+    If $C$ is a ($C^1$ or piecewise $C^1$) curve that runs from $a$ to $b$ inside an open set where $f:\bbR^n\to \bbR$ is $C^1$, then
+    $$\int_C\nabla f\cdot\tau\,ds=f(b)-f(a).$$
+\end{theorem}
+\begin{proof}
+        Let us take a parametrization $\gamma(t)$ with $\gamma(0)=a$ and $\gamma(1)=b$, direction does matter. Then create $h(t)=f(\gamma(t))$, so $Dh_t(u)=Df_{\gamma(t)}\cdot D\gamma_t(u)$ by the chain rule. This is just $h'(t)=\langle \nabla f(\gamma(t)),\gamma'(t)\rangle$, which is continuous, and since $h:\bbR\to \bbR$, we can apply the FTC.\begin{align*}
+            \int_C\nabla f\cdot\tau\,ds
+            &=\int_0^1\nabla f(\gamma(t))\cdot\gamma'(t)\,dt\\
+            &=\int_0^1h'(t)dt\\
+            &=h(1)-h(0)\\
+            &=f(\gamma(1))-f(\gamma(0))\\
+            &=f(b)-f(a).
+        \end{align*}
+        For a piecewise $C^1$ curve do this on each piece, the values at the corners cancel in the sum. Its basically just the FTC.
+\end{proof}
+
+\subsection{Integrals over surfaces}
+
+\begin{Def}
+    \textbf{Scalar surface integral.} In $\bbR^n$, with $f:\bbR^n\to \bbR$, with an $n-1$ cell $\phi(s_1,...,s_{n-1})$ from $S\to \bbR^n$ we get 
+$$\int_{\phi}f\,dA=
+\int_S f(\phi(s))\,|\mathbf{J}_\phi|\,ds_1\cdots ds_{n-1},$$
+where $|\mathbf{J}_\phi|$ is the $(n-1)$-dimensional volume of the parallelepiped spanned by $\pd{\phi}{s_1},\dots,\pd{\phi}{s_{n-1}}$. This is where a matrix can be brought in. For the change of variables, our Jacobian just was making sure we adjust for the area of our new surface correctly, and in this case $|\mathbf J_\phi|$ is the area that a point "contains". The very logical question is how one takes the determinant of an $n\times (n-1)$ matrix. Short answer is you cant, long answer is a more complicated formula (something with the square root of the determinant of the transpose): $$|\mathbf J_\phi|=\sqrt{\det\left[D\phi^\top D\phi\right]},$$ where $D\phi$ is the $n\times(n-1)$ matrix of partials. This is the length $|N|$ of the vector $N$ defined below. In $\bbR^3$ with a 2-cell, this is just the formula
+$$\int_{\phi}f\,dA=
+\int_S f(\phi(s,t))\,\left|\pd{\phi}{s}\times \pd{\phi}{t} \right|\,ds\,dt .$$
+\end{Def}
+\begin{Def}
+    \textbf{Unit normal.}\\ For a $k$ cell in $m$ dimensions, our unit vector is defined by first defining a matrix: $$\bM=\begin{bmatrix}
+    e&\pd{\phi}{s_1}&...&\pd{\phi}{s_k}
+\end{bmatrix}$$ Again, we get a basis for the tangent space of the $k$ cell $\pd{\phi}{s_1},...,\pd{\phi}{s_k}\in \bbR^m$, where $s_1,...,s_k$ are the coordinates of the domain. Over here $e$ is a list of the standard basis vectors, not scalars.
+
+The determinant for this matrix only exists if $k=m-1$ (so that it is $m\times m$), a normal for dimensions less than that is going to be multi dimensional subspace- a line in $\bbR^3$ will have many normal vectors. The determinant is also a vector (expand along the first column), and let $N=\det(\bM)$. The formula for the unit normal is $n=\frac{N}{|N|}$ (when $N\neq0$), and this is a vector because our $e$ is standard basis vectors. Swapping two of the parameters swaps two columns and flips $N$, which is where orientation comes from.
+
+This is orthogonal to our hyperplane as for every $a\in \bbR^m$, we have $$N\cdot a=\det\begin{bmatrix}
+    a&\pd{\phi}{s_1}&...&\pd{\phi}{s_k}
+\end{bmatrix}$$ when you expand the formula for the determinant. 
+
+Its a rule of determinants that if 2 columns are the same, the determinant is $0$ - the columns of $\bM$ other than $e$ are the tangent vectors $v_i=\pd{\phi}{s_i}$, so $N\cdot v_i$ will be a determinant with a repeated column, so $N\cdot v_i=0$ for every $i$. The reason why the determinant has this property is because if a column is repeated, its no longer an isomorphism, so its no longer invertible. 
+\end{Def}
+\begin{Def}
+    \textbf{Flux.} For $F:\bbR^n\to \bbR^n$, the flux of $F$ through an $n-1$ cell is how much of $F$ passes through it, ie the integral of the component of $F$ normal to the surface (it is not the divergence, but the divergence theorem will connect the two). To do this we need to compute\begin{align*}
+    \int_{\phi}F\cdot n\,dA
+    &=\int_{S}F(\phi(s))\cdot \frac{N}{|N|}\,|N|\,ds\\
+    &=\int_{S}F(\phi(s))\cdot N\,ds\\
+    &=\int_S \det\left[F(\phi(s))\ \ \pd{\phi}{s_1}\ \ ...\ \  \pd{\phi}{s_{n-1}}\right]\,ds_1...ds_{n-1}
+\end{align*}
+The first line is based on what we know: Consider the volume from the matrix with $a=N$, $\det\begin{bmatrix}
+    N&\pd{\phi}{s_1}&...&\pd{\phi}{s_{n-1}}
+\end{bmatrix}=N\cdot N=|N|^2$. This would be the area of the hyperplane $dA$ multiplied by the height $|N|$. That means $dA=|N|\,ds$, the $ds$ is because our matrix is of partials wrt to $s$. The last line is the property $N\cdot a=\det[a\ \cdots]$ with $a=F$.
+\end{Def}
+\begin{notation}
+    Expanding the determinant along its first column gives
+$$F_1\,dx_2\cdots dx_n-F_2\,dx_1dx_3\cdots dx_n+\dots+(-1)^{n-1}F_n\,dx_1\cdots dx_{n-1}.$$
+For $F_i$, we exclude the $dx_i$ as that is the row we are eliminating: we remove a column and a row to get an $n-1\times n-1$ matrix who's determinant we calculate. We remove the first column with the $F$, and the row the $F_i$ corresponds to. The symbol $dx_{i_1}\cdots dx_{i_{n-1}}$ stands for this determinant, the Jacobian $\jac{\phi_{i_1},\dots,\phi_{i_{n-1}}}{s_1,\dots,s_{n-1}}$ of the components that are left (the signed area of the shadow of the surface on that coordinate plane).
+\end{notation}
+\begin{eg}
+    \textbf{Flux in 3 dimensions}\\
+    In $\bbR^3$, with $\phi(s,t)=(\phi_1,\phi_2,\phi_3)$, the expansion is
+$$\det\begin{bmatrix}F_1&\pd{\phi_1}{s}&\pd{\phi_1}{t}\\F_2&\pd{\phi_2}{s}&\pd{\phi_2}{t}\\F_3&\pd{\phi_3}{s}&\pd{\phi_3}{t}\end{bmatrix}
+=F_1\jac{\phi_2,\phi_3}{s,t}-F_2\jac{\phi_1,\phi_3}{s,t}+F_3\jac{\phi_1,\phi_2}{s,t}.$$
+Swapping the two rows of a $2\times2$ determinant flips its sign, so $-\jac{\phi_1,\phi_3}{s,t}=\jac{\phi_3,\phi_1}{s,t}$. This absorbs the minus sign and puts the indices in cyclic order $(2,3),(3,1),(1,2)$, so
+$$\int F\cdot n\,dA=\int F_1\,dx_2\,dx_3+F_2\,dx_3\,dx_1+F_3\,dx_1\,dx_2,$$
+where $dx_2\,dx_3=\jac{\phi_2,\phi_3}{s,t}$, $dx_3\,dx_1=\jac{\phi_3,\phi_1}{s,t}$ and $dx_1\,dx_2=\jac{\phi_1,\phi_2}{s,t}$. These Jacobians are signed, so no absolute value appears (it resolves itself with the signs). For $n\geq 4$ you cant just perform swaps to simplify it.
+\end{eg}
+
+\subsection{The big three theorems}
+
+\begin{theorem}[Green's theorem]
+    Let $\Omega\subset\bbR^2$ be bounded and open with a $C^1$ boundary, and $F=(P,Q)$ a $C^1$ vector field. Then
+$$\oint_{\partial\Omega}P\,dx+Q\,dy=\iint_\Omega\Big(\pd{Q}{x}-\pd{P}{y}\Big)\,dx\,dy .$$
+The boundary $\partial\Omega$ is traversed \emph{counterclockwise} (the region is on your left). Piecewise $C^1$ boundaries (with corners, such as a square) are allowed.
+\end{theorem}
+\begin{theorem}[Divergence theorem]
+    Let $\Omega\subset\bbR^n$ be bounded with a $C^1$ boundary and $n$ the outward unit normal. Then
+$$\int_{\partial\Omega}F\cdot n\,dA=\int_\Omega\divg F\,dx .$$
+\end{theorem}
+The total flux out through the boundary equals the total divergence of the sources inside. Some more elaboration on the divergence: if you think of it as a gate allowing different amount of flow in many directions, then the total divergence of the gates inside should be the same as the amount being let in/out of the cube overall. 
+
+The idea of the proof is to start with the cube $[0,1]^3$ and $F=(0,0,F_3)$: on the four side faces $F\cdot n=0$, the top contributes $F_3(x,y,1)$ and the bottom $-F_3(x,y,0)$, and
+$$F_3(x,y,1)-F_3(x,y,0)=\int_0^1\pd{F_3}{z}\,dz$$
+by the Fundamental Theorem of Calculus. This has the same calculation for $F_1$ and $F_2$ if they are non 0, and you add them up. The shape only "allows" the flow from directions perpendicular to its surface.
+
+We can then generalize this to any shape by cutting it into regions that are intervals in each coordinate direction (the boundaries between the pieces cancel).
+\begin{theorem}[Curl/Stokes theorem]
+    For an oriented surface $S$ with boundary curve $\partial S$ (oriented by the right hand rule),
+$$\oint_{\partial S}F\cdot\tau\,ds=\int_S\curl F\cdot n\,dA .$$
+\end{theorem}
+Yeah I have no idea what this means and Im hoping that differential forms will make it easy to understand.
+\newpage
+\section{Differential Forms Informally}
+\begin{Def}
+    A \textbf{k-multi index} in $\bbR^n$ is a tuple $I=(i_1,...,i_k)$, for $k\leq n$, where for all $p,q\in [k]$, if $p\neq q$ then $i_p\neq i_q$. They must be unique in the values they contain: ordering of the index $I$ being different does not make them unique (it will only change a sign, see below). To keep it simple, we can just make them all ascending order. If an index is allowed to repeat we get $dx_I=0$.
+\end{Def}
+Now we want to figure out what a differential form is. First lets define 
+\begin{Def}
+    A \textbf{k-form} is a function $\omega:C_k(\bbR^n)\to \bbR$, where $C_k$ is the set of k-cells, which can be written as $$\omega=\sum_If_Idx_I.$$ Here, for every $k$ multi index $I$, $f_I$ is just a smooth function $f_I:\bbR^n\to\bbR$. If we only use ascending $I$, each $f_I$ is independent of other $f_I$, and $dx_{(1,3)}=dx_1dx_3$. It is the function we are trying to integrate/differentiate. (Not every function of $k$-cells is a $k$-form, only the ones that can be evaluated as in the notation and non definition below.)
+\end{Def}
+Lets look at some examples
+\begin{eg}
+    \textbf{The 1 form in 3 dimensions}\\
+    Our k multi indices are $I\in\{(1),(2),(3)\}$, and then $$\omega=f_1dx_1+f_2dx_2+f_3dx_3.$$ On a curve $\phi$, this is the line integral from before: $\int_\phi\omega=\int_0^1f_1(\phi(t))\phi_1'(t)+f_2(\phi(t))\phi_2'(t)+f_3(\phi(t))\phi_3'(t)\,dt$.
+\end{eg}
+\begin{eg}
+    \textbf{The 2 form in 3 dimensions}\\
+    Our k multi indices are $I\in\{(1,2),(1,3),(2,3)\}$, and then $$\omega=f_{12}dx_1dx_2+f_{13}dx_1dx_3+f_{23}dx_2dx_3.$$ This can also be written cyclically as $f_1\,dy\,dz+f_2\,dz\,dx+f_3\,dx\,dy$, which is the flux integrand from Section 3. It is the same form with $f_{13}=-f_2$, as $dz\,dx=-dx\,dz$.
+\end{eg}
+\begin{notation}
+    We will let $$\det\left[\pd{\phi_I}{u}\right]=\det\begin{bmatrix}
+        \pd{\phi_{i_1}}{u_1}&...&\pd{\phi_{i_1}}{u_k}\\
+        \vdots&&\vdots\\
+        \pd{\phi_{i_k}}{u_1}&...&\pd{\phi_{i_k}}{u_k}
+    \end{bmatrix}$$
+\end{notation}
+\begin{nondef}
+    \textbf{Integrating a $k$ form over a k-cell}\\ Let $\phi:[0,1]^k\to \bbR^n$ be a k-cell with coordinates $u_1,...,u_k$ on $[0,1]^k$. This is how one evaluates the differential form (it is really the definition of the number $\omega(\phi)$): $$\omega(\phi)=\int_\phi\omega=\sum_I\int_{[0,1]^k} f_I(\phi(u))\det\left[\pd{\phi_I}{u}\right]du.$$ Note that $f_I$ is evaluated at the point $\phi(u)$ of the cell.
+    \begin{remark}
+        Unlike change of variables, we do not have an absolute value around the jacobian as direction matters.
+    \end{remark}
+\end{nondef}
+\begin{theorem}
+    Let $\phi_1:[0,1]^k\to\bbR^n$ be a k-cell and $\alpha:[0,1]^k\to[0,1]^k$ a $C^1$ diffeomorphism, and let $\phi_2=\phi_1\circ\alpha$ (a different parametrisation of the same k-cell). Then $\omega(\phi_2)=\omega(\phi_1)$ if $\det D\alpha>0$ (orientation preserving), and $\omega(\phi_2)=-\omega(\phi_1)$ if $\det D\alpha<0$ (orientation reversing). \begin{remark}
+        So unlike the scalar integral, orientation does matter for forms.
+    \end{remark}
+\end{theorem}
+\begin{proof}
+    This is the same as the line proof, just the change of variables is more difficult. Here a diffeomorphism of the cube means a bijection $\alpha$ which is $C^1$ with a $C^1$ inverse, and (so that we can use the change of variables formula) we assume it is the restriction of a diffeomorphism between open sets containing $[0,1]^k$. Write $\omega=\sum_If_Idx_I$ and, for each multi index $I$, $$\omega_I(\phi)=\int_{[0,1]^k}f_I(\phi(u))\det\left[\pd{\phi_I}{u}\right]du, \qquad\text{so} \qquad\omega(\phi)=\sum_I\omega_I(\phi).$$ We will show $\omega_I(\phi_2)=\epsilon\,\omega_I(\phi_1)$ for every $I$, where $\epsilon$ is $+1$ or $-1$ according to the sign of $\det D\alpha$. Summing over $I$ then gives $\omega(\phi_2)=\epsilon\,\omega(\phi_1)$, which is the theorem.
+
+    \textbf{Step 1: $\det D\alpha$ has a constant sign.} Applying the chain rule to $\alpha^{-1}\circ\alpha=\mathrm{id}$ gives $D(\alpha^{-1})(\alpha(u))\cdot D\alpha(u)=I$, so $D\alpha(u)$ is invertible and $\det D\alpha(u)\neq0$ for every $u$. As $\alpha$ is $C^1$, $u\mapsto\det D\alpha(u)$ is continuous (it is a polynomial in the entries $\pd{\alpha_i}{u_j}$). A continuous function on the connected set $[0,1]^k$ which is never $0$ cannot change sign, by the intermediate value theorem. So there is a fixed $\epsilon\in\{+1,-1\}$ with $$\det D\alpha(u)=\epsilon\,|\det D\alpha(u)|\quad\text{for all }u\in[0,1]^k.$$ This is why "orientation preserving" ($\epsilon=1$) and "orientation reversing" ($\epsilon=-1$) are the only two cases.
+
+    \textbf{Step 2: the Jacobians multiply.} Let $\phi_{1,I}=(\phi_{1,i_1},\dots,\phi_{1,i_k}):[0,1]^k\to\bbR^k$ be the components of $\phi_1$ that are in $I$. The components of $\phi_2$ in $I$ are $\phi_{2,I}=\phi_{1,I}\circ\alpha$. By the chain rule, the full derivative of $\phi_2$ is the product of an $n\times k$ matrix and a $k\times k$ matrix, $D\phi_2(u)=D\phi_1(\alpha(u))\cdot D\alpha(u)$. Taking only the rows $i_1,\dots,i_k$ of a product $AB$ is the same as taking those rows of $A$ and then multiplying by $B$, so the $k\times k$ matrix of the $I$-components satisfies $$\left(\pd{\phi_{2,I}}{u}\right)(u)=\left(\pd{\phi_{1,I}}{v}\right)(\alpha(u))\cdot D\alpha(u).$$ Both sides are $k\times k$, and the determinant of a product is the product of the determinants, so $$\det\left[\pd{\phi_{2,I}}{u}\right](u)=\det\left[\pd{\phi_{1,I}}{v}\right](\alpha(u))\cdot\det D\alpha(u).$$ (Here $v$ denotes the coordinates of the cube that $\phi_1$ is defined on, and $u$ those that $\phi_2$ is defined on.)
+
+    \textbf{Step 3: substitute into the integral.} Also $f_I(\phi_2(u))=f_I(\phi_1(\alpha(u)))$. So, using Step 2, $$\omega_I(\phi_2)=\int_{[0,1]^k}f_I(\phi_1(\alpha(u)))\det\left[\pd{\phi_{1,I}}{v}\right](\alpha(u))\cdot\det D\alpha(u)\,du.$$ Define $$g(v)=f_I(\phi_1(v))\det\left[\pd{\phi_{1,I}}{v}\right](v).$$ This is continuous on $[0,1]^k$ (as $f_I$ is continuous and $\phi_1$ is $C^1$, so its derivative is continuous), and it is exactly the integrand of $\omega_I(\phi_1)=\int_{[0,1]^k}g(v)\,dv$. Using Step 1 as well, the integral above is $$\omega_I(\phi_2)=\int_{[0,1]^k}g(\alpha(u))\det D\alpha(u)\,du=\epsilon\int_{[0,1]^k}g(\alpha(u))\,|\det D\alpha(u)|\,du.$$
+
+    \textbf{Step 4: change of variables.} The change of variables formula says that for a diffeomorphism $\alpha$ and a continuous $g$, $$\int_{\alpha([0,1]^k)}g(v)\,dv=\int_{[0,1]^k}g(\alpha(u))\,|\det D\alpha(u)|\,du,$$ with the \emph{absolute value}. Since $\alpha$ maps $[0,1]^k$ onto $[0,1]^k$, the left side is just $\int_{[0,1]^k}g(v)\,dv=\omega_I(\phi_1)$. Putting this into Step 3, $$\omega_I(\phi_2)=\epsilon\,\omega_I(\phi_1).$$ As this holds for every $I$ with the same $\epsilon$, summing over $I$ gives $\omega(\phi_2)=\epsilon\,\omega(\phi_1)$. This is $\omega(\phi_2)=\omega(\phi_1)$ if $\det D\alpha>0$ and $\omega(\phi_2)=-\omega(\phi_1)$ if $\det D\alpha<0$.
+\end{proof}
+\begin{remark}
+    The two determinants play different roles: the one from the chain rule in Step 2 is signed, while the one from the change of variables formula in Step 4 has an absolute value. If we integrated a scalar function (like $\int f\,ds$) there would only be the absolute value, and the sign $\epsilon$ would never appear, which is why the scalar integral does not care about direction. Being one-to-one is not enough to keep the integral unchanged: a reflection is one-to-one but has $\det D\alpha=-1$.
+\end{remark}
+\begin{nondef}
+    \textbf{Swapping and repeating values in I}\\
+    We state without any reason above that you we only keep the multindexes in increasing order, but the reasoning is the following.
+
+    Consider $I=(i_1,...,i_p,i_{p+1},...,i_k)$ in ascending order, and then swap 2 adjacent values of the the tuple ($i_p$ and $i_{p+1}$) to get $J$. Now considering $\det(\pd{\phi_I}{u})$ and $\det(\pd{\phi_J}{u})$, if we have a permutation matrix $P$ which swaps rows $p$ and $q$, so $\det(P)=-1$, then $\det(\pd{\phi_I}{u})=\det(P)\cdot\det(\pd{\phi_J}{u})$, so $\omega(\phi)$ changes based on the number of swaps.
+
+    We also use the k-multi index as it eliminates repeating values: any repeated rows would lead to the determinant 0.
+
+    \begin{note}
+        There is also something about the uniqueness of the form and $f_I$ we will cover later which relies on the tuples being in increasing order.
+    \end{note}
+\end{nondef}
+Let $\Omega$ be the set of all forms in $\bbR^n$, and it has its own algebra. Its called an \textit{exterior algebra}, and is quite cool actually.
+\begin{nondef}
+    \textbf{Addition on forms}\\
+    We define addition on forms for k-forms $\omega,\omega'\in \Omega$ as $$\omega+\omega'=\sum_If_Idx_I+\sum_Ig_Idx_I=\sum_I(f_I+g_I)dx_I$$
+
+    Unsurprisingly, this is just addition on the reals. Its commutative, associative, has inverses, and a 0 element as well.
+\end{nondef}
+The product of 2 forms, which is the way an actually good author (Spivak) defines his k-forms, was somehow made confusing by the demon from hell, Pugh.
+\begin{Def}
+    \textbf{Wedge/Exterior Product}\\
+    Take an $\ell$ form indexed by $I$ and a $k$ form $\omega_k$ indexed by $J$ $\omega_\ell,\omega_k\in \Omega$. Then we have $$\omega_\ell\wedge\omega_k=\sum_{I,J}f_I\cdot g_J\,dx_{(I,J)}$$
+
+    \begin{remark}
+        There quite a few niceties to this definition, all to do with $(I,J)$. Take these both to be in ascending order, $I=(i_1,...,i_\ell)$ and $J=(j_1,...,j_k)$, so $(I,J)=(i_1,...,i_\ell,j_1,...,j_k)$. Now if $\ell+k> n$, then each $(I,J)$-concatenation- will contain a repeated index, so this just becomes 0. Also nothing excludes it from having a repeated index but why bother, those just become 0 anyways. 
+        
+        You could have $a<b$ such that $a\in J$ and $b\in I$, and many elements with the same index but different ordering of indexes. We sort these and bring them to the same ordering, and you end up with a mess of $\pm f_Pg_Q$ with the same $dx_K$. The formula for the wedge product is a neat way to contain all of that.
+    \end{remark}
+\end{Def}
+\begin{theorem}\textbf{Properties of the wedge product}\\
+        The wedge product is \begin{enumerate}
+            \item Distributive over addition
+            \item Associative
+            \item Signed commutative: $\omega_\ell\wedge\omega_k=(-1)^{k\ell}\omega_k\wedge\omega_\ell$
+        \end{enumerate}
+    \end{theorem}
+    \begin{proof}
+        For the associativity, we get a concatenation of indexes $(I,(J,K))$ and $((I,J),K)$ which makes the proof non trivial but even then not really if you just think about it for a second. You sort the inside bracket first, then the outside bracket, and this leads to the same number of swaps. For the signed commutativity, just consider the number of swaps you need to perform to get the form into order. 
+    \end{proof}
+    \begin{nondef}
+        We left $dx_I$ somewhat vague, the way we consider it is actually $$dx_{(i_1,...,i_k)}= dx_{i_1}\wedge...\wedge dx_{i_k}$$ These are all one forms, combining to create a k-form. 
+        \begin{remark}
+            A very natural question is what even is this one form? Well $dx_i$ is just the elements of the dual basis which we get by fixing our basis of $\bbR^n$, ie 1 tensors. They evaluate any vector to their component of that basis vector, and everything else to 0.
+        \end{remark}
+    \end{nondef}
+    \begin{cor}
+        \textbf{Odd values of n}\\
+        For $\bbR^n$ where $n$ is odd, the value of $\omega\wedge\omega =0$.
+        \begin{note}
+            This is a corollary not covered in class, but it is similar to the ideas in the first question of the problem session of week 8 on canvas. I am not going to add the proof.
+        \end{note}
+    \end{cor}
+    \newpage
+    \section{Differential Forms Less Informally}
+    Now lets define how you differentiate a form.
+    \begin{propdef}
+        \textbf{Exterior Derivative}\\
+        Given $\omega=\sum f_Idx_I$, we define the term $df_I=\pd{f_I}{x_1}dx_1+...+\pd{f_I}{x_n}dx_n$. Each $\pd{f_I}{x_1}$ is a column matrix. Then we define a function $d$ from k-forms to k+1-forms as $$dw=\sum_I df_I\wedge dx_I$$
+
+    \begin{remark}\label{visualisation}
+        It is best to think of the exterior derivative as the boundary of the form. The following \href{https://math.stackexchange.com/questions/206074/visualizing-exterior-derivative}{post} explains it best, but the idea is this. When I have a k-cell, such as a line, and I "wrap" it in its boundary points, I am wrapping it by a k+1-cell, or a tube which can be flattened into a sheet. The exterior derivative would be computing this boundary. Furthermore, consider the second exterior derivative: the boundary of a boundary. It should be 0.
+    \end{remark}
+    \end{propdef}
+    Lets start with trivial proof that it maps from k-forms to k+1-forms. Im including this because its something that actually gives an intuition of what we are considering. The proof for this is very computational, but it gives a good example of what the exterior derivative is computed as. 
+    \begin{proof}
+        Let $\omega=\sum f_Idx_I$, where $I$ is a k-multi index and all $f_I$ are smooth. Then let $J$ be a k+1 multi index, and we will show that $d\omega=\sum g_Jdx_J$, where $g_J$ is a linear combination of the partial derivatives of $f_I$, and since these functions are smooth, $g_J$ will also be smooth. 
+        
+        We can also create the list $(p_1,..,p_m)$, which, when we fix an $I$ is the ascending list of all elements $p_i\in [n]\setminus I$. Now considering any $J=(j_1,...,j_{k+1})$, there are $k$ many $I$ multi indexes such that for some $i\in [k+1]$ and $q\in [m]$, you get $J=(j_i,I)=(p_q,I)$. We can just think about this as selecting a $j$, then selecting an $i$, and then selecting the $I$ and $p_q$. There are a certain number of swaps that you perform to get these in the same order, let us write this number as $S_{i,J}$. So for the $I$-th index, if you combine it with the $j_i$ missing from it, and perform  $S_{i,J}$ many swaps, you get the k+1 multi index $J$. 
+        \begin{align*}
+            d\omega&=\sum_I\left(\pd{f_I}{x_1}dx_1+\dots+\pd{f_I}{x_n}dx_n\right)\wedge dx_I\\
+            &\quad\quad\quad\quad\textit{By the distrubitivity of the wedge we get}\\
+            &=\sum_I\left(\pd{f_I}{x_1}dx_1\wedge dx_I+\dots+\pd{f_I}{x_n}dx_n\wedge dx_I\right)\\
+            &\quad\quad\quad\quad\textit{All terms with repeated indexes are 0 so}\\
+            &=\sum_I\sum_{q\in[m]}\pd{f_I}{x_{p_q}}dx_{(p_q,I)}\\
+            &\quad\quad\quad\quad\textit{This creates all combinations of $p_q$ and I, so we can then just write}\\
+            &=\sum_J\sum_{i\in[k+1]}(-1)^{S_{i,J}}\pd{f_I}{x_{j_i}}dx_J
+        \end{align*}
+        So our smooth function is $g_J=\sum_{i\in[k+1]}(-1)^{S_{i,J}}\pd{f_I}{x_{j_i}}$, and this is a k+1 form.
+    \end{proof}
+    We have an additional definition then we can give the formal definition of the exterior derivative.
+    \begin{Def}
+        \textbf{Zero Form}\\
+        We also have something called a 0-form, which I feel like he glossed over a little bit. The definition of a 0-form is just a smooth function $f:\bbR^n\to \bbR$: It takes a 0-cell(a point) and gives us a point. 
+    \end{Def}
+    \begin{axiom}\textbf{Axioms of an Exterior Derivative}\\
+    An exterior derivative will be any function from k-forms to k+1-forms which satisfies:
+        \begin{enumerate}\itshape
+            \item If $f$ is a zero form, then $df$ is the differential of $f$.
+            \item The exterior derivative $\omega\mapsto d\omega$ is linear
+            \item The product rule for the exterior derivative is followed by the forms $$d(\omega_1\wedge\omega_2)=(d\omega_1)\wedge\omega_2+(-1)^k\omega_1\wedge(d\omega_2)$$ for $\omega_1,\omega_2\in \Omega$, where $\omega_1$ is a $k$ form and the other is an $\ell$ form
+            \item The exterior derivative of an exterior derivative is $d(d\omega)=0$.
+        \end{enumerate}
+    \end{axiom}
+    \begin{remark}
+            The wedge product between 0 forms is just real multiplication, and each $f_I$ in a differential form is also a 0-form as it is just a smooth function.
+        \end{remark}
+    \begin{prop}
+         Our proposed definition meets these axioms.
+    \end{prop}
+    The ideas/proofs for each axiom is the following.
+    \begin{enumerate}
+        \item The first axiom is just from the definition of $df$. It just ends up being the gradient of the function.
+        \item This is going to be trivial from the proof about mapping from k-forms to k+1-forms: The construction of $g_J$ will allow us to easily relate these functions linearly, as all the partials are linear with respect to the functions. \begin{note}
+            This is why I perused past the first step in that proof: having $g_J$ defined allows us to skip the tiresome linearity proof.
+        \end{note}
+        \item The product rule has 2 parts to it: the actual proof and what happens when you switch the $\ell$ and $k$ form. For the first part, the following computational proof works.\begin{proof}
+            We use the linearity of $d$ and the wedge product's distributivity to simply this proof heavily. We can write each term in the summation $\sum f_Idx_I$ as its own form $f_Idx_I$ (where all all other indexes just are the 0 function) and then add them up to get the final result for the full form. So without loss of generality we can just let our forms be $\omega_1=f_Idx_I$ and $\omega_2=f_Jdx_J$.
+
+            Therefore, we have $\omega_1\wedge\omega_2=f_I\cdot g_J dx_{(I,J)}$. We can eliminate the trivial cases of $I$ and $J$ having repitions and it going to $0$, but due to our weird levels of formality there is an issue with the ordering of $K=(I,J)$. We do not have a good reason for sorting in ascending order but to "keep it neat", but fortunately all definitions work anyways, so $d(\omega_1\wedge\omega_2)=d(f_I\cdot g_J)dx_{(I,J)}$. 
+
+            We also see that $f_I\wedge g_I=f_I\cdot g_I$ is just a function ie a 0-form, so by the first axiom we differentiate it normally and get $d(f_Ig_J)= f_Idg_J+g_Jdf_I$. Putting all this together: \begin{align*}
+                d(\omega_1\wedge\omega_2) &=d(f_I\wedge g_J)\wedge dx_{(I,J)}\\
+                &=(g_J\wedge df_I+f_I\wedge dg_J)\wedge dx_I\wedge dx_J\\
+                &=g_J\wedge dx_J\wedge df_I\wedge dx_I+g_J\wedge dx_J\wedge df_I\wedge dx_I\\
+                &=d(\omega_1)\wedge\omega_2+ d(\omega_2)\wedge\omega_1
+            \end{align*} 
+        Again, we end up with this rather elegant proof simply because we abuse the linearity and distributivity of these operations. 
+        \end{proof}
+        \begin{note}
+            There are a lot techniques used in this proof not explicitly mentioned in class. Firstly, treating each individual part of the sum as its own differential form. Based on what we are doing, this could be a powerful tool. More than that keeping track of the indexing is important, as well as recognizing all our differential forms as sums of 0 forms multiplies by k-forms.
+        \end{note}
+        \item The final axiom is best understood through remark \ref{visualisation}. The boundary of a boundary is 0. For this proof we mainly focus on swapping our $dx_Idx_J$.\begin{proof}
+            Consider an $\omega=f_Idx_I$. We use the same linearity trick here. Life's just easier that way. Then our definition gives us $$d\omega=\left(\pd{f_I}{x_1}dx_1+...+\pd{f_I}{x_n}dx_n\right)\wedge dx_I=\sum_{i\in [n]}\left(\pd{f_I}{x_i}dx_i\wedge dx_I\right)$$
+
+            So each $i$ has its own k+1 multi index, and we can just take \begin{align*}
+                d(d\omega)&=\sum_{i\in [n]}d\left(\pd{f_I}{x_i}dx_i\wedge dx_I\right)\\
+                &=\sum_{i\in [n]}\sum_{j\in [n]}\left(\pd{f_I}{x_i\partial x_j}dx_j\wedge dx_i\right)\wedge dx_I
+            \end{align*}
+            You can just consider $\pd{f_I}{x_i\partial x_j}=\pd{f_I}{x_j\partial x_i}$, $dx_i\wedge dx_j=-dx_i\wedge dx_j$, and $dx_i\wedge dx_i=0$ to see each terms pairs up with a negative of equal magnitude or is just 0.
+
+            By linearity of $d$, this then just applies to all $\omega$ no matter whether its a sum or not.
+        \end{proof}
+    \end{enumerate}
+    \begin{note}
+        This is technically the main part of why we do differential forms: the generalised stokes theorem relates the exterior derivative with the original form.
+    \end{note}
+    Now we get to some new topics. What if we have a k-form in $\bbR^m$ and we want it to be in $\bbR^n$. However, we start with a new property of the determinant.\begin{theorem}
+        \textbf{Cauchy Binet Formula}\\
+        Let us consider a $k\times n$ matrix $A$ where $A_{i\in [n]}$ is a column of $k$ length and an $n\times k$ matrix $B$ where $B_{i\in [n]}$ is a row of $k$ length. Let $I$ be a $k$ multi index of $[n]$ where if $k>n$, it does not exist and $\det(A_I)$ is the determinant of columns from this index, and $\det(B_I)$ defined analagously. Then $AB$ is a $k\times k$ matrix with the following equation to calculate its determinant. $$\det(AB)=\sum_I\det(A_I)\cdot\det(B_I)=\sum_I\det(A_I\cdot B_I)$$
+        \begin{remark}
+            This is pretty powerful tool for determinants, it literally gives us a way to look at a sum of matrices based on $k$ multi indexes of $n$. When we evaluate any k-form, we literally are considering this, and this gives us a neat way to sum all our determinants together. We work with non-linear functions, so we need a way to neaten up summations. Its a non-trivial proof so I am not including it.
+        \end{remark}
+    \end{theorem} 
+    Now we get to the actual way of considering the same form in different spaces.
+    \begin{Def}
+        \textbf{Pullback}\\
+        If we consider a $C^1$ everywhere function $T$ from $\bbR^n\to \bbR^m$, we can create a function $T^*: \Omega^k(\bbR^m) \to\Omega^k(\bbR^n)$ from k-forms $\omega$ in $\bbR^m$ to corresponding k-forms in $\bbR^n$, denoted $T^*\omega$, called the \textbf{pullback} such that for a k-cell $\phi$ in $\bbR^n$ we have a $\textbf{duality equation}$ $$\int_\phi T^*\omega=\int_{T\circ \phi}\omega \quad\textit{or equivalently}\quad T^*\omega(\phi)=\omega(T\circ\phi)$$ 
+        \begin{note}
+            The textbook has a really stupid way of doing this with defining a \textit{pushforward} which is useless. $\silvestre$ did it a little better, but as usual rigor was \emoji{skull}\emoji{skull}\emoji{skull}. However, both have the same horrendous notation of $T$ as the function is needlessly confusing with a matrix, and when doing manifolds people use $\phi$ which is a million times more clear. Unfortunately, the point of this is to get me into $\silvestre$'s mode of thought, so I am using that same notation\emoji{nauseated-face}\emoji{nauseated-face}\emoji{nauseated-face}\emoji{nauseated-face}. I do like the textbooks method of defining a function and showing its properties more though.
+        \end{note}
+    \end{Def}
+    \begin{notation}
+        \textbf{Pullback}\\
+        I will be calling the function $T^*$ the pullback, as well as denoting $T^*\omega=T^*(\omega)$ and calling it the pullback as well. 
+    \end{notation}
+    \begin{propdef}
+        \textbf{Pullback function}\\
+        Let $T:\bbR^n\to \bbR^m$ be $C^\infty$, $y_i$ be the basis of $\bbR^m$, $x_i$ be the basis of $\bbR^n$, $I$ is a k-multi index of $m$, $J$ is a k-multi index of $n$, for $\omega\in \Omega^k(\bbR^m)$ where $\omega=\sum f_Idy_I$, then $$T^*(\omega)=T^*\omega=\sum_J\left(\sum_I \left(f_I\circ T\cdot\det\left[\pd{T_I}{x_J}\right]\right)\right)dx_J$$
+        \begin{notation}
+            $\silvestre$ takes $\partial T_I=\partial y_I$ since we are fixing $T$ and just looking at its components in the direction $y_I$. In a manner of speaking, our $\bbR^m$ is actually just the image of $T$. However I find this stupid and I don't like it since it eliminates the dependence of the function on $T$ a lot. We also have just the equivalent summation that $\silvestre$ gave in class, which I also dont like because the pimary summation looks like $I$, when it should be $J$. $$T^*\omega= \sum_If_I\circ T\left(\sum_J\det\left[\pd{T_I}{x_J}\right]dx_J\right).$$
+        \end{notation}
+    \end{propdef}
+    \begin{prop}
+        We want to verify a few things about this definition. \begin{enumerate}
+            \item It maps k-forms in $\bbR^m$ to k-forms in $\bbR^n$.
+            \item It meets the \textbf{duality equation} and therefore the definition.
+            \item It is linear interms of $\omega$, that is $T^*(a\omega+\omega')=aT^*(\omega)+T^*\omega'$
+            \item It preserves wedge products, that is $T^*(\omega\wedge\omega')=T(\omega)\wedge T(\omega')$
+            \item It commutes with the exterior derivative, that is $d(T^*\omega)=T^*(d\omega)$
+        \end{enumerate}
+    \end{prop}
+    For the first and second parts, I find it better to prove it through the derivation but $\silvestre$ gave it to us through a proposed definition and said "plug this in and you get equality". Let us take a k-form in $\bbR^n$ and write it as $T^*\omega=\sum g_Jdx_J$. What does this $g_j$ look like if it meets the \textit{duality equation}? \begin{proof}
+        Take the k-form in $\bbR^m$ as $\omega=\sum f_Idy_I$, take a k-cell $\phi:[0,1]^k\to \bbR^n$, then $T\circ \phi$ is also a k-cell in $\bbR^m$. The evaluations are \begin{align*}
+        \omega(T\phi)&=\sum_I\int_{[0,1]^k} f_I(T\circ\phi(u))\cdot\det \left[\pd{(T\circ\phi)_I}{u}\right]du\\
+        T^*\omega(\phi)&=\sum_J\int_{[0,1]^k} g_J(\phi(u)) \cdot\det\left[\pd{\phi_J}{u}\right]du
+        \end{align*}
+        So lets do some operations to rewrite $\omega(T\phi)$ in the form of the other equation. Lets start by looking at the determinant in this function. Its pretty clear that the matrix is just $D(T_I\circ \phi)_u$, and using the chain rule we then get \begin{align*}
+            \left[\pd{(T\circ\phi)_I}{u}\right]&=\left[\pd{T_I\circ\phi}{u}\right]\\&=(DT_I)_{\phi(u)}D\phi_u\\
+            &=\begin{bmatrix}
+                \pd{T_{i_1}}{x_1}&\cdots\text{n columns}\cdots&\pd{T_{i_1}}{x_n}\\
+                \vdots&&\vdots\\
+                \pd{T_{i_k}}{x_1}&\cdots\text{n columns}\cdots&\pd{T_{i_k}}{x_n}
+            \end{bmatrix}\cdot
+            \begin{bmatrix}
+                \pd{\phi_1}{u_1}&\cdots&\pd{\phi_1}{u_k}\\\vdots&&\vdots\\
+                \text{n rows}&&\text{n rows}\\
+                \vdots&&\vdots\\
+                \pd{\phi_n}{u_1}&\cdots&\pd{\phi_n}{u_k}
+            \end{bmatrix}
+        \end{align*}
+        This is a $k\times n$ matrix multiplied by a $n\times k$ matrix, we luckily have the beatiful Binet-Cauchy formula to simplify its determinant. If $J$ is a k-multi index of $[n]$, then $$\det\left[\pd{(T\circ\phi)_I}{u}\right]=\sum_J\left(\det\left[\pd{T_I}{x_J}\right]\cdot\det\left[\pd{\phi_J}{u}\right]\right).$$
+
+        That looks suspiciously familiar. Lets now attack the main evaluation equation.\begin{align*}
+            \omega(T\phi)&=\sum_I\int_{[0,1]^k} f_I(T\circ\phi(u))\cdot\det \left[\pd{(T\circ\phi)_I}{u}\right]du\\
+            &=\sum_I\int_{[0,1]^k} f_I\circ T(\phi(u))\cdot\sum_J\left(\det\left[\pd{T_I}{x_J}\right]\cdot\det\left[\pd{\phi_J}{u}\right]\right)du\\
+            &=\sum_J\int_{[0,1]^k}\left(\sum_I f_I\circ T(\phi(u))\cdot \det\left[\pd{T_I}{x_J}\right]\right)\cdot \det\left[\pd{\phi_J}{u}\right]du
+        \end{align*}
+        This makes $g_J=\sum(\det\left[\pd{T_I}{x_J}\right]\cdot f_I\circ T)$, which meets the proposed definition perfectly.
+    \end{proof}
+    We can also see that because of my rewriting of the definition to create some $g_J$ for $T^*\omega$, we get linearity of the pullback for free as $g_J$ is linear with respect to $\omega$, so then so is $T^*$. 
+
+    Before we begin with the wedge product, we can establish a lemma to help us rewrite our $g_j$.\begin{lemma}
+        For a form $\omega=fdy_I$ then its pull back $T^*\omega=(f\circ T)dT_{i_1}\wedge...\wedge dT_{i_k}$.
+        \begin{note}
+            This is what $\silvestre$ was creating in class with the "classification of the determinant" that he did at the very end and I did not understand for shit.
+        \end{note}
+    \end{lemma}
+    \begin{proof}
+        We can see $dT_{i_p}$ is just a 1-form in $\bbR^n$ that is $dT_{i_p}=\sum_{j\in[n]}\pd{T_{i_p}}{x_j}dx_j$, so $$dT_{i_1}\wedge...\wedge dT_{i_k}=\sum_{j_{i_p}\in[n]}\pd{T_{i_1}}{x_{j_1}}\cdots\pd{T_{i_k}}{x_{j_k}}dx_{j_1}\wedge...\wedge dx_{j_k}$$
+        Now if we sorted them into ascending indexes $J$, this would just be the determinant of $\left[\pd{T_I}{x_J}\right]$, so $$(f_I\circ T)dT_{i_1}\wedge...\wedge dT_{i_k}=\sum_J(f_I\circ T)\det\left[\pd{T_I}{x_J}\right]dx_J.$$
+        This is just what we have derived already. Since the pullback is linear, this just applies to everything.
+    \end{proof}
+
+    The regular linearity and wedge product distributivity allows an approach to the wedge product linearity making our lives easier, so the following proof is enough.\begin{proof}
+        Take $\omega=fdy_I$ as a k-form and $\omega'=gdy_J$ as a $\ell$-form, then $\omega\wedge\omega'=fgdy_{(I,J)}$, so $$T^*(\omega\wedge\omega')=f(T)\cdot g(T)dT_I\wedge dT_J=f(T)dT_I\wedge g(T)dT_J=T^*\omega\wedge T^*\omega'$$
+        That's it. Its one line.
+    \end{proof}
+
+    Now the final property, which is that it commutes with the exterior derivative.\begin{proof}
+        Let $\omega=fdy_I$. Then from the definition we get $d\omega=\sum_{j\in [n]}(\pd{f}{y_j}\wedge dy_j)\wedge dy_I$, so based on our previous property and the lemma $$T^*(d\omega)=\sum_{j\in [n]}\left(\pd{f\circ T}{x_j}\right)\wedge dT_j\wedge dT_I$$ The change in partials is just composition with $T$.
+
+        Now based on our lemma, $T^*\omega=(f_I\circ T)\wedge dT_I$, so we can use the product rule for the exterior derivative to get $$d((f_I\circ T)\wedge dT_I)=(f\circ T)\wedge d(dT_I)+d(f\circ T)\wedge dT_I$$ We know that $d(dT_I)=0$, so this simplifies the first part(second exterior derivative of a 0 form) and $f\circ T$ is a 0 form in $\bbR^n$, so we can calculate its  $$d(f\circ T)=\sum_{j\in [n]}\left(\pd{f\circ T}{x_j}\cdot\pd{T}{x_j}\wedge dx_j\right)\wedge dT_I$$
+    \end{proof}
+    \newpage
+    \section{Differential Forms Formally - 11/30}
+    We started by saying a differential form is a sum of some function of $x$ with a multi index ie $\omega =\sum f_I(x)dx_I$, and we had our method of integrating $\int_\phi\omega=\sum \int_{[0,1]^k}f_I(\phi(u))\det\left[\pd{\phi_I}{u}\right]$. 
+
+    A double donut cannot be parametrised by a single k-cell, so we glue them together.
+
+    Lets examine some items:\begin{nondef}
+        $\det\left[\pd{\phi_I}{u}\right]$ is linear on $\pd{\phi}{u_1},...,\pd{\phi}{u_k}$. So this is a multilinear form: an alternating one. If you swap any pair, it changes sign.
+    \end{nondef}
+    \begin{Def}[Multilinear forms]
+        We say for $V=\bbR^n$ the function $g:V^k\to \bbR$ is multilinear if $g(v_1,...,v_k)$ is linear wrt to each $v_i\in V$. 
+
+        We say $g$ is \textbf{alternate} if $g(v_1,...,v_{i},...,v_j,...,v_k)=-g(v_1,...,v_{j},...,v_i,...,v_k)$. 
+        
+        \begin{remark}
+            Therefore, if 2 vectors are the same, swapping them makes them equal to their additive inverse and therefore the value is $0$.
+        \end{remark}
+
+        For a permutation $\pi$, the $\sgn \pi$ is something that for every pair swap reverses sign. So $g(v_{\pi_1},...,v_{\pi_k})=(\sgn \pi)\cdot g(v_1,...,v_k)$
+    \end{Def}
+    \begin{Def}[Differential form]
+        A k-differential form in $\bbR^n$ is a function from $\bbR^n$ to the space of alternate multilinear k-forms. 
+
+        \begin{remark}
+            Starting from the this definition, our $\omega(\phi(u))$ is a multilinear function, taking the values $\pd{\phi}{u_1},...,\pd{\phi}{u_k}$, and we integrate over this function.
+        \end{remark}
+    \end{Def}
+
+    Now we will consider why all differential forms can be written as our primitive definition, and why all items taking our primite definition are correct. To do this, consider the vector space of forms(addition and scalar multiplication is obviously defined), and what is its basis?
+
+    For $v\in V=\bbR^n$, then $v=x_1e_1+...+x_ne_n$. If $\omega$ is a 1 tensor(corresponds to a one form at a point), then $\omega(v)=\sum x_i\omega(e_i)$, ie we only need to consider how it maps basis elements. 
+
+    For a 2 tensor, let $v_i=\sum x^i_je_j$, then $$\omega(v_1,v_2)=\omega(x_1^1e_1+...+x^1_ne_n, x_1^2e_1+...+x^2_ne_n)=\sum_{ij}x_i^1x_j^2\omega(e_i,e_j).$$ In general a k-tensor, $$w(v_1,...,v_k)=\sum_{i_k\in [n]}x^1_{i_1}\cdot ...\cdot x^k_{i_k}\omega(e_{i_1}\cdot ...\cdot e_{i_k})$$
+
+    \begin{notation}
+        $a_I=\omega(e_{i_k}, ..., e_{i_k})$
+    \end{notation}
+    \begin{theorem}[Alternating forms]
+        For a k-tensor, if my form is, for strictly increasing multi indexes $I$ and all possible permutation $\pi$:  $$w(v^1,...,v^k)=\sum_Ia_I\left(\sum_{\pi}\sgn(\pi)\cdot v^1_{i_{\pi(1)}}\cdot ...\cdot v^1_{i_{\pi(k)}}\right)$$ then it is alternating.
+        \begin{remark}
+            This summation is just the determinant. Not including the proof because fuck you. This is spivaks $Alt(T)$ 
+        \end{remark}
+    \end{theorem}
+
+    Now for the basis, think about it. There are only $\binom{n}{k}$ ways to create $a_I$ which are the basis elements, and then our coefficient is just the determinant. 
+
+    So $\omega$ is a function to the space of k-alternating tensors, and $\omega(x)\in \Lambda^k(\bbR^n)$, and we integrate over $\omega(x)(v_1,...,v_k)\in \bbR$. Now, if I take a k-differential form, its always going to be some function $\omega=\sum f_Idx_I$, where $dx_I$ is just our basis. When we have our $\phi$, then our $v_1,...,v_k=\pd{\phi}{u_I}$, 
+
+    \begin{Def}[Pullback]
+        With a function $T:\bbR^n\to\bbR^m$, then for some k-form $\omega$ in $\bbR^n$, the pullback is $T^*\omega$ such that $$\int_\phi T^*\omega=\int_{T\circ \phi}\omega$$ 
+    \end{Def}
+    What does this look like? What form meets $\int_\phi T^*\omega=\int_{T\circ \phi}\omega$?
+
+    Well $$\int_{T\circ \phi}\omega=\int_{[0,1]^k}\omega(T(\phi(u)))\left[\pd{T\circ \phi}{u_I}\right]=\int_{[0,1]^k}\omega(T(\phi(u)))\left[DT_{\phi(u)}\cdot\pd{\phi}{u_I}\right]$$
+
+    \begin{eg}[An example of the pullback]
+        A function $f:\bbR^m\to \bbR$ is a 0-form, and let $T:\bbR^n\to \bbR^m$. Then $T^*\omega= f\circ T$ ie just composition. 
+    \end{eg}
+
+    Now lets do the wedge product. The tensor product between a k-form $\omega$ and an $\ell$-form $\mu$ gives us a multilinear form, but even if both are alternating the tensor product is not necessarily alternating. Instead, we force it to be alternating:\begin{Def}[Wedge Product]
+        $\omega\wedge \mu(x)(v_1,...,v_k)=\frac{1}{(k+\ell)!}\sum \sgn(\pi) \omega(x)(v_{\pi_1},...,v_{\pi_k})
+        \cdot \mu(x)(v_{\pi_1},...,v_{\pi_k})$
+        \begin{remark}
+            This is just Spivaks definition.
+        \end{remark}
+    \end{Def} 
+
+    For the exterior derivative, the axiomatic approach works.\begin{theorem}
+        For a k-form $\omega$ in $\bbR^m$(basis $y_i$) and $T:\bbR^n\to \bbR^m$ with $x_i$ as the basis for $\bbR^n$ then $$T^*(d\omega)=d(T^*\omega)$$
+    \end{theorem}
+    \begin{proof}
+        Firstly, this is true for any 0-form by the chain rule. If $\omega=f(y)$, then let $y=Tx$ and $d\omega(y)(v)=Df_y(v)$ so \textcolor{red}{look at image}. Conclusion: $T^*(df)=d(T^*f)$
+
+        It is also true if $\omega=df$, as both sides become 0. Now finally we apply the product rule and engage it beautifully $$\omega=\sum f_I(y)dy_I=\sum f_I\wedge dy_{i_1}\wedge...\wedge dy_{i_k}.$$
+
+        Then \begin{align}
+            T^*(d\omega)&=T^*\left(\sum df_I(y)\wedge dy_I\right)\\
+            &=\sum T^*(df_I)\wedge T^*(dy_{i_1})\wedge T^*(dy_{i_2})\wedge...\wedge T^*(dy_{i_k})
+        \end{align}
+        Now $y_i$ is a function from $\bbR^n\to\bbR$. 
+    \end{proof}
+
+    \section{Stokes}
+    \begin{theorem}[Divergence Theorem]
+        We have $F:\bbR^n\to \bbR^n$ which is a vector field, then for a smooth shape $\Omega$, we have $$\int_\Omega \divg F\, dV=\int_{\partial\Omega} F\cdot n\, dA$$
+        \begin{remark}
+            We have proved this on a k-cube.
+        \end{remark}
+    \end{theorem}
+    \begin{notation}
+        $d\hat{x_i}$ means all indexes except $i$.
+    \end{notation}
+    Over here, we can define an n-1 form based on $F\cdot n$ which is $$\omega=\sum^n_{i=1}F_i(x)(-1)^{n+1}d\hat{x_i}$$, so this can operate on $\partial \Omega$. Then $$d\omega=\sum_i\left(\pd{F_i}{x_i}\right)dx_1$$
+
+    So we can see that this is just a version of \begin{theorem}[Generalised Stokes]
+        $$\int_\Omega d\omega=\int_{\partial\Omega}\omega$$
+    \end{theorem}
+
+    First lets start with a new definition \begin{Def}
+        [k-chain]
+        For $i\in [n]$, if $\phi_i$ are k-cells, then $\sum_ia_i\phi_i$.\begin{remark}
+            Is disjoint ok? Yes: It ends up with a weird shape but its still fine.
+        \end{remark}
+    \end{Def}
+    Now we can consider what the boundary of a k-cell or k-chain will be.
+    \newpage
+    \begin{Def}
+        [Boundary of a k-chain]
+        Let $\phi$ be a k-cell, and $i^{j,r}(u):[0,1]^{k-1}\to [0,1]^k$ defined as $$i^{j,r}(u_1,...,u_{k-1})=(u,...,u_{j-1},r,u_j,...,u_{k-1}).$$ Then for any k-cell $$\partial\phi=\sum^k_{j=1}(-1)^{j-1}\left(\phi\circ i^{j,1}-\phi\circ i^{j,0}\right)$$
+        \begin{remark}
+            This works for k-chains if orientation is correct: the boundary will join and we get a good k-chain with a good boundary. For something like the mobius strip, we cannot use a k-chain as it has no orientation
+        \end{remark}
+    \end{Def}
+    \subsection{Proof for generalised Stokes}
+    Let $C$ be a k-chain, and $\omega$ be a be a k-1 form. Then $C=\sum a_i\phi_i$, and we can just prove this for a single cell $\phi$ since everything is nice and linear. We can also see that \begin{align*}
+        &\int_\phi dw=\int_{\partial\phi}\omega\\
+        \iff &\int_{[0,1]^k} \phi^*(dw)=\int_{\partial[0,1]^k}\phi^*\omega\\
+        \iff &\int_{[0,1]^k} d(\phi^*w)=\int_{\partial[0,1]^k}\phi^*\omega
+    \end{align*}
+
+    This is just divergence theorem for a k-cube
+
+    We can now see that the curl theorem is just a corollary of this. 
+    \begin{cor}
+        [Curl "Theorem"] For a vector field $F$ in $\bbR^3$ for a 2-D surface $S$, then $$\int_{\partial S}F\cdot \tau=\int_S\curl F ds$$
+        \begin{remark}
+            To quote the undisputed goat $\silvestre$ "this is all we care about Curl, dont try and understand it. Physicists will lie to you and tell you something about rotation ignore them theyre making it up."
+        \end{remark}
+    \end{cor}
+    \subsection{Brouwer Fixed Point Theorem in Full generality}\begin{theorem}[Brouwer Fixed Point Theorem]
+        For a continuous function $f:B\to B$ where $B$ is the closed $n$ dimensional ball in $\bbR^n$. Then there is a fixed point $p\in B$, that is $f(p)=p$.
+    \end{theorem}
+    \begin{note}
+        We can first see that we can just take $f$ as smooth, as if it is continuous we can approximate it with a polynomial and that is smooth. 
+    \end{note}
+    \begin{proof}
+        Assume towards contradiction there is no fixed point, we can construct $R:B\to \partial B$ suchthat $R|_{\partial B}$ is the identity. Let $\omega$ be an n-1 form, then 
+        \begin{align*}
+            \int_{\partial B}\omega&=\int_{\partial B_1}R^*\omega
+        \end{align*}
+    \end{proof}
+    \begin{Def}[Homotopic curves]
+    Let $\Omega\subset\bbR^n$ be open and let $\gamma_0,\gamma_1:[0,1]\to\Omega$ be curves with $\gamma_0(0)=\gamma_1(0)$ and $\gamma_0(1)=\gamma_1(1)$. They are \textbf{homotopic in $\Omega$} if there is a smooth 2-cell $\varphi:[0,1]^2\to\Omega$ such that
+    \begin{enumerate}[label=(\alph*)]
+        \item $\varphi(0,s)=\gamma_0(0)=\gamma_1(0)$ for all $s\in[0,1]$,
+        \item $\varphi(1,s)=\gamma_0(1)=\gamma_1(1)$ for all $s\in[0,1]$,
+        \item $\varphi(t,0)=\gamma_0(t)$ and $\varphi(t,1)=\gamma_1(t)$ for all $t\in[0,1]$.
+    \end{enumerate}
+\end{Def}
+\begin{prop}
+    Let $\omega$ be a 1-form on $\Omega$ with $d\omega=0$, and let $\gamma_0$ and $\gamma_1$ be homotopic in $\Omega$. Then $\displaystyle\int_{\gamma_0}\omega=\int_{\gamma_1}\omega$.
+\end{prop}
+\end{document}

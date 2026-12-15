@@ -1,0 +1,263 @@
+\documentclass[12pt]{article}
+\usepackage{mystyle}
+
+\begin{document}
+
+\pagestyle{plain}
+
+
+\begin{center}
+{\large Honors Analysis HW6} \\ 
+\vspace{.2in}  
+Aditya Vikram Sanghi\\
+\end{center}
+
+\bigskip \bigskip
+\begin{enumerate}
+    \setcounter{enumi}{1}
+    \item
+    {\itshape Let $\cL$ be the vector space of continuous linear transformations from a normed space $V$ to a normed space $W$. Show that the operator norm makes $\cL$ a normed space.\par}
+    \medskip
+     \begin{proof}
+        Let $V,W$ be normed spaces, and let $\cL(V,W)$ be the space of linear maps $T:V\to W$ with finite operator norm $$\norm{T}=\sup\left\{\frac{|Tv|_W}{|v|_V}:v\neq0\right\}.$$ Directly from the definition, $|Tv|_W\leq\norm{T}\,|v|_V$ for all $v\in V$. We verify the three properties of a norm.
+
+        \emph{Positive definiteness.} Each quotient $\frac{|Tv|_W}{|v|_V}$ is nonnegative, so $\norm{T}\geq0$. If $T=0$, then every quotient is $0$, so $\norm{T}=0$. Conversely, if $\norm{T}=0$, then $|Tv|_W=0$ for every $v\neq0$, so $Tv=0$ for every $v\neq0$. As $T0=0$, we get $T=0$.
+
+        \emph{Homogeneity.} For $\lambda\in\bbR$, \begin{align*}
+            \norm{\lambda T}&=\sup\left\{\frac{|\lambda Tv|_W}{|v|_V}:v\neq0\right\}=\sup\left\{|\lambda|\frac{|Tv|_W}{|v|_V}:v\neq0\right\}\\
+            &=|\lambda|\sup\left\{\frac{|Tv|_W}{|v|_V}:v\neq0\right\}=|\lambda|\norm{T}.
+        \end{align*}
+
+        \emph{Triangle inequality.} Let $T_1,T_2\in\cL(V,W)$ and $v\neq0$. By the triangle inequality in $W$, $$|(T_1+T_2)v|_W\leq|T_1v|_W+|T_2v|_W\leq\left(\norm{T_1}+\norm{T_2}\right)|v|_V.$$ Dividing by $|v|_V$ and taking the supremum over $v\neq0$ gives $\norm{T_1+T_2}\leq\norm{T_1}+\norm{T_2}$. 
+    \end{proof}
+    \newpage
+    \setcounter{enumi}{3}
+    \item
+    {\itshape The \textbf{conorm} of a linear transformation $T:\bbR^n\to\bbR^m$ is $$m(T)=\inf\left\{\frac{|Tv|}{|v|}:v\neq0\right\}.$$ It is the \textbf{minimum stretch} that $T$ imparts to vectors in $\bbR^n$. Let $U$ be the unit ball in $\bbR^n$.\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Show that the norm and conorm of $T$ are the radii of the smallest ball that contains $TU$ and, when $n=m$, the largest ball contained in $TU$.
+        \item If $T$ is an isomorphism prove that $m(T)=\norm{T^{-1}}^{-1}$.
+        \item If $m=n$, $T=I+S$, and $\norm{S}<1$ prove that $m(T)>0$. [Hint: The inequality $|u+v|\geq|u|-|v|$ is useful because it implies $|Tu|\geq|u|-|Su|$.] How can you infer that $T$ is an isomorphism?
+        \item If the norm and conorm of $T$ are equal, what can you say about $T$?
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            Balls are centered at the origin, $U=\{u\in\bbR^n:|u|\leq1\}$ is the closed unit ball, and $S=\{u\in\bbR^n:|u|=1\}$ is the unit sphere, which is compact. By linearity, $\frac{|Tv|}{|v|}=\left|T\frac{v}{|v|}\right|$ for $v\neq0$, so $$\norm{T}=\sup_{u\in S}|Tu|,\qquad m(T)=\inf_{u\in S}|Tu|.$$ The function $u\mapsto|Tu|$ is continuous on $S$, so both are attained: there exist $u_0,u_1\in S$ with $|Tu_0|=\norm{T}$ and $|Tu_1|=m(T)$.
+
+            \emph{The norm.} For $u\in U$ we have $|Tu|\leq\norm{T}|u|\leq\norm{T}$, so $TU\subset\overline{B_{\norm{T}}}$. As $u_0\in U$ and $|Tu_0|=\norm{T}$, no closed ball of radius smaller than $\norm{T}$ contains $TU$. So $\norm{T}$ is the radius of the smallest ball containing $TU$.
+
+            \emph{The conorm.} Now assume $n=m$, so $T:\bbR^n\to\bbR^n$. We first need a lemma.
+            \begin{lemma}
+                $m(T)=0$ if and only if $T$ is not an isomorphism.
+            \end{lemma}
+            \begin{proof}
+                If $m(T)=0$, then $|Tu_1|=0$ for the unit vector $u_1$, so $\ker(T)\neq0$ and $T$ is not injective, hence not an isomorphism. Conversely, if $T$ is not an isomorphism, then as $n=m$ it is not injective, so there is a $v\neq0$ with $Tv=0$, and $m(T)\leq\frac{|Tv|}{|v|}=0$.
+            \end{proof}
+            Suppose $m(T)=0$. Then $T$ is not an isomorphism, so $T(\bbR^n)$ is a proper subspace of $\bbR^n$. Any closed ball of radius $r>0$ contains a vector outside of this subspace, so it is not contained in $TU$. Hence the largest ball contained in $TU$ is the degenerate ball $\{0\}$ of radius $0=m(T)$.
+
+            Suppose $m(T)>0$. Then $T$ is an isomorphism. We first show that $\overline{B_{m(T)}}\subset TU$. Let $w\in\bbR^n$ with $|w|\leq m(T)$. As $T$ is surjective, $w=Tv$ for some $v$. Then $m(T)|v|\leq|Tv|=|w|\leq m(T)$, so $|v|\leq1$, and $w\in TU$. Now let $\eta>0$, and let $w=\left(m(T)+\eta\right)\frac{Tu_1}{|Tu_1|}$, which lies in $\overline{B_{m(T)+\eta}}$. As $|Tu_1|=m(T)$, $$w=T\left(\frac{m(T)+\eta}{m(T)}u_1\right),$$ and by injectivity this is the only preimage of $w$. Its norm is $\frac{m(T)+\eta}{m(T)}>1$, so $w\notin TU$. Therefore $\overline{B_{m(T)+\eta}}\not\subset TU$ for every $\eta>0$, and $m(T)$ is the radius of the largest ball contained in $TU$.
+        \end{proof}
+        \item \begin{proof}
+            Let $T$ be an isomorphism, so $T:\bbR^n\to\bbR^n$ and $T^{-1}$ is linear.
+
+            ($m(T)\geq\frac{1}{\norm{T^{-1}}}$.) Let $w\neq0$ and $u=Tw$. Then $|w|=|T^{-1}u|\leq\norm{T^{-1}}|u|$, so $$\frac{|Tw|}{|w|}=\frac{|u|}{|T^{-1}u|}\geq\frac{1}{\norm{T^{-1}}}.$$ Taking the infimum over $w\neq0$ gives $m(T)\geq\frac{1}{\norm{T^{-1}}}$.
+
+            ($m(T)\leq\frac{1}{\norm{T^{-1}}}$.) By compactness of the unit sphere there is a unit vector $u_0$ with $|T^{-1}u_0|=\norm{T^{-1}}$. Let $w_0=T^{-1}u_0\neq0$. Then $$m(T)\leq\frac{|Tw_0|}{|w_0|}=\frac{|u_0|}{|T^{-1}u_0|}=\frac{1}{\norm{T^{-1}}}.$$ Therefore $m(T)=\norm{T^{-1}}^{-1}$.
+        \end{proof}
+        \item \begin{proof}
+            For any $u\in\bbR^n$, using $|a+b|\geq|a|-|b|$, $$|Tu|=|u+Su|\geq|u|-|Su|\geq\left(1-\norm{S}\right)|u|.$$ Hence $\frac{|Tu|}{|u|}\geq1-\norm{S}$ for all $u\neq0$, and $m(T)\geq1-\norm{S}>0$. By the lemma in part (a), $m(T)>0$ means $T$ is an isomorphism. (Directly: $m(T)>0$ gives $\ker(T)=0$, and an injective linear map $\bbR^n\to\bbR^n$ is an isomorphism.)
+        \end{proof}
+        \item \begin{proof}
+            Let $c=m(T)=\norm{T}$. For every $v\neq0$ we have $m(T)\leq\frac{|Tv|}{|v|}\leq\norm{T}$, so $|Tv|=c|v|$ for all $v\in\bbR^n$. This means $T$ scales every vector by the same factor $c$. We describe such $T$.
+
+            If $n>m$, then $T$ has a nonzero kernel, so $m(T)=0$ and $c=0$, which means $T=0$. In general, if $c=0$ then $T=0$.
+
+            Suppose $c>0$. By the polarization identity $\langle x,y\rangle=\frac14\left(|x+y|^2-|x-y|^2\right)$ and linearity of $T$, $$\langle Tv,Tw\rangle=\frac14\left(|T(v+w)|^2-|T(v-w)|^2\right)=\frac{c^2}{4}\left(|v+w|^2-|v-w|^2\right)=c^2\langle v,w\rangle.$$ In particular, the columns $Te_1,\dots,Te_n$ of $T$ are pairwise orthogonal vectors of length $c$, and $T^{T}T=c^2I$. So $T=c\cdot Q$ where $Q=T/c$ preserves lengths and dot products: $T$ is $c$ times an isometry (for $n=m$, $Q$ is an orthogonal matrix). Conversely, any such $T$ has $|Tv|=c|v|$ and so $m(T)=\norm{T}=c$.
+        \end{proof}
+    \end{enumerate}
+    \newpage
+    \setcounter{enumi}{7}
+    \item
+    {\itshape Let $|\ |=|\ |_{C^0}$ be the supremum norm on $C^0$ as in the previous exercise. Define an integral transformation $T:C^0\to C^0$ by $$T:f\mapsto\int_0^xf(t)\,dt.$$\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Show that $T$ is linear, continuous, and find its norm.
+        \item Let $f_n(t)=\cos(nt)$, $n=1,2,\dots$. What is $T(f_n)$?
+        \item Is the set of functions $K=\{f_n:n\in\bbN\}$ closed? Bounded? Compact?
+        \item Is $T(K)$ compact? How about its closure?
+    \end{enumerate}
+    \medskip
+     Throughout, $C^0=C^0([0,1],\bbR)$ with the supremum norm $\norm{f}=\max_{x\in[0,1]}|f(x)|$, and $(Tf)(x)=\int_0^xf(t)\,dt$.
+    \begin{enumerate}
+        \item \begin{proof}
+            For $f\in C^0$, the function $Tf$ is differentiable with $(Tf)'=f$ by the Fundamental Theorem of Calculus, so $Tf$ is continuous and $T$ maps $C^0$ to $C^0$.
+
+            \emph{Linearity.} For $f,g\in C^0$, $\lambda\in\bbR$ and $x\in[0,1]$, linearity of the integral gives $$\lambda (Tf)(x)+(Tg)(x)=\int_0^x\left(\lambda f(t)+g(t)\right)dt=T(\lambda f+g)(x).$$ Taking $\lambda=1$ gives additivity, and taking $g=0$ gives homogeneity.
+
+            \emph{The norm.} For $f\in C^0$ and $x\in[0,1]$, $$|(Tf)(x)|=\left|\int_0^xf(t)\,dt\right|\leq\int_0^x|f(t)|\,dt\leq\int_0^1|f(t)|\,dt\leq\norm{f},$$ where the second inequality holds as $|f|\geq0$, and the third as $|f(t)|\leq\norm{f}$ for all $t$. Taking the supremum over $x$ gives $\norm{Tf}\leq\norm{f}$, so $\norm{T}\leq1$. In particular, $T$ has finite operator norm, so it is continuous by Theorem 2 of Chapter 5. For $f(t)=1$ we have $(Tf)(x)=x$, so $\norm{Tf}=1=\norm{f}$ and $\norm{T}\geq1$. Therefore $\norm{T}=1$.
+        \end{proof}
+        \item \begin{proof}
+            For $f_n(t)=\cos(nt)$, $$(Tf_n)(x)=\int_0^x\cos(nt)\,dt=\frac{\sin(nx)}{n}.$$
+        \end{proof}
+        \item \begin{proof}
+            Let $K=\{f_n:n\in\bbN\}$. We show that $K$ is bounded and closed, but not compact.
+
+            \emph{Bounded.} $\norm{f_n}=1$ for all $n$, since $|\cos(nt)|\leq1$ with $f_n(0)=1$.
+
+            \emph{Closed.} Let $(g_k)$ be a sequence in $K$ converging uniformly to a function $g$, and write $g_k=f_{n_k}$. The limit $g$ is continuous, as a uniform limit of continuous functions. If some index $N$ satisfies $n_k=N$ for infinitely many $k$, then $g=f_N\in K$. Otherwise every value occurs only finitely often among the $n_k$, so $n_k\to\infty$. We show that this is impossible.
+
+            First, $g\equiv1$ on $[0,1]$. Since $|g|\leq1$, suppose $g(t_0)<1$ for some $t_0$. By continuity there exist $a<b$ in $[0,1]$ and $c<1$ with $g\leq c$ on $[a,b]$. For $k$ large we have $\frac{2\pi}{n_k}<b-a$, so some point $t=\frac{2\pi j}{n_k}$ lies in $[a,b]$, and there $g_k(t)=1$ and so $|g_k(t)-g(t)|\geq1-c$. This contradicts uniform convergence for large $k$, so $g\equiv1$.
+
+            Next, for $k$ large we have $n_k\geq4$, so $t_k=\frac{\pi}{n_k}\in[0,1]$ and $g_k(t_k)=\cos(\pi)=-1$, so $|g_k(t_k)-g(t_k)|=2$ for all large $k$. This contradicts uniform convergence. Therefore the second case cannot occur, and $g\in K$.
+
+            \emph{Not compact.} The argument above shows that a subsequence of $(f_n)$, whose indices tend to infinity, cannot converge uniformly to a continuous function, so $(f_n)$ has no uniformly convergent subsequence and $K$ is not compact. This agrees with the Arzel\`a--Ascoli Theorem: $K$ is closed and bounded but not equicontinuous. Indeed, for $\epsilon=\frac12$ and any $\delta>0$, choose $n>\frac{\pi}{\delta}$ and $x=\frac{\pi}{n}$. Then $|x-0|<\delta$ but $|f_n(x)-f_n(0)|=2>\epsilon$.
+        \end{proof}
+        \item \begin{proof}
+            We write $K=\{f_n\}$ as in part (c), so $TK=\left\{\frac{\sin(nx)}{n}:n\in\bbN\right\}$.
+
+            \emph{$TK$ is not compact.} We have $\norm{Tf_n}\leq\frac1n\to0$, so $Tf_n\to0$ uniformly. But $0\notin TK$, as each $Tf_n$ is not the zero function. So $TK$ is not closed, and therefore not compact.
+
+            \emph{The closure is $\overline{TK}=TK\cup\{0\}$.} Let $(h_k)$ be a sequence in $TK$, and write $h_k=Tf_{n_k}$. If some index occurs infinitely often, a subsequence is constant and the limit lies in $TK$. Otherwise $n_k\to\infty$, and $\norm{h_k}\leq\frac{1}{n_k}\to0$, so $h_k\to0$. Hence every limit point of $TK$ lies in $TK\cup\{0\}$, and $0$ is a limit point.
+
+            \emph{$\overline{TK}$ is compact.} It is closed, as a closure. It is bounded, as $\norm{Tf}\leq\norm{f}\leq1$ for $f\in K$ by part (a), and $\norm{0}=0$. It is equicontinuous: $\left(Tf_n\right)'(x)=\cos(nx)$ has $|\cos(nx)|\leq1$, so by the Mean Value Theorem $|Tf_n(x)-Tf_n(y)|\leq|x-y|$ for all $n$. Given $\epsilon>0$, the choice $\delta=\epsilon$ works for every $Tf_n$ at once, and also for the zero function. By the Arzel\`a--Ascoli Theorem, $\overline{TK}$ is compact.
+        \end{proof}
+    \end{enumerate}
+    \newpage
+    \setcounter{enumi}{14}
+    \item
+    {\itshape Show that both partial derivatives of the function $$f(x,y)=\begin{cases}\dfrac{xy}{x^2+y^2}&\text{if }(x,y)\neq(0,0)\\[2mm] 0&\text{if }(x,y)=(0,0)\end{cases}$$ exist at the origin but the function is not differentiable there.\par}
+    \medskip
+     \begin{proof}
+        Let $f(x,y)=\frac{xy}{x^2+y^2}$ for $(x,y)\neq(0,0)$ and $f(0,0)=0$. Since $f(x,0)=0$ for all $x$ and $f(0,y)=0$ for all $y$, both partial derivatives at the origin exist and equal $0$.
+
+        We show that $f$ is not differentiable at the origin $0=(0,0)$. Suppose it is. Then the entries of $(Df)_0$ are the partial derivatives, so $(Df)_0=\begin{bmatrix}0&0\end{bmatrix}$, and the remainder is $R(v)=f(0+v)-f(0)-(Df)_0v=f(v)$. By the definition of the derivative, $\frac{R(v)}{|v|}\to0$ as $v\to0$. Let $v=(x,y)$, so $|v|=\sqrt{x^2+y^2}$ and $$\frac{f(v)}{|v|}=\frac{xy}{(x^2+y^2)^{3/2}}.$$ Along the path $v=(x,\sqrt3x)$ with $x>0$, we have $|v|=2x$ and $xy=\sqrt3x^2$, so $$\frac{f(v)}{|v|}=\frac{\sqrt3x^2}{8x^3}=\frac{\sqrt3}{8x}\to\infty\quad\text{as }x\to0^+,$$ even though $|v|=2x\to0$. This contradicts $\frac{R(v)}{|v|}\to0$, so $f$ is not differentiable at the origin.
+    \end{proof}
+    \newpage
+    \setcounter{enumi}{16}
+    \item
+    {\itshape Let $f:U\to\bbR^m$ be differentiable, $[p,q]\subset U\subset\bbR^n$, and ask whether the direct generalization of the one-dimensional Mean Value Theorem is true: Does there exist a point $\theta\in[p,q]$ such that $$f(q)-f(p)=(Df)_\theta(q-p)?\qquad(28)$$\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Take $n=1$, $m=2$, and examine the function $$f(t)=(\cos t,\sin t)$$ for $\pi\leq t\leq2\pi$. Take $p=\pi$ and $q=2\pi$. Show that there is no $\theta\in[p,q]$ which satisfies (28).
+        \item Assume that the set of derivatives $$\{(Df)_x\in\cL(\bbR^n,\bbR^m):x\in[p,q]\}$$ is convex. Prove there exists $\theta\in[p,q]$ which satisfies (28). [Hint: Google ``support plane.'']
+        \item How does (b) imply the one-dimensional Mean Value Theorem?
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            Let $f(t)=(\cos t,\sin t)$ on $[\pi,2\pi]$, with $p=\pi$ and $q=2\pi$, so $n=1$ and $m=2$. Then $f(q)-f(p)=(1,0)-(-1,0)=(2,0)$, and $(Df)_\theta=\begin{bmatrix}-\sin\theta\\\cos\theta\end{bmatrix}$, so $(Df)_\theta(q-p)=\pi\left(-\sin\theta,\cos\theta\right)$. Suppose $\theta\in[\pi,2\pi]$ satisfies $f(q)-f(p)=(Df)_\theta(q-p)$. Comparing the second components gives $\cos\theta=0$, so $\sin\theta=\pm1$. Comparing the first components gives $-\pi\sin\theta=2$, so $|\sin\theta|=\frac{2}{\pi}\neq1$. This is a contradiction, so no such $\theta$ exists.
+        \end{proof}
+        \item \begin{proof}
+            We use the Hyperplane Separation Theorem without proof. \emph{If $A,B\subset\bbR^m$ are disjoint, nonempty and convex, then there exist a nonzero $\lambda\in\bbR^m$ and a $c\in\bbR$ such that $\langle a,\lambda\rangle\geq c$ and $\langle b,\lambda\rangle\leq c$ for all $a\in A$ and $b\in B$.}
+
+            \emph{Reduction to a path.} Let $h(t)=p+t(q-p)$ and $g(t)=f(h(t))$. Since $[p,q]\subset U$ and $U$ is open, $g$ is defined and differentiable on an open interval containing $[0,1]$, and by the Chain Rule $g'(t)=(Df)_{h(t)}(q-p)$. Let $\Delta=g(1)-g(0)=f(q)-f(p)$. It suffices to find a $t\in(0,1)$ with $g'(t)=\Delta$, since then $\theta=h(t)\in[p,q]$ satisfies $f(q)-f(p)=(Df)_\theta(q-p)$.
+
+            Let $S=\{(Df)_x(q-p):x\in[p,q]\}\subset\bbR^m$. Evaluation at $q-p$ is a linear map $\cL(\bbR^n,\bbR^m)\to\bbR^m$, and the linear image of a convex set is convex, so $S$ is convex by hypothesis. Also $g'(t)\in S$ for all $t\in(0,1)$. So it suffices to prove the following claim.
+
+            \textbf{Claim.} Let $m\geq1$, let $S\subset\bbR^m$ be convex, and let $g:[0,1]\to\bbR^m$ be continuous, differentiable on $(0,1)$, with $g'(t)\in S$ for all $t\in(0,1)$. Then $g(1)-g(0)\in S$.
+
+            \emph{Proof of the claim.} We induct on $m$. For $m=1$, the one dimensional Mean Value Theorem gives a $t\in(0,1)$ with $g(1)-g(0)=g'(t)\in S$.
+
+            Let $m\geq2$ and assume the claim in dimension $m-1$. Let $\Delta=g(1)-g(0)$ and suppose, towards a contradiction, that $\Delta\notin S$. Then $S$ and $\{\Delta\}$ are disjoint nonempty convex sets, so by the Hyperplane Separation Theorem there is a nonzero $\lambda\in\bbR^m$ such that $$\langle s,\lambda\rangle\geq\langle\Delta,\lambda\rangle\quad\text{for all }s\in S.$$ Define the real valued function $$\varphi(t)=\langle\lambda,g(t)\rangle-t\langle\lambda,\Delta\rangle,\qquad t\in[0,1].$$ Then $\varphi(0)=\langle\lambda,g(0)\rangle$ and $\varphi(1)=\langle\lambda,g(1)\rangle-\langle\lambda,\Delta\rangle=\langle\lambda,g(0)\rangle$, so $\varphi(0)=\varphi(1)$. Moreover, for $t\in(0,1)$, $$\varphi'(t)=\langle\lambda,g'(t)\rangle-\langle\lambda,\Delta\rangle\geq0,$$ as $g'(t)\in S$. By the Mean Value Theorem, $\varphi$ is nondecreasing, and as $\varphi(0)=\varphi(1)$, it is constant on $[0,1]$. Hence $\varphi'(t)=0$, that is, $$\langle\lambda,g'(t)\rangle=\langle\lambda,\Delta\rangle\quad\text{for all }t\in(0,1).$$ Let $H=\{x\in\bbR^m:\langle\lambda,x\rangle=\langle\lambda,\Delta\rangle\}$. Then $g'(t)\in S\cap H$ for all $t\in(0,1)$, and $\Delta\in H$.
+
+            We now reduce to dimension $m-1$. Let $V=\{v\in\bbR^m:\langle\lambda,v\rangle=0\}$, an $(m-1)$-dimensional subspace, and fix a linear isomorphism $L:V\to\bbR^{m-1}$ (by choosing a basis). Let $\psi(t)=g(t)-g(0)-t\Delta$. Then $\langle\lambda,\psi(t)\rangle=\varphi(t)-\varphi(0)=0$, so $\psi(t)\in V$ for all $t\in[0,1]$, and $\psi'(t)=g'(t)-\Delta\in V$ for $t\in(0,1)$, since $g'(t),\Delta\in H$. Define $k=L\circ\psi:[0,1]\to\bbR^{m-1}$, which is continuous, differentiable on $(0,1)$, and $k'(t)=L(g'(t)-\Delta)\in S'$, where $$S'=\{L(s-\Delta):s\in S\cap H\}.$$ This is well defined, since $s-\Delta\in V$ for $s\in H$, and $S'$ is convex, as the image of the convex set $S\cap H$ under an affine map. By the inductive hypothesis, $k(1)-k(0)\in S'$. But $\psi(0)=0$ and $\psi(1)=g(1)-g(0)-\Delta=0$, so $k(1)-k(0)=0$. Thus $0=L(s-\Delta)$ for some $s\in S\cap H$, and as $L$ is injective, $s=\Delta$. So $\Delta\in S$, which is a contradiction. This proves the claim.
+
+            By the claim, $f(q)-f(p)=g(1)-g(0)\in S$, so there exists a $\theta\in[p,q]$ with $f(q)-f(p)=(Df)_\theta(q-p)$.
+        \end{proof}
+        \item \begin{proof}
+            Let $f:[p,q]\to\bbR$ be differentiable ($n=m=1$). By Darboux's Theorem (Theorem 8 of Chapter 3), $f'$ has the intermediate value property, so $\{f'(x):x\in[p,q]\}$ is an interval, and in particular convex. The derivative $(Df)_x$ is multiplication by $f'(x)$, so the set of derivatives in $\cL(\bbR,\bbR)\cong\bbR$ is convex. By part (b), there exists a $\theta\in[p,q]$ with $f(q)-f(p)=f'(\theta)(q-p)$, which is the one dimensional Mean Value Theorem.
+        \end{proof}
+    \end{enumerate}
+    \newpage
+    \setcounter{enumi}{17}
+    \item
+    {\itshape The \textbf{directional derivative} of $f:U\to\bbR^m$ at $p\in U$ in the direction $u$ is the limit, if it exists, $$\nabla_pf(u)=\lim_{t\to0}\frac{f(p+tu)-f(p)}{t}.$$ (Often one requires that $|u|=1$.)\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item If $f$ is differentiable at $p$, why is it obvious that the directional derivative exists in each direction $u$?
+        \item Show that the function $f:\bbR^2\to\bbR$ defined by $$f(x,y)=\begin{cases}\dfrac{x^3y}{x^4+y^2}&\text{if }(x,y)\neq(0,0)\\[2mm]0&\text{if }(x,y)=(0,0)\end{cases}$$ has $\nabla_{(0,0)}f(u)=0$ for all $u$ but is not differentiable at $(0,0)$.
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item \begin{proof}
+            Suppose $f$ is differentiable at $p$ and let $u\in\bbR^n$. If $u=0$, then the difference quotient is $0$, so $\nabla_pf(0)=0=(Df)_p(0)$. Otherwise, $f(p+tu)=f(p)+(Df)_p(tu)+R(tu)$ with $\frac{R(v)}{|v|}\to0$ as $v\to0$, so for $t\neq0$, $$\frac{f(p+tu)-f(p)}{t}=(Df)_p(u)+\frac{R(tu)}{t},\qquad\left|\frac{R(tu)}{t}\right|=|u|\frac{|R(tu)|}{|tu|}\to0.$$ Hence the limit exists and $\nabla_pf(u)=(Df)_p(u)$, which is the Jacobian matrix applied to $u$. In particular the directional derivative exists in every direction.
+        \end{proof}
+        \item \begin{proof}
+            Let $f(x,y)=\frac{x^3y}{x^4+y^2}$ for $(x,y)\neq(0,0)$ and $f(0,0)=0$, and let $p=(0,0)$.
+
+            \emph{All directional derivatives at $0$ vanish.} Let $u=(x,y)\neq(0,0)$. For $t\neq0$, $$\frac{f(p+tu)-f(p)}{t}=\frac{(tx)^3(ty)}{t\left((tx)^4+(ty)^2\right)}=\frac{tx^3y}{t^2x^4+y^2}.$$ If $y=0$, this is $0$ for all $t\neq0$. If $y\neq0$, the denominator tends to $y^2\neq0$ and the numerator tends to $0$ as $t\to0$, so the quotient tends to $0$. So $\nabla_0f(u)=0$ for all $u$ (and trivially for $u=0$).
+
+            \emph{$f$ is not differentiable at $0$.} Suppose it is. Then by part (a), $(Df)_0(u)=\nabla_0f(u)=0$ for all $u$, so $(Df)_0=0$ and the remainder is $R(v)=f(v)$. Along $v=(x,x^2)$ with $x>0$, $f(v)=\frac{x^5}{2x^4}=\frac x2$ and $|v|=x\sqrt{1+x^2}$, so $$\frac{R(v)}{|v|}=\frac{1}{2\sqrt{1+x^2}}\to\frac12\neq0\quad\text{as }x\to0^+,$$ which contradicts $\frac{R(v)}{|v|}\to0$. So $f$ is not differentiable at $0$, although all directional derivatives exist there.
+        \end{proof}
+    \end{enumerate}
+    \newpage
+    \setcounter{enumi}{19}
+    \item
+    {\itshape Assume that $U$ is a connected open subset of $\bbR^n$ and $f:U\to\bbR^m$ is differentiable everywhere on $U$. If $(Df)_p=0$ for all $p\in U$, show that $f$ is constant.\par}
+    \medskip
+     \begin{proof}
+        Let $U\subset\bbR^n$ be open and connected, let $f:U\to\bbR^m$ be differentiable with $(Df)_x=0$ for all $x\in U$, and fix $x_0\in U$. Let $A=\{x\in U:f(x)=f(x_0)\}$. Then $x_0\in A$, so $A\neq\emptyset$.
+
+        $A$ is closed in $U$: $f$ is differentiable, hence continuous, and $A=f^{-1}(\{f(x_0)\})$ is the preimage of a closed set.
+
+        $A$ is open: let $z\in A$. As $U$ is open, there is an $r>0$ with $B_r(z)\subset U$. For $w\in B_r(z)$, the segment $[z,w]$ lies in the convex set $B_r(z)\subset U$, and $\norm{(Df)_x}=0$ on it, so by the Mean Value Theorem (Theorem 11 of Chapter 5), $|f(w)-f(z)|\leq0$. Hence $f(w)=f(z)=f(x_0)$, so $B_r(z)\subset A$.
+
+        So $A$ is a nonempty clopen subset of the connected set $U$, and therefore $A=U$. That is, $f$ is constant.
+    \end{proof}
+    \newpage
+    \setcounter{enumi}{21}
+    \item
+    {\itshape If $Y$ is a metric space and $f:[a,b]\times Y\to\bbR$ is continuous, show that $$F(y)=\int_a^bf(x,y)\,dx$$ is continuous.\par}
+    \medskip
+     \begin{proof}
+        Let $a<b$ (the case $a=b$ is trivial). For each $y\in Y$, the function $x\mapsto f(x,y)$ is continuous on $[a,b]$, hence integrable, so $F(y)=\int_a^bf(x,y)\,dx$ is defined. We use the metric $d((x,y),(x',y'))=|x-x'|+d_Y(y,y')$ on $[a,b]\times Y$.
+
+        Fix $y_0\in Y$ and $\epsilon>0$, and let $\epsilon'=\frac{\epsilon}{b-a}$. We first find a $\delta>0$ such that for all $y\in Y$ with $d_Y(y,y_0)<\delta$ and all $x\in[a,b]$, $$|f(x,y)-f(x,y_0)|<\epsilon'.$$
+
+        For each $x_0\in[a,b]$, as $f$ is continuous at $(x_0,y_0)$, there exists a $\delta_{x_0}>0$ such that $d((x,y),(x_0,y_0))<\delta_{x_0}$ implies $|f(x,y)-f(x_0,y_0)|<0.125\epsilon'$. If $x\in[a,b]$ with $|x-x_0|<0.4\delta_{x_0}$ and $y\in Y$ with $d_Y(y,y_0)<0.5\delta_{x_0}$, then $d((x,y),(x_0,y_0))<0.9\delta_{x_0}<\delta_{x_0}$. So for all such $x$ and $y$ we have $|f(x,y)-f(x_0,y_0)|<0.125\epsilon'$, which we call the closeness property of $x_0$.
+
+        The intervals $\left(x_0-0.4\delta_{x_0},x_0+0.4\delta_{x_0}\right)$, $x_0\in[a,b]$, form an open cover of the compact set $[a,b]$, so there is a finite subcover with centers $x_1,\dots,x_r$. Let $$\delta=0.1\min\{\delta_{x_1},\dots,\delta_{x_r}\}>0.$$
+
+        Let $y\in Y$ with $d_Y(y,y_0)<\delta$, and let $x\in[a,b]$. Choose $x_0\in\{x_1,\dots,x_r\}$ with $|x-x_0|<0.4\delta_{x_0}$. Since $d_Y(y,y_0)<\delta\leq0.1\delta_{x_0}<0.5\delta_{x_0}$, the closeness property of $x_0$ applies to each of the points $(x_0,y)$, $(x,y_0)$ and $(x,y)$, which gives $$|f(x_0,y)-f(x_0,y_0)|<0.125\epsilon',\quad|f(x,y_0)-f(x_0,y_0)|<0.125\epsilon',\quad|f(x,y)-f(x_0,y_0)|<0.125\epsilon'.$$ By the triangle inequality, $$|f(x,y)-f(x_0,y)|\leq|f(x,y)-f(x_0,y_0)|+|f(x_0,y_0)-f(x_0,y)|<0.25\epsilon'.$$ Therefore, \begin{align*}
+            |f(x,y_0)-f(x,y)|&\leq|f(x,y_0)-f(x_0,y_0)|+|f(x_0,y_0)-f(x_0,y)|+|f(x_0,y)-f(x,y)|\\
+            &<0.125\epsilon'+0.125\epsilon'+0.25\epsilon'=0.5\epsilon'<\epsilon'.
+        \end{align*}
+        As $\delta$ does not depend on $x$, this holds for all $x\in[a,b]$ whenever $d_Y(y,y_0)<\delta$. Hence for such $y$, $$|F(y)-F(y_0)|=\left|\int_a^b\left(f(x,y)-f(x,y_0)\right)dx\right|\leq\int_a^b|f(x,y)-f(x,y_0)|\,dx\leq0.5\epsilon'(b-a)<\epsilon.$$ So $F$ is continuous at $y_0$, and as $y_0$ was arbitrary, $F$ is continuous.
+    \end{proof}
+    \newpage
+    \setcounter{enumi}{29}
+    \item
+    {\itshape Consider the equation $$xe^y+ye^x=0.\qquad(29)$$\par}
+    \begin{enumerate}[(a)]
+    \itshape
+        \item Observe that there is no way to write down an explicit solution $y=y(x)$ of (29) in a neighborhood of the point $(x_0,y_0)=(0,0)$.
+        \item Why, nevertheless, does there exist a $C^\infty$ solution $y=y(x)$ of (29) near $(0,0)$?
+        \item What is its derivative at $x=0$?
+        \item What is its second derivative at $x=0$?
+        \item What does this tell you about the graph of the solution?
+        \item Do you see the point of the Implicit Function Theorem better?
+    \end{enumerate}
+    \medskip
+     \begin{enumerate}
+        \item The equation $xe^y+ye^x=0$ cannot be solved for $y$ in terms of $x$ using elementary functions, since $y$ appears both as a factor and inside an exponential. Hence there is no explicit formula for a solution $y=y(x)$ near $(0,0)$.
+        \item \begin{proof}
+            Let $f:\bbR^2\to\bbR$ be $f(x,y)=xe^y+ye^x$. It is $C^\infty$, as it is built from sums and products of $C^\infty$ functions, and $f(0,0)=0$. Its derivative is $$(Df)_{(x,y)}=\begin{bmatrix}ye^x+e^y&e^x+xe^y\end{bmatrix}=\begin{bmatrix}A(x,y)&B(x,y)\end{bmatrix},$$ where $A=\frac{\partial f}{\partial x}$ and $B=\frac{\partial f}{\partial y}$. At $(0,0)$, $A=1$ and $B=1$. The $1\times1$ matrix $B(0,0)=[1]$ is invertible, so by the Implicit Function Theorem (Theorem 22 of Chapter 5) there exist an open set $U\subset\bbR$ containing $0$ and a function $g:U\to\bbR$ with $g(0)=0$ and $f(x,g(x))=0$ for all $x\in U$. As $f$ is $C^\infty$, $g$ is $C^\infty$.
+        \end{proof}
+        \item \begin{proof}
+            By the Implicit Function Theorem, $(Dg)_x=-B^{-1}A$, evaluated at $(x,g(x))$, so $$g'(x)=-\frac{g(x)e^x+e^{g(x)}}{e^x+xe^{g(x)}}.$$ As $g(0)=0$, $g'(0)=-\frac{0+1}{1+0}=-1$.
+        \end{proof}
+        \item \begin{proof}
+            Differentiating the formula for $g'(x)$ with the quotient rule, writing $N=ge^x+e^g$ and $D=e^x+xe^g$ (so $g'=-N/D$), gives \begin{align*}
+                g''(x)&=-\frac{N'D-ND'}{D^2},\\
+                N'&=g'e^x+ge^x+g'e^g,\\
+                D'&=e^x+e^g+xg'e^g.
+            \end{align*}
+            At $x=0$ we have $g=0$, $g'=-1$, $N=1$, $D=1$, $N'=-1+0-1=-2$ and $D'=1+1+0=2$, so $$g''(0)=-\left((-2)(1)-(1)(2)\right)=4.$$
+        \end{proof}
+        \item The solution $g$ has $g'(0)=-1<0$ and $g''(0)=4>0$. Since $g'$ and $g''$ are continuous, $g$ is decreasing and concave up on a neighborhood of $0$. The tangent line at the origin is $y=-x$, and near the origin the graph lies above this line. So, although there is no explicit formula, we know the local shape of the curve $xe^y+ye^x=0$ near the origin.
+        \item The Implicit Function Theorem shows that a smooth solution $y=g(x)$ exists near $(0,0)$ and allows us to compute its derivatives at the origin, even though no explicit formula for it is available.
+    \end{enumerate}
+\end{enumerate}
+\end{document}
