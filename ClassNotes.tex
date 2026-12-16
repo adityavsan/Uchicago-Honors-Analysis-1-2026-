@@ -350,8 +350,7 @@ This is the theorem from the start: compactness gives the min and max, connected
     ATC disconnected, then pick a point in each of the sets and a path $\gamma$ between them, the image $\gamma([0,1])$ would be disconnected, but it is the continuous image of a connected set. So we can show $X$ is not path connected.
 \end{proof}
 The opposite is not necessarily true.
-\begin{eg}
-    \textbf{Topologist's sine curve}\\
+\begin{eg}[Topologist's sine curve]
     $$X=(\{0\}\times[-1,1])\cup\left\{\left(x,\sin\tfrac1x\right):x>0\right\}.$$ This cannot be disconnected as the limit points of the $\sin$ part are in $\{0\}\times[-1,1]$, however there is no path between the sets as they are disjoint (the curve oscillates infinitely fast as you approach $0$).
 \end{eg}
 \begin{prop}
@@ -662,6 +661,9 @@ So the mass accumulates around the origin.
 \end{eg}
 \newpage
 \section{The Inverse and Implicit Function Theorems 11/2 and 11/4}
+\begin{remark}
+    Over here, I might have skipped class for a week(its a 10:30am which is a problem when you wake up at 8am but like scrolling reels for 2 hours after you wake up). Now for a good treatement of this, \textbf{Spivak's Calculus on Manifolds} has one, or Rudin. One thing to keep track off is gradients vs directional derivatives. Silvestre did a great job in using the same notation for both. 
+\end{remark}
 \begin{theorem}[Implicit Function Theorem, rough version]
     Take $f:\bbR^n\times\bbR^m\to\bbR^m$, writing points as $(x,y)$ with $x\in\bbR^n$, $y\in\bbR^m$. Near a point $f(x_0,y_0)=z_0$, if $f\in C^1$ (and $\pd fy$ is invertible), there exists a function $g:\bbR^n\to\bbR^m$ such that $g(x)=y$ iff $f(x,y)=z_0$ near $(x_0,y_0)$.
 \end{theorem}
@@ -677,7 +679,8 @@ So the mass accumulates around the origin.
     \textbf{Inverse $\Rightarrow$ implicit.} Let $f:\bbR^n\times\bbR^m\to\bbR^m$ as in the implicit function theorem. It goes from dimension $n+m$ to $m$, so we need to enlarge the dimension first: let $$\tilde f(x,y)=(x,f(x,y)),$$ so $\tilde f:\bbR^{n+m}\to\bbR^{n+m}$ and $\tilde f(x_0,y_0)=(x_0,0)$. As a block matrix $$D\tilde f(x_0,y_0)=\begin{bmatrix}I&0\\\pd fx&\pd fy\end{bmatrix},$$ which has determinant $\det\pd fy\neq0$, so $D\tilde f$ is invertible. Applying the inverse function theorem, $(x,y)=\tilde g(x,z)$ near $(x_0,0)$, and we can just set $z=0$ and let $y$ be the second part of $\tilde g(x,0)$.
 \end{proof}
 \begin{note}
-    $$f(x,y)=\begin{pmatrix}f_1(x_1,x_2,\dots,x_n,y_1,\dots,y_m)\\f_2(x_1,x_2,\dots,x_n,y_1,\dots,y_m)\\\vdots\\f_m(x_1,x_2,\dots,x_n,y_1,\dots,y_m)\end{pmatrix}\qquad\text{then}\qquad\pd fy=\begin{pmatrix}\partial f_1/\partial y_1&\partial f_1/\partial y_2&\cdots&\partial f_1/\partial y_m\\\partial f_2/\partial y_1&\partial f_2/\partial y_2&\cdots&\partial f_2/\partial y_m\\\vdots&\vdots&&\vdots\\\partial f_m/\partial y_1&\partial f_m/\partial y_2&\cdots&\partial f_m/\partial y_m\end{pmatrix}$$ an $m\times m$ matrix. For a scalar $f:\bbR^n\to\bbR$, $$\nabla f(x)=\begin{pmatrix}\partial_1f(x)\\\vdots\\\partial_nf(x)\end{pmatrix}$$ is the gradient, $Df(x)$ is the derivative, and $Df(x)^\top=\nabla f(x)$.
+    For a function $f:\bbR^n\times\bbR^m\to\bbR^m$, we can write it as
+    $$f(x,y)=\begin{pmatrix}f_1(x_1,x_2,\dots,x_n,y_1,\dots,y_m)\\f_2(x_1,x_2,\dots,x_n,y_1,\dots,y_m)\\\vdots\\f_m(x_1,x_2,\dots,x_n,y_1,\dots,y_m)\end{pmatrix}\qquad$$ and we also say $$\qquad\pd fy=\begin{pmatrix}\partial f_1/\partial y_1&\partial f_1/\partial y_2&\cdots&\partial f_1/\partial y_m\\\partial f_2/\partial y_1&\partial f_2/\partial y_2&\cdots&\partial f_2/\partial y_m\\\vdots&\vdots&&\vdots\\\partial f_m/\partial y_1&\partial f_m/\partial y_2&\cdots&\partial f_m/\partial y_m\end{pmatrix}$$ is an an $m\times m$ matrix. For a scalar $f:\bbR^n\to\bbR$, $$\nabla f(x)=\begin{pmatrix}\partial_1f(x)\\\vdots\\\partial_nf(x)\end{pmatrix}$$ is the gradient, $Df(x)$ is the derivative, and $Df(x)^\top=\nabla f(x)$.
 \end{note}
 \begin{proof}[Proof of the inverse function theorem]
     Find $U\ni x_0$ such that $f$ is one-to-one. Let $A=Df(x_0)$, then $A^{-1}$ exists, and
@@ -941,6 +944,9 @@ $$\oint_{\partial S}F\cdot\tau\,ds=\int_S\curl F\cdot n\,dA .$$
 Yeah I have no idea what this means and Im hoping that differential forms will make it easy to understand.
 \newpage
 \section{Differential Forms Informally}
+\begin{remark}
+    This chapter was covered pretty badly by both Pugh and Silvestre. While silvestre did make up for it later, there was definetly a lot of weakness in his initial coverage. I recommend \textbf{Spivak's Calculus on Manifolds chapter 4}. It is what he recommends down the line, and it covers all the linear algebra.
+\end{remark}
 \begin{Def}
     A \textbf{k-multi index} in $\bbR^n$ is a tuple $I=(i_1,...,i_k)$, for $k\leq n$, where for all $p,q\in [k]$, if $p\neq q$ then $i_p\neq i_q$. They must be unique in the values they contain: ordering of the index $I$ being different does not make them unique (it will only change a sign, see below). To keep it simple, we can just make them all ascending order. If an index is allowed to repeat we get $dx_I=0$.
 \end{Def}
