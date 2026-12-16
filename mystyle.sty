@@ -71,9 +71,12 @@
   % verbose=silent: microtype's harmless "Unknown slot number" notices
   % about accented letters go to the .log only, not the Problems panel.
   \RequirePackage[verbose=silent]{microtype}
-  % Only the two tcolorbox libraries actually used ([most] loads ~15).
-  \RequirePackage[skins,breakable]{tcolorbox}
 \fi
+% Only the two tcolorbox libraries actually used ([most] loads ~15).
+% Loaded in draft mode too (cheap, since tikz-cd already loads TikZ) so
+% switching between modes never breaks the saved .aux files; draft mode
+% just doesn't wrap the environments in boxes.
+\RequirePackage[skins,breakable]{tcolorbox}
 \RequirePackage{hyperref}
 \hypersetup{hidelinks}
 
@@ -92,6 +95,13 @@
 \widowpenalty=9999           % no widows
 \setlist{itemsep=2pt, topsep=3pt}
 
+% subsections: centered and unnumbered (still listed in the table of
+% contents and PDF bookmarks). Subsubsections are unnumbered too.
+\setcounter{secnumdepth}{1}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\centering}}
+
 % ---------------------------------------------------------------------
 %  3. Numbering
 % ---------------------------------------------------------------------
@@ -104,7 +114,6 @@
 % ---------------------------------------------------------------------
 %  4. BOX SHAPE  --  edit once to restyle every box
 % ---------------------------------------------------------------------
-\ifmystyle@draft\else
 \tcbset{
   mybox/.style={
     enhanced, breakable,
@@ -114,7 +123,6 @@
     before skip=9pt, after skip=9pt
   }
 }
-\fi
 
 % ---------------------------------------------------------------------
 %  5. HOW TO MAKE AN ENVIRONMENT
@@ -233,7 +241,8 @@
 \newcommand{\topology}{\mathcal{T}}
 \newcommand{\basis}{\mathcal{B}}
 \newcommand{\dom}{\operatorname{dom}}
-\renewcommand{\phi}{\varphi}
+\let\straightphi\phi          % the original straight phi, if you need it
+\renewcommand{\phi}{\varphi}   % undo in one document with \let\phi\straightphi
 
 % homework header:  \hwheader{Course}{Assignment}{Name}
 \newcommand{\hwheader}[3]{%
@@ -244,7 +253,199 @@
   \bigskip\bigskip
 }
 
+% title block for notes:
+%   \notesheader{Title}{Author}{Description}
+% Title, a thin rule, the author, and the description in italics. Leave
+% the description empty, {}, to omit it. Also sets the PDF's title and
+% author metadata. Use it instead of \title/\author/\maketitle.
+\NewDocumentCommand{\notesheader}{m m +m}{%
+  \hypersetup{pdftitle={#1}, pdfauthor={#2}}%
+  \begingroup
+    \centering\setstretch{1}%
+    {\LARGE\bfseries #1\par}%
+    \vspace{0.6em}%
+    {\color{defColor}\rule{0.3\linewidth}{0.8pt}\par}%
+    \vspace{0.6em}%
+    {\large\scshape #2\par}%
+    \IfBlankF{#3}{%
+      \vspace{1.2em}%
+      \begin{minipage}{0.85\linewidth}\centering\itshape #3\end{minipage}\par}%
+  \endgroup
+  \vspace{1.8em}%
+}
+
 \providecommand{\x}{\times}
 \providecommand{\ar}{\rightarrow}
 \providecommand{\arr}{\longrightarrow}
+
+% ---------------------------------------------------------------------
+%  8. Compile only some sections (draft mode only)
+%
+%  In the preamble, after \usepackage[draft]{mystyle}, write
+%      \draftonly{3}        only Section 3 is typeset
+%      \draftonly{2,4}      Sections 2 and 4
+%      \draftonly{}         everything (same as leaving the line out)
+%  The numbers are the section numbers printed in the PDF. Anything before
+%  the first \section (title, intro) is always typeset. Outside draft mode
+%  \draftonly is ignored and the whole document is built.
+%
+%  Section, page, equation and box numbers, and \ref's to skipped sections,
+%  come from the last full (non-draft) compile, so do one of those first.
+%  While sections are being skipped LaTeX does not update its .aux file,
+%  so a \label you have only just added shows ?? until the next full
+%  compile.
+%
+%  How it works: every \section records all counter values in the .aux
+%  file. In a selective draft run, an unselected section is skipped line
+%  by line without being typeset, up to the next line that starts with
+%  \section (or \end{document}), and the saved counters are restored.
+%  So a \section that should end a skipped part must start its own line.
+%
+%  Section dates: \section{Hilbert Spaces}[January 12, 2027] prints the
+%  date in italics under the title (style: \mystyle@datestyle below).
+% ---------------------------------------------------------------------
+
+% -- 8a. record counters at every \section (all modes) ------------------
+\def\mystyle@setckpt#1{\global\@namedef{mystyle@cp@#1}}
+\def\mystyle@wckptelt#1{%
+  \immediate\write\@mainaux{\string\setcounter{#1}{\the\@nameuse{c@#1}}}}
+\def\mystyle@writeckpt{%
+  \if@filesw
+    \immediate\write\@mainaux{%
+      \string\mystyle@setckpt{\the\numexpr\c@section+1\relax}\@charlb}%
+    {\let\@elt\mystyle@wckptelt \cl@@ckpt}%
+    \immediate\write\@mainaux{\@charrb}%
+  \fi}
+
+% -- 8b. line-by-line skipping ------------------------------------------
+\ExplSyntaxOn
+\clist_new:N \g__mystyle_sel_clist
+\int_new:N   \g__mystyle_sec_int
+\bool_new:N  \l__mystyle_typeset_bool
+\str_const:Ne \c__mystyle_sec_str    { \c_backslash_str section }
+\str_const:Ne \c__mystyle_secstar_str { \c_backslash_str section* }
+\str_const:Ne \c__mystyle_enddoc_str
+  { \c_backslash_str end \c_left_brace_str document \c_right_brace_str }
+
+\cs_new_protected:Npn \__mystyle_restore:n #1
+  {
+    \cs_if_exist_use:cF { mystyle@cp@ \int_eval:n {#1} }
+      {
+        \PackageWarningNoLine { mystyle }
+          { No~saved~numbers~for~Section~\int_eval:n {#1};~
+            do~one~full~(non-draft)~compile~first }
+      }
+    \int_gset:Nn \c@section { #1 - 1 }
+  }
+
+% #1 = one source line, read with all special characters made harmless
+\cs_new_protected:Npn \__mystyle_test_line:n #1
+  {
+    \str_if_eq:eeTF { \str_range:nnn {#1} {1} {14} } { \c__mystyle_enddoc_str }
+      { \group_end: \end{document} }
+      {
+        \str_if_eq:eeTF { \str_range:nnn {#1} {1} {9} } { \c__mystyle_secstar_str }
+          { \mystyle@readline }
+          {
+            \bool_lazy_and:nnTF
+              { \str_if_eq_p:ee { \str_range:nnn {#1} {1} {8} } { \c__mystyle_sec_str } }
+              {
+                \bool_lazy_any_p:n
+                  {
+                    { \str_if_eq_p:ee { \str_item:nn {#1} {9} } { \c_left_brace_str } }
+                    { \str_if_eq_p:ee { \str_item:nn {#1} {9} } { [ } }
+                    { \str_if_eq_p:ee { \str_item:nn {#1} {9} } { ~ } }
+                    { \str_if_eq_p:ee { \str_item:nn {#1} {9} } { } }
+                  }
+              }
+              {
+                \int_gincr:N \g__mystyle_sec_int
+                \exp_args:NNe \clist_if_in:NnTF \g__mystyle_sel_clist
+                  { \int_use:N \g__mystyle_sec_int }
+                  {
+                    \__mystyle_restore:n { \g__mystyle_sec_int }
+                    \use:e
+                      {
+                        \exp_not:N \group_end:
+                        \exp_not:N \tex_scantokens:D { \exp_not:n {#1} }
+                      }
+                  }
+                  { \mystyle@readline }
+              }
+              { \mystyle@readline }
+          }
+      }
+  }
+\cs_new_eq:NN \mystyle@testline \__mystyle_test_line:n
+
+% \section is wrapped (in every mode) to
+%   - save the counters for \draftonly,
+%   - skip unselected sections in a selective draft run,
+%   - print an optional date under the title: \section{Topic}[Date]
+\NewDocumentCommand \mystyle@section { s o m }
+  {
+    \mystyle@writeckpt
+    \IfBooleanTF {#1}
+      { \mystyle@origsection * {#3} \mystyle@datecheck }
+      {
+        \int_gset:Nn \g__mystyle_sec_int { \c@section + 1 }
+        \bool_set_true:N \l__mystyle_typeset_bool
+        \clist_if_empty:NF \g__mystyle_sel_clist
+          {
+            \exp_args:NNe \clist_if_in:NnF \g__mystyle_sel_clist
+              { \int_use:N \g__mystyle_sec_int }
+              { \bool_set_false:N \l__mystyle_typeset_bool }
+          }
+        \bool_if:NTF \l__mystyle_typeset_bool
+          {
+            \IfValueTF {#2}
+              { \mystyle@origsection [#2] {#3} }
+              { \mystyle@origsection {#3} }
+            \mystyle@datecheck
+          }
+          { \mystyle@startskip }
+      }
+  }
+\AtBeginDocument
+  {
+    \NewCommandCopy \mystyle@origsection \section
+    \RenewCommandCopy \section \mystyle@section
+  }
+
+\NewDocumentCommand \draftonly { m }
+  {
+    \bool_if:nT { \legacy_if_p:n { mystyle@draft } }
+      {
+        \tl_if_blank:nF {#1}
+          {
+            \clist_gset:Nn \g__mystyle_sel_clist {#1}
+            \nofiles   % keep the numbers saved by the last full compile
+            \PackageInfo { mystyle } { Draft:~only~typesetting~Section(s)~#1 }
+          }
+      }
+  }
+\@onlypreamble \draftonly
+\ExplSyntaxOff
+
+% date line under a section title; restyle it here
+\newcommand{\mystyle@datestyle}{\normalsize\itshape\color{black!65}}
+\def\mystyle@datecheck{\@ifnextchar[\mystyle@printdate\relax}
+\def\mystyle@printdate[#1]{%
+  \nobreak\vspace{-1.2ex}%
+  {\noindent\mystyle@datestyle #1\par}%
+  \nobreak\vspace{0.6ex}%
+  \@afterindentfalse\@afterheading}
+
+\def\mystyle@startskip{%
+  \begingroup
+  \let\do\@makeother\dospecials
+  \catcode`\ =10 \catcode`\^^I=10
+  \catcode`\^^M=\active
+  \mystyle@gobblerest}
+\begingroup
+\catcode`\^^M=\active%
+\gdef\mystyle@gobblerest#1^^M{\mystyle@readline}%
+\gdef\mystyle@readline#1^^M{\mystyle@testline{#1}}%
+\endgroup
+
 \endinput

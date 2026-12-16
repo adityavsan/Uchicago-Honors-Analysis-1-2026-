@@ -3,18 +3,10 @@
 %test2 
 \newcommand{\silvestre}{\cS\sI\cL\cV\sE\cS\cT\cR\sE}
 
-\title{Math 20700 Autumn 2026}
-\author{Aditya Sanghi}
-\date{}
-
 \begin{document}
-\maketitle
-\vspace{-2em}
+\notesheader{Math 20700 Autumn 2026}{Aditya Sanghi}{These are a cross between my notes, pugh and some other notes. Not all of them were typed in LaTeX from the beginning, so Claude transcribed quite a bit.}
 
-\noindent
-These are a cross between my notes, pugh and some other notes. Not all of them were typed in LaTeX from the beginning, so Claude transcribed quite a bit.
-
-\section{The Real Numbers and \texorpdfstring{$\bbR^m$}{Rm} 9/29 and 9/30}
+\section{The Real Numbers and \texorpdfstring{$\bbR^m$}{Rm}}[9/29 and 9/30]
 \subsection{Dedekind cuts}
 \begin{Def}
     \textbf{Real numbers} are defined using Dedekind cuts (thank god not series). A \textbf{cut} $A|B$ is a pair of subsets of $\bbQ$ such that $A,B\neq\emptyset$, $A\cup B=\bbQ$, $A$ has no max, and $$B=\{b\in\bbQ\,|\,\forall a\in A,\ b>a\}.$$ $A$ is the cut, and $B$ is just whatever is left over (the rest of $\bbQ$), we will write $A|B$ as the pair. $\bbR$ is the set of all cuts.
@@ -123,7 +115,7 @@ The rationals are countable - Cantor's diagonal method gives a visualisation (li
 The proof for this is useless in $\bbR$, we will do it in a metric space (compactness and connectedness).
 \newpage
 
-\section{Metric Spaces 10/2 and 10/5}
+\section{Metric Spaces}[10/2 and 10/5]
 \begin{Def}
     A \textbf{metric space} $(M,d)$ is any set $M$ with a function $d:M\times M\to[0,\infty)$ which gives distance, such that
     \begin{itemize}
@@ -225,7 +217,7 @@ Cauchy sequence $\not\Rightarrow$ convergent.
 \end{Def}
 \newpage
 
-\section{Compactness 10/5 and 10/7}
+\section{Compactness}[10/5 and 10/7]
 \begin{Def}
     A set $A\subset M$ in a metric space $(M,d)$ is called \textbf{compact} if every sequence $(x_n)\subset A$ has a subsequence converging to a point in $A$.
 \end{Def}
@@ -303,7 +295,7 @@ Non $\bbR^n$ spaces can have sets which are closed and bounded but not compact:
 \end{proof}
 \newpage
 
-\section{Connectedness 10/7 and 10/9}
+\section{Connectedness}[10/7 and 10/9]
 \begin{Def}
     If $(M,d)$ is a metric space, it is \textbf{disconnected} if there exist $A,B\subset M$ such that $A\cup B=M$, $A\cap B=\emptyset$, $A,B\neq\emptyset$, and $A,B$ are open.
 
@@ -360,7 +352,7 @@ The opposite is not necessarily true.
     \end{remark}
 \end{prop}
 \newpage
-\section{Covering Compactness 10/9 to 10/14}
+\section{Covering Compactness}[10/9 to 10/14]
 \begin{Def}
     There are two definitions of compact:
     \begin{enumerate}
@@ -412,7 +404,7 @@ The opposite is not necessarily true.
 \end{proof}
 \newpage
 
-\section{Differentiation and Series 10/14 and 10/16}
+\section{Differentiation and Series}[10/14 and 10/16]
 \subsection{Taylor}
 \begin{Def}
     $C^k([a,b])=\{f:[a,b]\to\bbR:f\text{ has }k\text{ continuous derivatives}\}$. $C^\infty$ just has all derivatives.
@@ -491,7 +483,7 @@ The opposite is not necessarily true.
 For what values of $x$ does $f(x)$ converge? Root test: we need $\limsup|a_nx^n|^{1/n}<1$, so $$|x|<\frac{1}{\limsup_{n\to\infty}|a_n|^{1/n}}=\liminf_{n\to\infty}|a_n|^{-1/n}=R,$$ the \textbf{radius of convergence}. Therefore if $|x|<R$, the power series converges, and if $|x|>R$, the power series diverges (at $|x|=R$ who knows).
 \newpage
 
-\section{Function Spaces 10/16 to 10/21}
+\section{Function Spaces}[10/16 to 10/21]
 \subsection{Uniform convergence}
 \begin{Def}
     Let $(f_n:M\to N)$ be a sequence of functions.
@@ -608,7 +600,7 @@ Let $M=C([a,b],\bbR)$ with $\norm{f}=\max\{|f(x)|:x\in[a,b]\}$ and $d(f,g)=\norm
 \end{eg}
 \newpage
 
-\section{Approximation 10/23}
+\section{Approximation}[10/23]
 \begin{Def}
     The \textbf{convolution} is $$f*g(x)=\int_\bbR f(y)\cdot g(x-y)\,dy=\int f(x-z)g(z)\,dz.$$
 \end{Def}
@@ -660,7 +652,7 @@ So the mass accumulates around the origin.
     \end{enumerate}
 \end{eg}
 \newpage
-\section{The Inverse and Implicit Function Theorems 11/2 and 11/4}
+\section{The Inverse and Implicit Function Theorems}[11/2 and 11/4]
 \begin{remark}
     Over here, I might have skipped class for a week(its a 10:30am which is a problem when you wake up at 8am but like scrolling reels for 2 hours after you wake up). Now for a good treatement of this, \textbf{Spivak's Calculus on Manifolds} has one, or Rudin. One thing to keep track off is gradients vs directional derivatives. Silvestre did a great job in using the same notation for both. 
 \end{remark}
@@ -719,7 +711,7 @@ This is finding the maximums on a surface. Let a function $g:\bbR^n\to\bbR^m$ be
 \end{proof}
 \newpage
 
-\section{Multivariable Riemann Integration 11/6}
+\section{Multivariable Riemann Integration}[11/6]
 Riemann integration for $f:U\subset\bbR^2\to\bbR$. Let $R=[a,b]\times[c,d]$.
 \begin{Def}
     Divide it into $[a,b]=\bigcup_n[x_i,x_{i+1}]$ and $[c,d]=\bigcup_m[y_j,y_{j+1}]$. Let $R_{ij}=[x_i,x_{i+1})\times[y_j,y_{j+1})$, $ij\in[n]\times[m]$, and let $G$ be the collection of $R_{ij}$, called a \textbf{grid}. Let $S$ be a collection of ``sample points'' $(s_{ij},t_{ij})$ in each $R_{ij}$.
@@ -767,7 +759,7 @@ Therefore $\int_Df$ only makes sense if $\partial D$ is a zero set, and $$\int_D
 \end{proof}
 \newpage
 
-\section{Change of Variables 11/9}
+\section{Change of Variables}[11/9]
 Let $\phi:U\to W$ be a diffeomorphism, $U,W\subset\bbR^n$ open, and $R\subset U$ a rectangle. $\phi$ takes $R$ to some warped shape $\phi(R)\subset W$.
 \begin{Def}
     $\text{Jac}\,\phi=\det(D\phi_x)$, the determinant of $D\phi_x\in\bbR^{n\times n}$.
@@ -799,7 +791,7 @@ Each of these has area ratio equal to $|\det|$, and both area ratios and determi
 \textbf{Returning to $\phi$:} If $\sgn(A)>0$, the boundary is in the same direction.
 \newpage
 
-\section{Vector Calculus 11/11 and 11/13}
+\section{Vector Calculus}[11/11 and 11/13]
 \subsection{The terms}
 \begin{Def}
     A \textbf{Vector field} is a function $F:U\to\bbR^n$, where $U\subset\bbR^n$ is open (often just $\bbR^n$), which gives an arrow $F(x)$ at each point, with components $F=(F_1,\dots,F_n)$. Most $F$ we will deal with will be at least $C^0$ (continuous, which is all the line integrals need) and $C^1$ for the big theorems.
@@ -1220,7 +1212,7 @@ The product of 2 forms, which is the way an actually good author (Spivak) define
         Now based on our lemma, $T^*\omega=(f_I\circ T)\wedge dT_I$, so we can use the product rule for the exterior derivative to get $$d((f_I\circ T)\wedge dT_I)=(f\circ T)\wedge d(dT_I)+d(f\circ T)\wedge dT_I$$ We know that $d(dT_I)=0$, so this simplifies the first part(second exterior derivative of a 0 form) and $f\circ T$ is a 0 form in $\bbR^n$, so we can calculate its  $$d(f\circ T)=\sum_{j\in [n]}\left(\pd{f\circ T}{x_j}\cdot\pd{T}{x_j}\wedge dx_j\right)\wedge dT_I$$
     \end{proof}
     \newpage
-    \section{Differential Forms Formally - 11/30}
+    \section{Differential Forms Formally}[11/30]
     We started by saying a differential form is a sum of some function of $x$ with a multi index ie $\omega =\sum f_I(x)dx_I$, and we had our method of integrating $\int_\phi\omega=\sum \int_{[0,1]^k}f_I(\phi(u))\det\left[\pd{\phi_I}{u}\right]$. 
 
     A double donut cannot be parametrised by a single k-cell, so we glue them together.
