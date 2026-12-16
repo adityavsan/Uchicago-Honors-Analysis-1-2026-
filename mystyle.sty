@@ -1,25 +1,53 @@
 % =====================================================================
 %  mystyle.sty  --  personal style for notes and homework
-%  Put this file in the same folder as your .tex file and write
-%      \usepackage{mystyle}
-%  Works with pdfLaTeX and LuaLaTeX (Overleaf's default). The chipmunk QED
-%  needs LuaLaTeX; pdfLaTeX falls back to a black square.
+%
+%  Install once in  C:\Users\<you>\texmf\tex\latex\mystyle\mystyle.sty
+%  and load with  \usepackage{mystyle}  from any document.
+%
+%  Option:
+%    \usepackage[draft]{mystyle}   fast drafting mode: plain (unboxed)
+%                                  environments, black-square QED,
+%                                  \emoji{name} prints a [name]
+%                                  placeholder, no microtype, images shown
+%                                  as empty frames, no clickable links.
+%                                  Numbering and macros are unchanged.
+%                                  \documentclass[draft]{...} also turns
+%                                  this on.
+%
+%  Works with LuaLaTeX and pdfLaTeX. The chipmunk QED needs LuaLaTeX;
+%  pdfLaTeX falls back to a black square.
 % =====================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{mystyle}[2026/11/20 Notes and homework style]
+\ProvidesPackage{mystyle}[2026/12/16 Notes and homework style]
+
+% ---------------------------------------------------------------------
+%  0. Options
+% ---------------------------------------------------------------------
+\newif\ifmystyle@draft   \mystyle@draftfalse
+\newif\ifmystyle@emoji   \mystyle@emojifalse   % true once real emoji load
+\DeclareOption{draft}{\mystyle@drafttrue}
+\ProcessOptions\relax
+
+\ifmystyle@draft
+  \PassOptionsToPackage{draft}{graphicx}   % images -> empty frames
+  \PassOptionsToPackage{draft}{hyperref}   % no link annotations
+\fi
 
 % ---------------------------------------------------------------------
 %  1. Packages
 % ---------------------------------------------------------------------
 \RequirePackage{iftex}
 
-% Under LuaLaTeX (e.g. Overleaf's default) the emoji package must be loaded
-% FIRST: it loads fontspec/luatex85, which xy needs in order to load.
-\ifLuaTeX
-  \RequirePackage{emoji}
+% Real emoji need LuaLaTeX and the emoji package. In draft mode (or when
+% they are unavailable) \emoji{skull} prints a grey [skull] placeholder
+% instead, so documents still compile and nothing heavy is loaded.
+\ifmystyle@draft\else
+  \ifLuaTeX
+    \IfFileExists{emoji.sty}{\RequirePackage{emoji}\mystyle@emojitrue}{}
+  \fi
 \fi
 
-\RequirePackage{amsmath}
+\RequirePackage{mathtools}   % loads amsmath
 \RequirePackage{amssymb}
 \RequirePackage{amsthm}
 \IfFileExists{dsfont.sty}{%
@@ -27,37 +55,32 @@
   \newcommand{\indic}{\mathbf{1}}}
 \RequirePackage{mathrsfs}
 \RequirePackage{stmaryrd}
-% xy needs pdfTeX's \pdfsave, which LuaLaTeX only has through luatex85.
-% If it is still missing we skip xy (use tikz-cd for diagrams instead)
-% rather than letting the whole document fail.
-\ifLuaTeX
-  \IfFileExists{luatex85.sty}{\RequirePackage{luatex85}}{}
-  \ifdefined\pdfsave
-    \RequirePackage[all]{xy}
-  \else
-    \PackageWarning{mystyle}{xy was not loaded under LuaLaTeX (no \string\pdfsave)}
-  \fi
-\else
-  \RequirePackage[all]{xy}
-\fi
-\RequirePackage{xcolor}
 \RequirePackage[mathcal]{eucal}
+
+% commutative diagrams:  \begin{tikzcd} A \ar[r,"f"] & B \end{tikzcd}
+\RequirePackage{tikz-cd}
+
+\RequirePackage{xcolor}
 \RequirePackage{verbatim}
 \RequirePackage{setspace}
 \RequirePackage{graphicx}
 \RequirePackage[margin=1in]{geometry}
-\RequirePackage{mathtools}
-\RequirePackage{xparse}
 \RequirePackage{xspace}
-\RequirePackage{pgffor}
 \RequirePackage[shortlabels]{enumitem}
-\RequirePackage[most]{tcolorbox}
+\ifmystyle@draft\else
+  % verbose=silent: microtype's harmless "Unknown slot number" notices
+  % about accented letters go to the .log only, not the Problems panel.
+  \RequirePackage[verbose=silent]{microtype}
+  % Only the two tcolorbox libraries actually used ([most] loads ~15).
+  \RequirePackage[skins,breakable]{tcolorbox}
+\fi
 \RequirePackage{hyperref}
 \hypersetup{hidelinks}
 
-\ifLuaTeX
+\ifmystyle@emoji
   \renewcommand{\qedsymbol}{\emoji{chipmunk}}
 \else
+  \NewDocumentCommand{\emoji}{m}{\textnormal{\ttfamily\small\textcolor{gray}{[#1]}}}
   \renewcommand{\qedsymbol}{$\blacksquare$}
 \fi
 
@@ -81,6 +104,7 @@
 % ---------------------------------------------------------------------
 %  4. BOX SHAPE  --  edit once to restyle every box
 % ---------------------------------------------------------------------
+\ifmystyle@draft\else
 \tcbset{
   mybox/.style={
     enhanced, breakable,
@@ -90,6 +114,7 @@
     before skip=9pt, after skip=9pt
   }
 }
+\fi
 
 % ---------------------------------------------------------------------
 %  5. HOW TO MAKE AN ENVIRONMENT
@@ -116,11 +141,11 @@
   }{%
     \end{#2@base}%
   }%
-  \tcolorboxenvironment{#2}{mybox=#4}%
+  \ifmystyle@draft\else\tcolorboxenvironment{#2}{mybox=#4}\fi
 }
 
 % ---------------------------------------------------------------------
-%  6. The environments and colors 
+%  6. The environments and colors
 % ---------------------------------------------------------------------
 
 %-------DEFINITION-STYLE ENVIRONMENTS-------
@@ -172,11 +197,11 @@
 %  7. Quick commands
 % ---------------------------------------------------------------------
 % alphabets: \bA \bbA \sA \cA  for A..Z   (bold, blackboard, script, calligraphic)
-\foreach \ltr in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}{%
-  \expandafter\xdef\csname b\ltr\endcsname{\noexpand\mathbf{\ltr}}%
-  \expandafter\xdef\csname bb\ltr\endcsname{\noexpand\mathbb{\ltr}}%
-  \expandafter\xdef\csname s\ltr\endcsname{\noexpand\mathscr{\ltr}}%
-  \expandafter\xdef\csname c\ltr\endcsname{\noexpand\mathcal{\ltr}}%
+\@tfor\mystyle@ltr:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+  \expandafter\xdef\csname b\mystyle@ltr\endcsname{\noexpand\mathbf{\mystyle@ltr}}%
+  \expandafter\xdef\csname bb\mystyle@ltr\endcsname{\noexpand\mathbb{\mystyle@ltr}}%
+  \expandafter\xdef\csname s\mystyle@ltr\endcsname{\noexpand\mathscr{\mystyle@ltr}}%
+  \expandafter\xdef\csname c\mystyle@ltr\endcsname{\noexpand\mathcal{\mystyle@ltr}}%
 }
 
 % delimiters: \abs{x}, \norm{x}, \set{...}; starred versions autosize
